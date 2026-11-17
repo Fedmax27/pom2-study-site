@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>MSK Clinical Skills OSCE Cheat Sheet | Musculoskeletal | POM2</title>
+  <script src="../../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <style>
+    /* OSCE station cards: page-local, built on the site's theme tokens */
+    .osce-flow { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 1rem 0 1.25rem; }
+    .osce-flow span { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 999px; padding: 0.35rem 0.8rem; font-weight: 700; font-size: 0.9rem; }
+    .osce-flow span b { color: var(--color-primary); margin-right: 0.3rem; }
+    .osce-flow i { color: var(--color-text-muted); font-style: normal; }
+    .osce-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: -0.25rem 0 1rem; }
+    .osce-meta span { font-size: 0.8rem; font-weight: 700; border-radius: 999px; padding: 0.2rem 0.65rem; border: 1px solid var(--color-border); color: var(--color-text-muted); }
+    .osce-meta span.wk { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-surface); }
+    .osce-step { display: flex; align-items: center; gap: 0.55rem; margin: 1.4rem 0 0.5rem; font-size: 1.02rem; font-weight: 800; }
+    .osce-step .n { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--color-primary); color: var(--color-surface); font-size: 0.9rem; }
+    .seads td:first-child { width: 2.4rem; text-align: center; font-weight: 800; font-size: 1.1rem; color: var(--color-primary); }
+    .seads td:nth-child(2) { width: 6.5rem; font-weight: 700; white-space: nowrap; }
+    .rom { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 0.45rem; margin: 0.4rem 0 0.6rem; }
+    .rom div { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 0.45rem 0.6rem; }
+    .rom div small { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-text-muted); }
+    .rom div strong { font-size: 1.15rem; }
+    .test-group td.grp { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-primary); background: transparent; padding-top: 0.8rem; }
+    .finish { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.5rem; margin-bottom: 0.8rem; }
+    .finish div { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.93rem; }
+    .finish div b { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); margin-bottom: 0.15rem; }
+    .osce-xray summary { cursor: pointer; font-weight: 700; margin: 0.8rem 0 0.4rem; }
+    @media (max-width: 640px) {
+      .seads td:nth-child(2) { width: auto; white-space: normal; }
+      .data-table.seads.cs-stack td:first-child { display: none; }
+      .data-table.test-group.cs-stack tr:has(td.grp) { border: 0; padding: 0; margin: 0.6rem 0 0.2rem; }
+      .data-table.test-group.cs-stack td.grp { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-title" href="../../../index.html">POM<span>2</span></a>
+      <nav class="unit-nav">
+        <a class="unit-nav-item is-active" href="../../../index.html">POM2</a>
+        <a class="unit-nav-item" href="../../../qbank/index.html">Qbank</a>
+        <a class="unit-nav-item" href="../../../review/index.html">Review</a>
+        <a class="unit-nav-item" href="../../../emerg/index.html">Emerg</a>
+        <a class="unit-nav-item" href="../../../topics/index.html">Topics</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb">
+    <a href="../../../index.html">Home</a> /
+    <a href="../index.html">Musculoskeletal</a> /
+    OSCE Cheat Sheet
+  </nav>
+
+  <main class="has-toc">
+    <div class="lecture-layout">
+      <nav class="lecture-toc" id="lecture-toc">
+        <div class="lecture-toc-title">On This Page</div>
+        <ol></ol>
+      </nav>
+      <article class="topic-content">
+      <h1>MSK OSCE Cheat Sheet</h1>
+      <p>Built straight from the <strong>CS2 MSK Clinical Methods Course Objectives</strong>, one station card per joint, in the document's order. Every card runs the same five steps.</p>
+
+      <div class="osce-flow">
+        <span><b>1</b>Look</span><i>&rarr;</i>
+        <span><b>2</b>Feel</span><i>&rarr;</i>
+        <span><b>3</b>Move</span><i>&rarr;</i>
+        <span><b>4</b>Special tests</span><i>&rarr;</i>
+        <span><b>5</b>Joint above &amp; below, gait, neurovascular</span>
+      </div>
+
+      <section id="approach">
+        <h2>The Routine for Every Joint</h2>
+        <div class="osce-step"><span class="n">1</span>Look (inspection)</div>
+        <p>Drape so you can see the joint <strong>and the other side</strong>. Inspect <strong>from all sides</strong>. Comment on general impression (body habitus, distress, signs of systemic disease), then <strong>SEADS</strong>:</p>
+        <table class="data-table seads">
+          <tbody>
+            <tr><td>S</td><td>Swelling / Scars</td><td>Where is it swollen? Any surgical scars?</td></tr>
+            <tr><td>E</td><td>Erythema</td><td>Redness over the joint, bursa or tendons</td></tr>
+            <tr><td>A</td><td>Atrophy / Alignment</td><td>Muscle wasting; how the limb lines up</td></tr>
+            <tr><td>D</td><td>Deformity</td><td>Dislocation, nodes, contractures, varus/valgus</td></tr>
+            <tr><td>S</td><td>Symmetry</td><td>Compare with the other side</td></tr>
+          </tbody>
+        </table>
+        <div class="osce-step"><span class="n">2</span>Feel (palpation)</div>
+        <p><strong>Temperature</strong> side to side, palpable <strong>swelling</strong>, then <strong>palpate and name</strong> the bones, ligaments, tendons and bursae. Watch the patient's face for pain.</p>
+        <div class="osce-step"><span class="n">3</span>Move (range of motion)</div>
+        <p><strong>Active</strong> first: is anything limited, and is that from <strong>weakness, pain or something else</strong>? Then <strong>passive</strong>: feel for <strong>crepitus</strong> and <strong>end feel</strong>. Add <strong>resisted</strong> movements where a test calls for them.</p>
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <p>Only the ones listed for that joint. Say what a positive result would mean.</p>
+        <div class="osce-step"><span class="n">5</span>Neurovascular, joint above and below, gait</div>
+        <div class="finish">
+          <div><b>Neurologic</b>Sensation, strength, reflexes</div>
+          <div><b>Vascular</b>Pulses and skin. <strong>Arterial</strong>: cold, pale, weak pulses, shiny hairless skin. <strong>Venous</strong>: warm, brown-purple, pitting edema, varicose veins.</div>
+          <div><b>Always</b>Examine the <strong>joint above and below</strong>, compare left with right. <strong>Back and lower limb: add gait.</strong></div>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Practice OSCE format (Week 4, Tue Nov 17)</span>
+          <p>9 stations of 18 minutes: <strong>1 min</strong> to read, <strong>10 min</strong> to examine, <strong>7 min</strong> of feedback. Save time by grouping moves by position: <strong>standing &rarr; sitting &rarr; supine &rarr; side-lying or prone</strong>. Talk as you go.</p>
+        </div>
+      </section>
+
+      <section id="gait">
+        <h2>Gait</h2>
+        <p><strong>Always</strong> included for the spine and lower limb. Shoes and socks off. Watch from the <strong>front, back and side</strong> at their own pace, and describe head to toe. Start with the obvious ("a 42-year-old man walking with a cane in his right hand"). Then a <strong>functional screen</strong>: toe walk, heel walk, tandem walk, squat.</p>
+        <table class="data-table cs-stack">
+          <thead><tr><th>Gait</th><th>What you see</th><th>Think of</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Antalgic</strong></td><td data-label="What you see"><strong>Short stance</strong> on the painful side</td><td data-label="Think of">Knee arthritis, ankle sprain</td></tr>
+            <tr><td><strong>Trendelenburg</strong></td><td data-label="What you see"><strong>Uncompensated</strong>: pelvis drops on the opposite side during stance. <strong>Compensated</strong>: trunk lurches over the weak side. <strong>Both sides</strong>: waddling.</td><td data-label="Think of">Weak <strong>gluteus medius</strong>: hip pain, gluteal tendinopathy or tear, <strong>L5 radiculopathy</strong></td></tr>
+            <tr><td><strong>Foot drop</strong></td><td data-label="What you see"><strong>Slap foot</strong>, or toe-first contact. Compensates with high hip flexion, circumduction or hip hiking.</td><td data-label="Think of"><strong>L4/L5 radiculopathy</strong>, sciatic or common fibular (peroneal) neuropathy</td></tr>
+            <tr><td><strong>Ataxic</strong></td><td data-label="What you see">Uneven step length, stride length and width</td><td data-label="Think of">Cerebellar lesion, <strong>cervical myelopathy</strong></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="part-divider">
+        <span class="part-eyebrow">Week 2 &middot; Nov 3</span>
+        <h2>Upper Limb</h2>
+      </div>
+
+      <section id="shoulder">
+        <h2>Shoulder</h2>
+        <div class="osce-meta"><span class="wk">Week 2</span><span>Also: cervical spine + elbow</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Acromioclavicular, sternoclavicular, glenohumeral joints (a large effusion shows as anterior swelling)</td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Front of the glenohumeral joint, over the acromioclavicular and sternoclavicular joints</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for"><strong>Squared shoulder</strong> (deltoid); supraspinatus and infraspinatus wasting</td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for">Anterior dislocation, clavicle deformity, <strong>scapular winging</strong></td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Anterior glenohumeral incision, arthroscopy portals, acromioclavicular incision</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Temperature / swelling</strong></td><td data-label="Feel">Warmth vs surrounding tissue; swelling at the glenohumeral, acromioclavicular, sternoclavicular joints</td></tr>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Sternoclavicular joint &rarr; clavicle &rarr; acromioclavicular joint &rarr; coracoid &rarr; acromion &rarr; glenohumeral joint &rarr; humeral head and greater tuberosity &rarr; scapular spine &rarr; inferior angle</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Deltoid and rotator cuff bulk, trapezius, biceps and triceps bulk, <strong>biceps tendon</strong> (tender? a defect?), axillary and supraclavicular nodes</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Flexion</small><strong>180&deg;</strong></div>
+          <div><small>Extension</small><strong>50&deg;</strong></div>
+          <div><small>Abduction</small><strong>180&deg;</strong></div>
+          <div><small>Adduction</small><strong>45&deg;</strong></div>
+          <div><small>External rotation</small><strong>50&deg;</strong></div>
+          <div><small>Internal rotation</small><strong>50&deg;</strong></div>
+        </div>
+        <p>Screen functional range (hands behind the head, hand up the back). Feel for crepitus.</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Impingement</td></tr>
+            <tr><td><strong>Hawkins</strong></td><td data-label="How">Shoulder and elbow flexed 90&deg;. Support the elbow, <strong>forcefully internally rotate</strong>.</td><td data-label="Positive">Pain</td></tr>
+            <tr><td><strong>Neer</strong></td><td data-label="How">Internally rotate the arm, then lift it fully overhead.</td><td data-label="Positive">Pain</td></tr>
+            <tr><td><strong>Painful arc</strong></td><td data-label="How">Patient raises both arms out to the side, overhead.</td><td data-label="Positive">Pain at about <strong>60&ndash;120&deg;</strong></td></tr>
+            <tr><td class="grp" colspan="3">Rotator cuff tendinopathy</td></tr>
+            <tr><td><strong>Empty can</strong> (supraspinatus)</td><td data-label="How">Arm out at 90&deg;, 30&deg; forward, <strong>thumb down</strong>. Push down; they resist.</td><td data-label="Positive">Pain or weakness</td></tr>
+            <tr><td><strong>Resisted external rotation</strong> (infraspinatus, teres minor)</td><td data-label="How">Elbow at the side, bent 90&deg;. They rotate out against you.</td><td data-label="Positive">Pain or weakness</td></tr>
+            <tr><td><strong>Resisted internal rotation / lift-off</strong> (subscapularis)</td><td data-label="How">Back of the hand on the lower back; they lift it off against you. (The videos also show the <strong>belly press</strong>.)</td><td data-label="Positive">Can't lift off, or weak</td></tr>
+            <tr><td class="grp" colspan="3">Biceps tendon</td></tr>
+            <tr><td><strong>Speed's</strong></td><td data-label="How">Elbow straight, palm up. They raise the arm forward against you.</td><td data-label="Positive">Pain in the bicipital groove</td></tr>
+            <tr><td><strong>Yergason's</strong></td><td data-label="How">Elbow 90&deg; at the side. Shake hands, resist <strong>supination</strong>.</td><td data-label="Positive">Pain</td></tr>
+            <tr><td class="grp" colspan="3">Acromioclavicular joint</td></tr>
+            <tr><td><strong>Scarf</strong> (cross-arm, forced adduction)</td><td data-label="How">Bring the arm across the body, elbow to the opposite shoulder.</td><td data-label="Positive">Pain at the acromioclavicular joint</td></tr>
+            <tr><td class="grp" colspan="3">Anterior instability</td></tr>
+            <tr><td><strong>Apprehension</strong></td><td data-label="How">Supine at the bed edge. Abduct 90&deg;, take into full external rotation.</td><td data-label="Positive">Feels it will slip out</td></tr>
+            <tr><td><strong>Relocation</strong></td><td data-label="How">At that point, push the front of the shoulder backwards.</td><td data-label="Positive">Apprehension <strong>goes away</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish</div>
+        <div class="finish">
+          <div><b>Joints above &amp; below</b>Cervical spine, elbow</div>
+          <div><b>Neurovascular</b>Peripheral pulses; motor, sensory, reflexes</div>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p><strong>Active vs passive</strong> range separates tendon, inflammatory and neuromuscular problems. Inflammatory arthritis loses range globally (abduction most) with pain at end range, and can be mistaken for a frozen shoulder. Think of <strong>non-MSK causes</strong>: cardiac, splenic.</p>
+        </div>
+      </section>
+
+      <section id="elbow">
+        <h2>Elbow</h2>
+        <div class="osce-meta"><span class="wk">Week 2</span><span>Also: shoulder + wrist</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Loss of the <strong>para-olecranon grooves</strong>, swelling over the radial head, <strong>olecranon bursa</strong></td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Over and around the joint, or over the bursa</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Forearm flexor or extensor wasting</td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for">Varus/valgus, <strong>carrying angle</strong>, flexion contracture, hyperextension</td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Midline incision</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Temperature / effusion</strong></td><td data-label="Feel">Warmth vs the other elbow; swelling over the radial head and olecranon bursa</td></tr>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Humerus &rarr; radial head &rarr; lateral epicondyle &rarr; medial epicondyle &rarr; olecranon &rarr; radius &rarr; ulna</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Wrist extensor origin (lateral epicondyle), wrist flexor origin (medial epicondyle), triceps insertion, olecranon bursa, medial and lateral collateral ligaments, <strong>ulnar nerve in the cubital tunnel</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Extension</small><strong>0&ndash;5&deg;</strong></div>
+          <div><small>Flexion</small><strong>145&deg;</strong></div>
+          <div><small>Pronation</small><strong>90&deg;</strong></div>
+          <div><small>Supination</small><strong>90&deg;</strong></div>
+        </div>
+        <p>Feel for crepitus.</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Lateral and medial stability</td></tr>
+            <tr><td><strong>Valgus stress</strong></td><td data-label="How">Elbow bent 20&ndash;30&deg;. Hold the arm, push the forearm <strong>outward</strong>.</td><td data-label="Positive">Pain or laxity: <strong>medial collateral ligament</strong></td></tr>
+            <tr><td><strong>Varus stress</strong></td><td data-label="How">Same position, push the forearm <strong>inward</strong>.</td><td data-label="Positive">Pain or laxity: <strong>lateral collateral ligament</strong></td></tr>
+            <tr><td class="grp" colspan="3">Lateral epicondylitis (tennis elbow)</td></tr>
+            <tr><td><strong>Resisted wrist / finger extension</strong></td><td data-label="How">Elbow straight. They hold the wrist (then the middle finger) up against you.</td><td data-label="Positive">Pain at the lateral epicondyle</td></tr>
+            <tr><td><strong>Passive wrist flexion</strong></td><td data-label="How">Elbow straight, bend the wrist down.</td><td data-label="Positive">Pain at the lateral epicondyle</td></tr>
+            <tr><td class="grp" colspan="3">Medial epicondylitis (golfer's elbow)</td></tr>
+            <tr><td><strong>Resisted wrist flexion</strong></td><td data-label="How">They hold the wrist bent down against you.</td><td data-label="Positive">Pain at the medial epicondyle</td></tr>
+            <tr><td><strong>Passive wrist extension</strong></td><td data-label="How">Elbow straight, palm down, bend the wrist back.</td><td data-label="Positive">Pain at the medial epicondyle</td></tr>
+            <tr><td class="grp" colspan="3">Ulnar nerve</td></tr>
+            <tr><td><strong>Tinel's</strong></td><td data-label="How">Elbow bent. Tap the ulnar nerve behind the medial epicondyle.</td><td data-label="Positive">Tingling into the ring and little fingers</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish</div>
+        <div class="finish">
+          <div><b>Joints above &amp; below</b>Shoulder, wrist</div>
+          <div><b>Neurovascular</b>Peripheral pulses; motor, sensory, reflexes</div>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="../../../assets/images/week-8/osteology-and-elbow/carrying-angle.jpg" alt="Slide titled Carrying Angle with three arm outlines: cubitus varus (forearm angled in), normal, and cubitus valgus (forearm angled out), with the note Look for Symmetry: more than 15 degrees is cubitus valgus and less than 5 degrees is cubitus varus." loading="lazy">
+            <span class="fig-cap"><strong>Carrying angle</strong>: over 15&deg; valgus, under 5&deg; varus. Compare sides. Slide from 8.5.</span>
+          </figure>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p>A <strong>warm</strong> elbow compared with the other side means inflammation. Tell <strong>joint swelling</strong> from <strong>olecranon bursitis</strong>: a swollen joint is held flexed and won't fully straighten. In tennis elbow, resisting <em>any</em> lateral-epicondyle muscle can hurt (wrist extension, finger extension, supination). Consider cervical radiculopathy.</p>
+        </div>
+      </section>
+
+      <section id="hand">
+        <h2>Hand &amp; Wrist</h2>
+        <div class="osce-meta"><span class="wk">Week 2</span><span>Also: elbow + cervical spine</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Finger joints (distal, proximal, knuckles), thumb base, wrist; extensor tendons, extensor carpi ulnaris, <strong>de Quervain's tendons</strong>, palmar flexor tendons</td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Over the finger joints, knuckles, wrist, tendons</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Intrinsic muscles; <strong>thenar / hypothenar</strong> eminences</td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for"><strong>Heberden's</strong> (distal) and <strong>Bouchard's</strong> (proximal) nodes, <strong>ulnar drift</strong>, <strong>swan neck</strong>, <strong>boutonni&egrave;re</strong>, radial deviation of the wrist, <strong>Z-thumb</strong>, squared thumb base, rheumatoid nodules</td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Carpal tunnel release</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Temperature / effusion</strong></td><td data-label="Feel">Warmth over joints; swelling at the wrist, tendons, knuckles, finger joints, thumb base</td></tr>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Ulnar styloid &rarr; distal radioulnar joint &rarr; <strong>scaphoid (anatomical snuffbox)</strong> &rarr; <strong>hook of hamate</strong> &rarr; metacarpals</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Thumb tendons (abductor pollicis longus, extensor pollicis brevis); palmar flexor tendons (nodules, tenderness)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Wrist extension</small><strong>80&deg;</strong></div>
+          <div><small>Wrist flexion</small><strong>80&deg;</strong></div>
+          <div><small>Pronation</small><strong>90&deg;</strong></div>
+          <div><small>Supination</small><strong>90&deg;</strong></div>
+          <div><small>Ulnar deviation</small><strong>30&deg;</strong></div>
+          <div><small>Radial deviation</small><strong>20&deg;</strong></div>
+        </div>
+        <p>Make a <strong>full fist</strong>, then <strong>fully straighten</strong> every finger joint.</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Nerve impingement</td></tr>
+            <tr><td><strong>Tinel's</strong> (carpal tunnel)</td><td data-label="How">Tap the median nerve at the wrist, between thenar and hypothenar.</td><td data-label="Positive">Tingling in thumb to half the ring finger</td></tr>
+            <tr><td><strong>Phalen's</strong> (carpal tunnel)</td><td data-label="How">Backs of the hands together, wrists fully bent, 30&ndash;60 s.</td><td data-label="Positive">Tingling in the median fingers</td></tr>
+            <tr><td><strong>Tinel's</strong> (cubital tunnel)</td><td data-label="How">Tap the ulnar nerve behind the medial epicondyle.</td><td data-label="Positive">Tingling in ring and little fingers</td></tr>
+            <tr><td class="grp" colspan="3">De Quervain's tenosynovitis</td></tr>
+            <tr><td><strong>Finkelstein's</strong></td><td data-label="How">Thumb tucked in a fist, bend the wrist toward the little finger.</td><td data-label="Positive">Sharp pain over the radial wrist</td></tr>
+            <tr><td class="grp" colspan="3">Thumb base (carpometacarpal) arthritis</td></tr>
+            <tr><td><strong>Grind</strong></td><td data-label="How">Hold the thumb metacarpal, push it into the joint and rotate.</td><td data-label="Positive">Pain and crepitus</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish</div>
+        <div class="finish">
+          <div><b>Joints above &amp; below</b>Elbow, cervical spine</div>
+          <div><b>Neurovascular</b>Radial and ulnar pulses; median, ulnar, radial sensation and power; reflexes</div>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="../../../assets/images/week-9/wrist-and-hand-2/nerve-territories.jpg" alt="Slide titled Peripheral Nerve Territories: palm and back of the hand. The median nerve (purple) covers the lateral palm and the palmar thumb, index, middle and half the ring finger plus their dorsal fingertips; the ulnar nerve (blue) covers the medial palm and back of the hand and the little and half the ring finger; the radial nerve (red) covers the lateral back of the hand and a small patch at the thenar base." loading="lazy">
+            <span class="fig-cap"><strong>Median, ulnar and radial territories</strong>: where you test sensation. Slide from 9.2.</span>
+          </figure>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p>The commonest hand joint for osteoarthritis is the <strong>thumb base</strong> (poor grip, pain at the base of the thumb), then the distal and proximal finger joints. A numb thumb and index finger may be <strong>C6 radiculopathy</strong>, not carpal tunnel.</p>
+        </div>
+      </section>
+
+      <div class="part-divider">
+        <span class="part-eyebrow">Week 3 &middot; Nov 10</span>
+        <h2>Lower Limb</h2>
+      </div>
+
+      <section id="hip">
+        <h2>Hip</h2>
+        <div class="osce-meta"><span class="wk">Week 3</span><span>Also: knee + lumbar spine</span><span>Gait</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Inguinal region (hip joint swelling can't be seen)</td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Lateral hip (trochanteric bursa)</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Gluteal wasting</td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for">Flexion contracture, increased lumbar lordosis, <strong>pelvic obliquity</strong>, alignment hip to toe</td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Lateral incision (arthroplasty, fracture repair)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel"><strong>Greater trochanter</strong> &rarr; pubic symphysis &rarr; iliac crest &rarr; anterior superior iliac spine &rarr; posterior superior iliac spine &rarr; sacrum &rarr; sacroiliac joint &rarr; ischial tuberosity</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Inguinal ligament and nodes, <strong>femoral artery</strong>, gluteals and piriformis, iliotibial band</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Flexion</small><strong>135&deg;</strong></div>
+          <div><small>Extension</small><strong>20&deg;</strong></div>
+          <div><small>External rotation</small><strong>45&deg;</strong></div>
+          <div><small>Internal rotation</small><strong>35&deg;</strong></div>
+          <div><small>Abduction</small><strong>45&deg;</strong></div>
+          <div><small>Adduction</small><strong>20&deg;</strong></div>
+        </div>
+        <p>Pain on movement? Compare sides.</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Hip flexion contracture</td></tr>
+            <tr><td><strong>Thomas</strong></td><td data-label="How">Supine. Hug both knees to the chest, hold one, straighten the other leg.</td><td data-label="Positive">Leg won't lie flat, or the back arches</td></tr>
+            <tr><td class="grp" colspan="3">Gluteus medius weakness</td></tr>
+            <tr><td><strong>Trendelenburg sign</strong></td><td data-label="How">Thumbs on both posterior superior iliac spines. Stand on one leg.</td><td data-label="Positive">Opposite side drops: weak <strong>standing</strong> side</td></tr>
+            <tr><td class="grp" colspan="3">Intra-articular pathology</td></tr>
+            <tr><td><strong>Stinchfield</strong></td><td data-label="How">Supine, straight leg raised 20&ndash;30&deg;; push down, they resist.</td><td data-label="Positive">Groin pain</td></tr>
+            <tr><td><strong>Limited range</strong></td><td data-label="How">From your passive range.</td><td data-label="Positive">Internal rotation goes first, then flexion</td></tr>
+            <tr><td class="grp" colspan="3">Sacroiliac joint</td></tr>
+            <tr><td><strong>FABER</strong></td><td data-label="How">Figure-four (ankle on the other knee). Press the bent knee and the opposite anterior superior iliac spine.</td><td data-label="Positive">Back/buttock pain = sacroiliac; groin pain = hip joint</td></tr>
+            <tr><td><strong>Thigh thrust</strong></td><td data-label="How">Supine, hip bent 90&deg;. Push down along the thigh into the bed.</td><td data-label="Positive">Buttock pain</td></tr>
+            <tr><td class="grp" colspan="3">Iliotibial band</td></tr>
+            <tr><td><strong>Ober's</strong></td><td data-label="How">Lying on the good side, knee bent 90&deg;. Extend the hip, let the knee drop.</td><td data-label="Positive">Knee stays up (a fist-width gap or more)</td></tr>
+            <tr><td class="grp" colspan="3">Leg length discrepancy</td></tr>
+            <tr><td><strong>True length</strong></td><td data-label="How">Anterior superior iliac spine to medial malleolus, both sides.</td><td data-label="Positive">Unequal</td></tr>
+            <tr><td><strong>Apparent length</strong></td><td data-label="How">Umbilicus to medial malleolus, both sides.</td><td data-label="Positive">Unequal while true is equal: pelvic tilt</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish</div>
+        <div class="finish">
+          <div><b>Joints above &amp; below</b>Knee, lumbar spine</div>
+          <div><b>Gait</b>Antalgia, alignment, <strong>Trendelenburg or waddling</strong></div>
+          <div><b>Neurovascular</b>Peripheral pulses; motor, sensory, reflexes</div>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="../../../assets/images/week-9/hip-pain/oa-exam.jpg" alt="Slide titled Hip OA: Physical Exam: look for a leg length discrepancy, feel, move (reduction in internal rotation first), special tests FABER, Stinchfield and FADDIR, with a photo of the Stinchfield test (resisted straight-leg raise) and a drawing of the FABER test in the figure-four position." loading="lazy">
+            <span class="fig-cap"><strong>Stinchfield and FABER.</strong> Slide from Hip Pain (9.5).</span>
+          </figure>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p>Hip joint pain is in the <strong>anterior groin</strong>; lateral thigh and buttock pain usually isn't. Look for side-to-side asymmetry in range. Alignment problems lower down can cause hip pain.</p>
+        </div>
+      </section>
+
+      <section id="knee">
+        <h2>Knee</h2>
+        <div class="osce-meta"><span class="wk">Week 3</span><span>Also: hip + ankle</span><span>Gait</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Loss of the <strong>peripatellar grooves</strong>, suprapatellar fullness, <strong>Baker's cyst</strong> (popliteal), prepatellar bursa</td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Over and around the joint</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Quadriceps wasting</td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for">Varus/valgus, flexion contracture, <strong>genu recurvatum</strong></td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Midline (arthroplasty), arthroscopy portals</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Temperature</strong></td><td data-label="Feel">Warmth vs the other knee</td></tr>
+            <tr><td><strong>Effusion</strong></td><td data-label="Feel"><strong>Bulge (wipe) / fluid wave</strong> for small effusions; <strong>patellar ballottement</strong> for moderate to large</td></tr>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Femoral condyles &rarr; <strong>medial and lateral joint lines</strong> &rarr; patella &rarr; fibular head &rarr; tibial tubercle</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Medial and lateral collateral ligaments, popliteal fossa, <strong>pes anserine bursa</strong>, iliotibial band, quadriceps and patellar tendons, hamstring tendons</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Extension</small><strong>0&deg;</strong></div>
+          <div><small>Flexion</small><strong>135&deg;</strong></div>
+        </div>
+        <p>Feel for crepitus.</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Lateral and medial stability</td></tr>
+            <tr><td><strong>Valgus stress</strong></td><td data-label="How">Leg tucked under your arm, knee slightly bent. Push the knee <strong>in</strong>.</td><td data-label="Positive">Laxity or pain: <strong>medial collateral ligament</strong></td></tr>
+            <tr><td><strong>Varus stress</strong></td><td data-label="How">Same hold, push the knee <strong>out</strong>.</td><td data-label="Positive">Laxity or pain: <strong>lateral collateral ligament</strong></td></tr>
+            <tr><td class="grp" colspan="3">Anterior cruciate ligament</td></tr>
+            <tr><td><strong>Lachman</strong></td><td data-label="How">Knee 30&deg;. Hold the femur, pull the tibia forward.</td><td data-label="Positive">More give than the other side (<strong>best test</strong>)</td></tr>
+            <tr><td><strong>Anterior drawer</strong></td><td data-label="How">Hip 45&deg;, knee 90&deg;, sit on the foot, hamstrings relaxed. Pull the tibia forward.</td><td data-label="Positive">More give than the other side</td></tr>
+            <tr><td class="grp" colspan="3">Posterior cruciate ligament</td></tr>
+            <tr><td><strong>Posterior drawer</strong></td><td data-label="How">Same position. Push the tibia back.</td><td data-label="Positive">More give than the other side</td></tr>
+            <tr><td><strong>Sag sign</strong></td><td data-label="How">Hips 45&deg;, knees 90&deg;; look from the side.</td><td data-label="Positive">Tibia sags back</td></tr>
+            <tr><td class="grp" colspan="3">Patella</td></tr>
+            <tr><td><strong>Patellar apprehension</strong></td><td data-label="How">Quads relaxed, knee slightly bent. Push the patella outward.</td><td data-label="Positive">Patient feels it will give way</td></tr>
+            <tr><td><strong>Osmond-Clarke / patellar grind</strong></td><td data-label="How">Knee straight, push the patella down toward the feet; they tighten the quads.</td><td data-label="Positive">Pain: patellofemoral pain syndrome</td></tr>
+            <tr><td class="grp" colspan="3">Meniscus</td></tr>
+            <tr><td><strong>McMurray</strong></td><td data-label="How">Fingers on the joint lines. Fully bend, rotate the foot, then straighten.</td><td data-label="Positive">Painful click or locking</td></tr>
+            <tr><td><strong>Thessaly</strong></td><td data-label="How">Standing on one leg (hold their hands), knee 5&deg; then 20&deg; bent; twist in and out 3 times.</td><td data-label="Positive">Joint-line pain, locking, catching</td></tr>
+            <tr><td><strong>Duck walk</strong> (crouch compression)</td><td data-label="How">Squat and walk in the squat.</td><td data-label="Positive">Joint-line pain = meniscus; front-of-knee pain = patellofemoral</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish</div>
+        <div class="finish">
+          <div><b>Joints above &amp; below</b>Hip, ankle</div>
+          <div><b>Gait</b>Antalgia, alignment, weakness</div>
+          <div><b>Neurovascular</b>Peripheral pulses; motor, sensory, reflexes</div>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="../../../assets/images/week-9/knee-1/mcl-valgus.jpg" alt="A drawing of the knee from the front with a red arrow labelled valgus-producing force pushing on the lateral side, opening the medial side and tearing the medial collateral ligament, with the anterior cruciate ligament labelled in the notch." loading="lazy">
+            <span class="fig-cap"><strong>Valgus</strong> opens the medial side. Slide from 9.6.</span>
+          </figure>
+          <figure>
+            <img src="../../../assets/images/week-9/knee-1/lcl-varus.jpg" alt="A drawing of the knee from the front with a red arrow labelled varus-producing force pushing on the medial side, opening the lateral side and tearing the lateral collateral ligament, with the posterior and anterior cruciate ligaments labelled." loading="lazy">
+            <span class="fig-cap"><strong>Varus</strong> opens the lateral side. Slide from 9.6.</span>
+          </figure>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p>A warm knee means inflammation. <strong>Don't miss swelling</strong>: stand at the end of the bed and ask if one knee looks bigger. Ballottement shows moderate to large effusions; the fluid wave only small ones. Check alignment. When testing ligaments you <strong>must compare</strong> with the other side.</p>
+        </div>
+      </section>
+
+      <section id="ankle">
+        <h2>Ankle &amp; Foot</h2>
+        <div class="osce-meta"><span class="wk">Week 3</span><span>Also: knee + lumbar spine</span><span>Gait</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Across the toe joints, <strong>dactylitis</strong>, ankle joint, around the tibialis posterior, fibular and Achilles tendons</td></tr>
+            <tr><td>E</td><td>Erythema / bruising</td><td data-label="Look for">Ankle, midfoot, toe joints, Achilles; <strong>bruising</strong> over the lateral ankle</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Intrinsic foot muscles</td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for"><strong>Hallux valgus</strong>, claw and hammer toes, <strong>"too many toes"</strong>, hindfoot valgus/varus, <strong>pes planus / cavus</strong></td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Lateral ankle, metatarsal</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Toe joints (bunion, bunionette) &rarr; <strong>navicular</strong> &rarr; <strong>base of 5th metatarsal</strong> &rarr; distal tibia &rarr; <strong>medial malleolus</strong> &rarr; distal fibula &rarr; <strong>lateral malleolus</strong> &rarr; fibular head</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Deltoid (medial) ligament; lateral ligaments (<strong>anterior talofibular, calcaneofibular, posterior talofibular</strong>); plantar fascia; Achilles; tibialis posterior and fibular tendons</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Plantar flexion</small><strong>50&deg;</strong></div>
+          <div><small>Dorsiflexion</small><strong>20&deg;</strong></div>
+          <div><small>Inversion</small><strong>35&deg;</strong></div>
+          <div><small>Eversion</small><strong>20&deg;</strong></div>
+          <div><small>Big toe flexion</small><strong>45&deg;</strong></div>
+          <div><small>Big toe extension</small><strong>70&deg;</strong></div>
+        </div>
+        <p>Pain on movement?</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Achilles rupture</td></tr>
+            <tr><td><strong>Thompson</strong></td><td data-label="How">Prone, feet off the bed. Squeeze the calf.</td><td data-label="Positive">Foot doesn't move</td></tr>
+            <tr><td class="grp" colspan="3">Ligament instability</td></tr>
+            <tr><td><strong>Anterior drawer</strong></td><td data-label="How">Heel in your palm; pull the foot forward.</td><td data-label="Positive">Laxity: <strong>anterior talofibular</strong></td></tr>
+            <tr><td><strong>Talar tilt</strong></td><td data-label="How">Same grip; tilt the heel into inversion.</td><td data-label="Positive">Pain or laxity: <strong>calcaneofibular</strong></td></tr>
+            <tr><td><strong>Lateral ligament stress</strong></td><td data-label="How">Invert in plantar flexion / neutral / dorsiflexion.</td><td data-label="Positive">Anterior talofibular / calcaneofibular / posterior talofibular</td></tr>
+            <tr><td><strong>Passive external rotation</strong></td><td data-label="How">Knee bent 90&deg;; turn the foot outward.</td><td data-label="Positive">Pain above the ankle: <strong>high ankle sprain</strong></td></tr>
+            <tr><td class="grp" colspan="3">Deep vein thrombosis</td></tr>
+            <tr><td><strong>Homans</strong></td><td data-label="How">Passively dorsiflex the ankle.</td><td data-label="Positive">Calf pain</td></tr>
+            <tr><td class="grp" colspan="3">Morton's neuroma</td></tr>
+            <tr><td><strong>Metatarsal squeeze</strong></td><td data-label="How">Squeeze the metatarsal heads together.</td><td data-label="Positive">Pain or a click</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish</div>
+        <div class="finish">
+          <div><b>Joints above &amp; below</b>Knee, lumbar spine</div>
+          <div><b>Gait</b>Can they <strong>bear weight</strong>? Antalgia, alignment, weakness</div>
+          <div><b>Neurovascular</b>Dorsalis pedis and posterior tibial pulses; motor, sensory, reflexes</div>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="../../../assets/images/week-10/foot-and-ankle/ottawa-rules.jpg" alt="Diagram of the Ottawa ankle and foot rules: lateral and medial views with the malleolar zone, the 6 cm posterior edge or tip of each malleolus (A and B), the base of the 5th metatarsal (C) and the navicular (D). An ankle x-ray is needed for malleolar pain with tenderness at A or B or inability to bear weight; a foot x-ray for midfoot pain with tenderness at C or D or inability to bear weight." loading="lazy">
+            <span class="fig-cap"><strong>Ottawa foot and ankle rules</strong> (age 18 or over): can't bear weight for 4 steps, or bony tenderness within 6 cm of either malleolus, the navicular or the 5th metatarsal base. Slide from 10.3.</span>
+          </figure>
+          <figure>
+            <img src="../../../assets/images/week-10/foot-and-ankle/lateral-ligaments.jpg" alt="Slide titled Ankle Joint: Ligaments, Lateral Collateral: a lateral view of the ankle bones with the anterior talofibular ligament (green) from the lateral malleolus forward to the talus, the calcaneofibular ligament (pink) down to the calcaneus, and the posterior talofibular ligament (blue) behind." loading="lazy">
+            <span class="fig-cap"><strong>The three lateral ligaments.</strong> Slide from 10.3.</span>
+          </figure>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p>Most bunions are <strong>osteoarthritis of the big toe joint</strong>. Ankle pain: have them stand on their toes on each foot. Can't on one side &rarr; <strong>tibialis posterior tendon rupture</strong>. Flat foot: rise onto the toes. If the arch reappears it's <strong>supple</strong> pes planus. Pes planus can cause problems further up (leg, knee, hip, back).</p>
+        </div>
+      </section>
+
+      <div class="part-divider">
+        <span class="part-eyebrow">Week 1 &middot; Oct 27</span>
+        <h2>Spine</h2>
+      </div>
+
+      <section id="cspine">
+        <h2>Cervical Spine</h2>
+        <div class="osce-meta"><span class="wk">Week 1</span><span>Also: shoulder + thoracic spine</span><span>Gait</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Usually none unless trauma</td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Anterior neck</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Sternocleidomastoid, trapezius, deltoid; <strong>scan both arms</strong></td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for">Normal lordosis? <strong>Forward head posture</strong>, head tilt</td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Anterior or posterior surgical</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Occiput, spinous processes</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Sternocleidomastoids, cervical paraspinals, cervical and supraclavicular nodes, <strong>thyroid</strong>, <strong>carotid pulse</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Flexion</small><strong>90&deg;</strong></div>
+          <div><small>Extension</small><strong>90&deg;</strong></div>
+          <div><small>Rotation</small><strong>90&deg;</strong></div>
+          <div><small>Lateral flexion</small><strong>45&deg;</strong></div>
+        </div>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Nerve root compression</td></tr>
+            <tr><td><strong>Spurling's</strong></td><td data-label="How">Turn the head to one side, tilt it back, press down on top.</td><td data-label="Positive">Pain shooting down the arm</td></tr>
+            <tr><td><strong>Distraction</strong> (supine cervical traction)</td><td data-label="How">Supine; hands under the mastoids, gently pull the head toward you.</td><td data-label="Positive">Arm symptoms <strong>ease</strong></td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish: upper limb root screen</div>
+        <table class="data-table cs-stack">
+          <thead><tr><th>Root</th><th>Motor</th><th>Sensory</th><th>Reflex</th></tr></thead>
+          <tbody>
+            <tr><td><strong>C5</strong></td><td data-label="Motor">Shoulder abduction (supraspinatus first 30&deg;, then deltoid); elbow flexion</td><td data-label="Sensory">Lateral shoulder, lateral arm</td><td data-label="Reflex">Biceps, brachioradialis</td></tr>
+            <tr><td><strong>C6</strong></td><td data-label="Motor">Elbow flexion; wrist extension</td><td data-label="Sensory">Lateral forearm, thumb, index finger</td><td data-label="Reflex">Biceps, brachioradialis</td></tr>
+            <tr><td><strong>C7</strong></td><td data-label="Motor">Elbow extension; finger extension, wrist flexion</td><td data-label="Sensory">Middle finger</td><td data-label="Reflex">Triceps</td></tr>
+            <tr><td><strong>C8</strong></td><td data-label="Motor">Finger flexion</td><td data-label="Sensory">Ring and little finger, medial forearm</td><td data-label="Reflex">Finger flexors</td></tr>
+            <tr><td><strong>T1</strong></td><td data-label="Motor">Finger abduction and adduction</td><td data-label="Sensory">Medial arm</td><td data-label="Reflex">Finger flexors</td></tr>
+          </tbody>
+        </table>
+        <div class="finish">
+          <div><b>Gait</b>Spasticity or ataxia: <strong>cervical myelopathy</strong></div>
+          <div><b>Vascular</b>Upper-limb pulses</div>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearl</span>
+          <p>Cervical radiculopathy usually presents as <strong>arm pain, not neck pain</strong>. Examine the neck and screen the roots in anyone with arm pain.</p>
+        </div>
+      </section>
+
+      <section id="lspine">
+        <h2>Lumbar Spine</h2>
+        <div class="osce-meta"><span class="wk">Week 1</span><span>Also: hip + thoracic spine</span><span>Gait</span></div>
+
+        <div class="osce-step"><span class="n">1</span>Look</div>
+        <table class="data-table seads cs-stack">
+          <tbody>
+            <tr><td>S</td><td>Swelling</td><td data-label="Look for">Usually none unless trauma</td></tr>
+            <tr><td>E</td><td>Erythema</td><td data-label="Look for">Over the paraspinals</td></tr>
+            <tr><td>A</td><td>Atrophy</td><td data-label="Look for">Paraspinals; <strong>scan both legs</strong></td></tr>
+            <tr><td>D</td><td>Deformity</td><td data-label="Look for">Increased or flat lordosis, <strong>scoliosis</strong>, iliac crests level?</td></tr>
+            <tr><td>S</td><td>Scars</td><td data-label="Look for">Midline surgical</td></tr>
+            <tr><td>+</td><td>Other</td><td data-label="Look for"><strong>Hairy patch, sacral dimple</strong> (dysraphism), <strong>caf&eacute;-au-lait spots</strong>, fasciculations, leg alignment standing</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">2</span>Feel</div>
+        <table class="data-table cs-stack">
+          <tbody>
+            <tr><td><strong>Bony</strong></td><td data-label="Feel">Spinous processes &rarr; iliac crests &rarr; posterior superior iliac spines &rarr; ischial tuberosities &rarr; greater trochanters &rarr; sacroiliac joints</td></tr>
+            <tr><td><strong>Soft tissue</strong></td><td data-label="Feel">Paraspinals, gluteals, piriformis</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">3</span>Move</div>
+        <div class="rom">
+          <div><small>Flexion</small><strong>&check;</strong></div>
+          <div><small>Extension</small><strong>&check;</strong></div>
+          <div><small>Lateral flexion</small><strong>&check;</strong></div>
+          <div><small>Rotation</small><strong>&check;</strong></div>
+        </div>
+        <p>No degrees given. Is it <strong>smooth and symmetric</strong>? Watch for scoliosis when they bend forward (<strong>Adam's forward bend test</strong>).</p>
+
+        <div class="osce-step"><span class="n">4</span>Special tests</div>
+        <table class="data-table test-group cs-stack">
+          <thead><tr><th>Test</th><th>How</th><th>Positive</th></tr></thead>
+          <tbody>
+            <tr><td class="grp" colspan="3">Inflammatory pathology</td></tr>
+            <tr><td><strong>Modified Schober</strong></td><td data-label="How">Mark the dimples of Venus, 10 cm above and 5 cm below (15 cm). Bend forward.</td><td data-label="Positive">Grows to <strong>under 20 cm</strong></td></tr>
+            <tr><td class="grp" colspan="3">Sacroiliac joint</td></tr>
+            <tr><td><strong>FABER</strong>, <strong>thigh thrust</strong></td><td data-label="How">See <a href="#hip">Hip</a>.</td><td data-label="Positive">Back/buttock pain</td></tr>
+            <tr><td class="grp" colspan="3">Hip flexion contracture</td></tr>
+            <tr><td><strong>Thomas</strong></td><td data-label="How">See <a href="#hip">Hip</a>.</td><td data-label="Positive">Leg won't lie flat</td></tr>
+            <tr><td class="grp" colspan="3">Nerve root tension</td></tr>
+            <tr><td><strong>Straight leg raise</strong></td><td data-label="How">Supine, knee straight; lift the affected leg.</td><td data-label="Positive">Radiating leg pain (L5, S1)</td></tr>
+            <tr><td><strong>Las&egrave;gue / Braggard's</strong></td><td data-label="How">Lower just below the painful point, then dorsiflex the ankle.</td><td data-label="Positive">Pain returns</td></tr>
+            <tr><td><strong>Bowstring</strong></td><td data-label="How">After a positive raise, bend the knee slightly and press the back of the knee.</td><td data-label="Positive">Sciatic pain</td></tr>
+            <tr><td><strong>Crossed leg raise</strong></td><td data-label="How">Lift the <strong>good</strong> leg.</td><td data-label="Positive">Pain in the <strong>bad</strong> leg</td></tr>
+            <tr><td><strong>Femoral stretch</strong></td><td data-label="How">Prone; bend the knee, extend the hip.</td><td data-label="Positive">Front-of-thigh pain (L2&ndash;L4)</td></tr>
+            <tr><td class="grp" colspan="3">Leg length</td></tr>
+            <tr><td><strong>Leg length</strong></td><td data-label="How">See <a href="#hip">Hip</a>.</td><td data-label="Positive">Unequal</td></tr>
+          </tbody>
+        </table>
+
+        <div class="osce-step"><span class="n">5</span>Finish: lower limb root screen</div>
+        <table class="data-table cs-stack">
+          <thead><tr><th>Root</th><th>Motor</th><th>Sensory</th><th>Reflex</th></tr></thead>
+          <tbody>
+            <tr><td><strong>L3</strong></td><td data-label="Motor">Knee extension, hip adduction</td><td data-label="Sensory">Medial thigh</td><td data-label="Reflex">Knee (L2&ndash;L4)</td></tr>
+            <tr><td><strong>L4</strong></td><td data-label="Motor">Ankle dorsiflexion</td><td data-label="Sensory">Medial leg</td><td data-label="Reflex">Knee (L2&ndash;L4)</td></tr>
+            <tr><td><strong>L5</strong></td><td data-label="Motor">Big toe extension, inversion</td><td data-label="Sensory">Lateral leg, top of foot</td><td data-label="Reflex">&mdash;</td></tr>
+            <tr><td><strong>S1</strong></td><td data-label="Motor">Plantar flexion (tiptoe walk)</td><td data-label="Sensory">Lateral foot, sole</td><td data-label="Reflex">Ankle</td></tr>
+          </tbody>
+        </table>
+        <div class="finish">
+          <div><b>Also check</b><strong>Babinski</strong>; where appropriate, <strong>saddle anaesthesia</strong> and <strong>rectal tone</strong></div>
+          <div><b>Gait</b>Antalgia; <strong>foot drop</strong> (radiculopathy)</div>
+          <div><b>Vascular</b>Lower-limb pulses</div>
+        </div>
+        <div class="fig-row">
+          <figure>
+            <img src="../../../assets/images/week-7/intro-msk-anatomy/dermatomes.jpg" alt="Slide titled Dermatomes: front and back drawings of the body with dermatome bands from C2 to S5, and a coloured anterior and posterior dermatome map. C6 runs to the thumb, C7 the middle finger, C8 the little finger, L4 the medial leg, L5 the dorsum of the foot and S1 the lateral foot and sole." loading="lazy">
+            <span class="fig-cap"><strong>Dermatomes</strong> for both root screens. Slide from 7.1.</span>
+          </figure>
+        </div>
+        <div class="reasoning-box">
+          <span class="reasoning-tag">Pearls</span>
+          <p>Schober measures <strong>lumbar flexion</strong> in inflammatory spine disease; it says nothing about the sacroiliac joints. Inflammatory back pain? Add chest expansion, sacroiliac tests, enthesitis and a skin check. Work <strong>standing &rarr; sitting &rarr; supine &rarr; prone</strong>.</p>
+        </div>
+      </section>
+
+      <section id="extras">
+        <h2>Also in the Objectives</h2>
+        <p><strong>Accessibility:</strong> be ready to describe how you'd <strong>adapt</strong> a manoeuvre or your instructions for a patient with a physical disability, while still getting the information you need.</p>
+        <details class="osce-xray">
+          <summary>X-ray views (in the objectives, not examined in the sessions)</summary>
+          <table class="data-table cs-stack">
+            <thead><tr><th>Joint</th><th>Views</th><th>Look for</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Shoulder</strong></td><td data-label="Views">AP, scapular Y</td><td data-label="Look for">Dislocation: humeral head anterior on the Y view</td></tr>
+              <tr><td><strong>Elbow</strong></td><td data-label="Views">AP, lateral, oblique radial head</td><td data-label="Look for">Effusion on the lateral; osteoarthritis</td></tr>
+              <tr><td><strong>Wrist</strong></td><td data-label="Views">AP, lateral, ulnar deviation (scaphoid)</td><td data-label="Look for"><strong>Colles</strong> = dorsal angulation; <strong>Smith</strong> = volar; ulnar styloid fracture</td></tr>
+              <tr><td><strong>Hip</strong></td><td data-label="Views">AP, lateral</td><td data-label="Look for">Osteoarthritis; neck, intertrochanteric, subtrochanteric fractures</td></tr>
+              <tr><td><strong>Knee</strong></td><td data-label="Views">AP (standing), lateral, skyline, tunnel</td><td data-label="Look for">Osteoarthritis, patellar position, effusion</td></tr>
+              <tr><td><strong>Ankle / foot</strong></td><td data-label="Views">AP, lateral, mortise</td><td data-label="Look for">Fractures at the Ottawa points</td></tr>
+              <tr><td><strong>Cervical</strong></td><td data-label="Views">AP, lateral, flexion/extension, open mouth, swimmer's</td><td data-label="Look for">Alignment, disc height, odontoid fracture, down to T1</td></tr>
+              <tr><td><strong>Lumbar</strong></td><td data-label="Views">AP, lateral, oblique ("Scotty dog")</td><td data-label="Look for">Disc height, spondylolisthesis, pars</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.9rem;color:var(--color-text-muted);">Osteoarthritis anywhere: <strong>loss of joint space, osteophytes, subchondral sclerosis, subchondral cysts</strong>.</p>
+        </details>
+      </section>
+
+      <p class="topic-source">
+        Follows the &ldquo;Western University MSK Clinical Methods Course Objectives&rdquo; (CS2 MSK Student Module, 2026&ndash;27) section by section: the Look, Feel and Move items, ranges of motion, special-test groupings, root tables, gait notes and pearls are the document's own, in its order. The objectives name the tests but don't describe them. The &ldquo;how&rdquo; column comes from the MSK Medicine videos the module assigns. Thigh thrust, apparent leg length and passive external rotation aren't in those videos, so they use the standard technique. Small differences from the videos: the videos add the belly press for subscapularis, treat Osmond-Clarke and the patellar grind as one test, and give the medial hamstring as an L5 reflex (the objectives leave L5 blank). The objectives' root tables give biceps and brachioradialis for both C5 and C6, and &ldquo;finger flexors&rdquo; for C8 and T1. These are kept as written. The figures are slides from the PoM2 lecture pages (7.1, 8.5, 9.2, 9.5, 9.6, 10.3).
+      </p>
+
+      <div class="topic-nav">
+        <a href="../index.html">&larr; Musculoskeletal</a>
+        <a href="#approach">Back to the top &uarr;</a>
+      </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    POM2 &mdash; a work in progress.
+  </footer>
+
+  <script src="../../../assets/js/toc.js"></script>
+  <script src="../../../assets/js/topics.js"></script>
+  <script src="../../../assets/js/search.js"></script>
+</body>
+</html>
