@@ -5882,6 +5882,8 @@ a.home-unit:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(20
 .home-kicker {
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.3);
   background: color-mix(in srgb, var(--color-primary) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--color-primary) 30%, transparent);
 }
@@ -5947,10 +5949,12 @@ a.home-unit:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(20
   position: absolute;
   inset: 0 0 auto 0;
   height: 4px;
+  background: var(--unit-color);
   background: linear-gradient(90deg, var(--unit-color), color-mix(in srgb, var(--unit-color) 40%, #fff));
 }
 .home-unit-num {
   font-size: 2.4rem;
+  background: var(--unit-color);
   background: linear-gradient(135deg, var(--unit-color), color-mix(in srgb, var(--unit-color) 45%, #fff));
   -webkit-background-clip: text;
           background-clip: text;
@@ -5977,6 +5981,7 @@ a.home-unit:hover {
 .home-tool:hover::after { transform: scale(1.4); }
 .home-tool-icon {
   color: #fff;
+  background: var(--tool-color);
   background: linear-gradient(135deg, var(--tool-color), color-mix(in srgb, var(--tool-color) 55%, #fff));
   box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--tool-color) 70%, transparent);
 }
@@ -6006,18 +6011,8 @@ a.home-unit:hover {
 }
 .home-extra:hover { box-shadow: 0 16px 34px -16px color-mix(in srgb, var(--em-color, #dc2626) 70%, transparent); }
 
-/* Entrance animation */
-.home-hero-text > *, .home-mosaic, .home-section { animation: home-rise 0.7s cubic-bezier(.2,.7,.2,1) both; }
-.home-hero-text > :nth-child(2) { animation-delay: 0.05s; }
-.home-hero-text > :nth-child(3) { animation-delay: 0.12s; }
-.home-hero-text > :nth-child(4) { animation-delay: 0.18s; }
-.home-hero-text > :nth-child(5) { animation-delay: 0.24s; }
-.home-mosaic { animation-delay: 0.15s; }
-.home-section { animation-delay: 0.3s; }
-@keyframes home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
 @media (prefers-reduced-motion: reduce) {
-  .home-hero h1 span, .home-mosaic a, .home-hero-text > *, .home-mosaic, .home-section { animation: none !important; }
+  .home-hero h1 span, .home-mosaic a { animation: none !important; }
 }
 @media (max-width: 480px) {
   .home-mosaic a:nth-child(n) { transform: none; }

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>POM2 Study Notes</title>
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261126e">
 </head>
 <body>
 
@@ -144,23 +144,6 @@
     POM2 Study Notes &middot; built lecture by lecture
   </footer>
 
-  <script>
-    /* Count the hero numbers up once, unless reduced motion is on. */
-    (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      document.querySelectorAll('.home-numbers dt').forEach(function (el) {
-        var end = parseInt(el.textContent.replace(/,/g, ''), 10), t0 = null, dur = 1100;
-        function step(t) {
-          if (!t0) t0 = t;
-          var p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
-          el.textContent = v.toLocaleString('en-US');
-          if (p < 1) requestAnimationFrame(step);
-        }
-        el.textContent = '0';
-        requestAnimationFrame(step);
-      });
-    })();
-  </script>
   <script src="assets/js/topics.js"></script>
   <script src="assets/js/search.js"></script>
 </body>
