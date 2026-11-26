@@ -23,102 +23,144 @@
     </div>
   </header>
 
-  <main>
-    <div class="hero">
-      <div class="hero-eyebrow">Principles of Medicine 2</div>
-      <h1>POM2 Study Notes</h1>
-      <p>Lecture-by-lecture notes for every module, built from the slides and recordings, with a question bank and system reviews to test yourself.</p>
-      <ul class="home-stats" aria-label="Site at a glance">
-        <li><strong>4</strong><span>units</span></li>
-        <li><strong>137</strong><span>lecture pages</span></li>
-        <li><strong>1,208</strong><span>practice questions</span></li>
-        <li><strong>10</strong><span>system reviews</span></li>
-      </ul>
-    </div>
+  <main class="home">
 
-    <h2 class="section-label">Course units</h2>
-    <div class="unit-grid">
-
-      <a class="unit-card is-linked" style="--unit-color:#6d28d9" href="units/endocrinology/index.html">
-        <span class="unit-card-index">Unit 1</span>
-        <h3>Endocrinology</h3>
-        <p>Diabetes, thyroid, calcium and bone, and pituitary and adrenal disease.</p>
-        <div class="unit-card-meta"><span>Weeks 1&ndash;3</span><span>Open &rarr;</span></div>
-      </a>
-
-      <a class="unit-card is-linked" style="--unit-color:#db2777" href="units/female-reproductive/index.html">
-        <span class="unit-card-index">Unit 2</span>
-        <h3>Female Reproductive</h3>
-        <p>Bleeding and pelvic pain, fertility, pregnancy care, and labour and birth.</p>
-        <div class="unit-card-meta"><span>Weeks 4&ndash;6</span><span>Open &rarr;</span></div>
-      </a>
-
-      <a class="unit-card is-linked" style="--unit-color:#2563eb" href="units/musculoskeletal/index.html">
-        <span class="unit-card-index">Unit 3</span>
-        <h3>Musculoskeletal</h3>
-        <p>Anatomy of the back and limbs, fractures and sports injuries, and rheumatology.</p>
-        <div class="unit-card-meta"><span>Weeks 7&ndash;12</span><span>Open &rarr;</span></div>
-      </a>
-
-      <a class="unit-card is-linked" style="--unit-color:#0891b2" href="units/neurology/index.html">
-        <span class="unit-card-index">Unit 4</span>
-        <h3>Neurology</h3>
-        <p>Neuroanatomy, neurophysiology and clinical localization, from cranial nerves to stroke imaging.</p>
-        <div class="unit-card-meta"><span>Weeks 12&ndash;13</span><span>Open &rarr;</span></div>
-      </a>
-
-      <div class="unit-card is-disabled" style="--unit-color:#be123c">
-        <span class="unit-card-index">Unit 5</span>
-        <h3>Psychiatry</h3>
-        <p>Mood, thought and behavioural disorders, and their clinical management.</p>
-        <div class="unit-card-meta"><span class="badge coming-soon">Coming soon</span></div>
+    <section class="home-hero">
+      <div class="home-hero-text">
+        <span class="home-kicker">Principles of Medicine 2</span>
+        <h1>Every lecture, <span>one clear page.</span></h1>
+        <p>Study notes built from the slides and recordings: the key figures, summary tables and the module's own check questions, plus a question bank and system reviews to test yourself.</p>
+        <div class="home-cta">
+          <a class="home-btn home-btn-primary" href="#units">Browse the units</a>
+          <a class="home-btn home-btn-ghost" href="qbank/index.html">Practice questions &rarr;</a>
+        </div>
+        <dl class="home-numbers">
+          <div><dt>137</dt><dd>lecture pages</dd></div>
+          <div><dt>1,208</dt><dd>questions</dd></div>
+          <div><dt>10</dt><dd>system reviews</dd></div>
+        </dl>
       </div>
+      <div class="home-mosaic" aria-label="Figures from the lectures">
+        <a href="units/endocrinology/index.html" style="--unit-color:#6d28d9">
+          <img src="assets/images/week-1/diabetes-pathophysiology-t1dm-t2dm/t1dm-cd3-histology.jpg" alt="Pancreatic islet with immune-stained T cells, from the type 1 diabetes lecture." loading="eager">
+          <span>Endocrinology</span>
+        </a>
+        <a href="units/female-reproductive/index.html" style="--unit-color:#db2777;--focus:20% 50%">
+          <img src="assets/images/week-2/gyn-histology-embryogenesis/bilaminar-disc.jpg" alt="Drawing of the bilaminar embryonic disc with amniotic cavity and yolk sac." loading="eager">
+          <span>Reproductive</span>
+        </a>
+        <a href="units/musculoskeletal/index.html" style="--unit-color:#2563eb;--focus:60% 75%">
+          <img src="assets/images/week-8/brachial-plexus/cords-branches.jpg" alt="Diagram of the brachial plexus cords and terminal branches." loading="eager">
+          <span>Musculoskeletal</span>
+        </a>
+        <a href="units/neurology/index.html" style="--unit-color:#0891b2;--focus:55% 45%">
+          <img src="assets/images/week-12/cranial-cavity/blood-supply.jpg" alt="Drawing of the arterial blood supply to the brain through the carotid and vertebral arteries." loading="eager">
+          <span>Neurology</span>
+        </a>
+      </div>
+    </section>
 
-    </div>
+    <section class="home-section" id="units">
+      <div class="home-section-head">
+        <h2>Course units</h2>
+        <p>Worked through in course order. Each unit splits into weeks, then one page per lecture.</p>
+      </div>
+      <div class="home-units">
+        <a class="home-unit" style="--unit-color:#6d28d9" href="units/endocrinology/index.html">
+          <span class="home-unit-num">01</span>
+          <h3>Endocrinology</h3>
+          <p>Diabetes, thyroid, calcium and bone, pituitary and adrenal disease.</p>
+          <div class="home-unit-meta"><span>Weeks 1&ndash;3</span><span>29 lectures</span></div>
+        </a>
+        <a class="home-unit" style="--unit-color:#db2777" href="units/female-reproductive/index.html">
+          <span class="home-unit-num">02</span>
+          <h3>Female Reproductive</h3>
+          <p>Bleeding and pelvic pain, fertility, pregnancy care, labour and birth.</p>
+          <div class="home-unit-meta"><span>Weeks 4&ndash;6</span><span>42 lectures</span></div>
+        </a>
+        <a class="home-unit" style="--unit-color:#2563eb" href="units/musculoskeletal/index.html">
+          <span class="home-unit-num">03</span>
+          <h3>Musculoskeletal</h3>
+          <p>Back and limb anatomy, fractures and sports injuries, rheumatology.</p>
+          <div class="home-unit-meta"><span>Weeks 7&ndash;12</span><span>44 lectures</span></div>
+        </a>
+        <a class="home-unit" style="--unit-color:#0891b2" href="units/neurology/index.html">
+          <span class="home-unit-num">04</span>
+          <h3>Neurology</h3>
+          <p>Neuroanatomy, neurophysiology and clinical localization.</p>
+          <div class="home-unit-meta"><span>Weeks 12&ndash;13</span><span>22 lectures</span></div>
+        </a>
+        <div class="home-unit is-soon" style="--unit-color:#be123c">
+          <span class="home-unit-num">05</span>
+          <h3>Psychiatry</h3>
+          <p>Mood, thought and behavioural disorders and their management.</p>
+          <div class="home-unit-meta"><span>Coming soon</span></div>
+        </div>
+      </div>
+    </section>
 
-    <h2 class="section-label">Study tools</h2>
-    <div class="unit-grid">
+    <section class="home-section">
+      <div class="home-section-head">
+        <h2>Study tools</h2>
+        <p>Test what you've read, then go back to what you missed.</p>
+      </div>
+      <div class="home-tools">
+        <a class="home-tool" style="--tool-color:#7c3aed" href="qbank/index.html">
+          <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M9.8 8.2a2.3 2.3 0 1 1 3.1 2.2c-.6.2-.9.7-.9 1.3v.3"/><path d="M12 14.2h.01"/></svg></span>
+          <div>
+            <h3>Question Bank</h3>
+            <p>1,208 patient-style questions by unit and lecture, in tutor or timed mode, with mock exams.</p>
+          </div>
+        </a>
+        <a class="home-tool" style="--tool-color:#0d9488" href="review/index.html">
+          <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span>
+          <div>
+            <h3>System Reviews</h3>
+            <p>Endocrine and reproductive systems end to end: warm-up, high-yield tables, final quiz.</p>
+          </div>
+        </a>
+        <a class="home-tool" style="--tool-color:#ca8a04" href="topics/index.html">
+          <span class="home-tool-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5V21l-7-4.5L5 21V4.5A1.5 1.5 0 0 1 6.5 3z"/></svg></span>
+          <div>
+            <h3>Topics to Review</h3>
+            <p>Your own list of weak spots: tap <strong>+ Review</strong> on any page to save it.</p>
+          </div>
+        </a>
+      </div>
+    </section>
 
-      <a class="unit-card is-linked" style="--unit-color:#7c3aed" href="qbank/index.html">
-        <span class="unit-card-index">Practice</span>
-        <h3>Question Bank</h3>
-        <p>1,208 patient-style questions sorted by unit and lecture. Tutor or timed mode, mock exams, and missed questions that come back until they stick.</p>
-        <div class="unit-card-meta"><span>Endo &middot; Repro &middot; MSK</span><span>Open &rarr;</span></div>
-      </a>
-
-      <a class="unit-card is-linked" style="--unit-color:#0d9488" href="review/index.html">
-        <span class="unit-card-index">Consolidate</span>
-        <h3>System Reviews</h3>
-        <p>Whole-system reviews, each with a warm-up, the high-yield tables and figures, and a final quiz.</p>
-        <div class="unit-card-meta"><span>Endo &middot; Repro</span><span>Open &rarr;</span></div>
-      </a>
-
-      <a class="unit-card is-linked" style="--unit-color:#ca8a04" href="topics/index.html">
-        <span class="unit-card-index">Track</span>
-        <h3>Topics to Review</h3>
-        <p>Your own list of weak spots. Tap <strong>+ Review</strong> on any page to save it here and come back later.</p>
-        <div class="unit-card-meta"><span>Saved on this device</span><span>Open &rarr;</span></div>
-      </a>
-
-    </div>
-
-    <h2 class="section-label">Beyond the course</h2>
-    <div class="unit-grid">
-
-      <a class="unit-card is-linked" style="--unit-color:#dc2626" href="emerg/index.html">
-        <span class="unit-card-index">Emergency Medicine</span>
-        <h3>Emerg Cheat Sheets</h3>
+    <section class="home-section">
+      <a class="home-extra" href="emerg/index.html">
+        <span class="home-extra-tag">Beyond the course &middot; Emergency medicine</span>
+        <h3>Emerg cheat sheets</h3>
         <p>One-screen sheets on common emergency presentations and upper-limb injuries, from Rosen's Emergency Medicine.</p>
-        <div class="unit-card-meta"><span>8 sheets</span><span>Open &rarr;</span></div>
+        <span class="home-extra-link">Open the 8 sheets &rarr;</span>
       </a>
+    </section>
 
-    </div>
   </main>
 
   <footer class="site-footer">
     POM2 Study Notes &middot; built lecture by lecture
   </footer>
 
+  <script>
+    /* Count the hero numbers up once, unless reduced motion is on. */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.querySelectorAll('.home-numbers dt').forEach(function (el) {
+        var end = parseInt(el.textContent.replace(/,/g, ''), 10), t0 = null, dur = 1100;
+        function step(t) {
+          if (!t0) t0 = t;
+          var p = Math.min((t - t0) / dur, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent = v.toLocaleString('en-US');
+          if (p < 1) requestAnimationFrame(step);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      });
+    })();
+  </script>
   <script src="assets/js/topics.js"></script>
   <script src="assets/js/search.js"></script>
 </body>
