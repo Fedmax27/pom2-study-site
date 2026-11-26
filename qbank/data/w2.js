@@ -13,7 +13,7 @@
   /* ---------------------------------------------------- 2.1 Thyroid dysfunction */
   qb(L.tdy, "#thyrotoxicosis-differential", ["weekly-endo-Q22", "Weekly quiz"],
     "A 43-year-old has 3 weeks of fatigue, cold intolerance and constipation. TSH 34 mIU/L (0.3–5.0), free T4 7 pmol/L (11–22). Eight weeks ago he had a sore throat with a tender lower neck, tremor, palpitations, loose stools and 5 lb weight loss, all of which settled with ibuprofen. Most likely diagnosis?",
-    ["Subacute (de Quervain) thyroiditis", "Hashimoto thyroiditis", "Graves disease", "Toxic multinodular goitre", "Papillary thyroid carcinoma"],
+    ["Subacute (de Quervain) thyroiditis", "Hashimoto (chronic lymphocytic) thyroiditis", "Graves disease", "Toxic multinodular goitre", "Papillary thyroid carcinoma"],
     0,
     "A <b>painful, tender thyroid after a viral illness</b>, then a short thyrotoxic phase (stored hormone leaking out), then <b>hypothyroidism</b> as the damaged gland can't make hormone. That's the classic triphasic course of subacute thyroiditis, and most patients recover. Hashimoto is painless with no thyrotoxic lead-in; Graves and toxic nodules don't turn into hypothyroidism on their own.");
 
@@ -25,50 +25,50 @@
 
   qb(L.tdy, "#diagnostic-pathway", ["module-endo-Q99", "Module case"],
     "A 48-year-old has tremor and heat intolerance. The thyroid is mildly enlarged, more on the right, with no definite nodule, no tenderness and no eye signs. No family history of autoimmunity. TSH &lt; 0.01, FT4 28 (11–22), FT3 11.0 (3.5–6.5). What test do you order next?",
-    ["Radioactive iodine uptake and scan", "Thyroid ultrasound", "Anti-TPO antibodies", "Pituitary MRI", "Fine needle aspiration"],
+    ["Radioiodine uptake scan", "Thyroid ultrasound with Doppler", "Anti-thyroid peroxidase antibodies", "MRI of the pituitary", "Ultrasound-guided fine needle aspiration"],
     0,
     "The labs already prove overt thyrotoxicosis; the question is <b>why</b>, and <b>RAI uptake and scan</b> is the best single test for that. Here you can't diagnose Graves clinically: the goitre is asymmetric, there are no eye signs, no family history, so autonomous nodular tissue is possible. Ultrasound describes structure, not function; anti-TPO is a Hashimoto marker; and a suppressed TSH rules out a pituitary cause.");
 
   qb(L.tdy, "#hyper-treatment", ["module-endo-Q102", "Module case"],
     "A 38-year-old has a tender thyroid and pain on swallowing 3 weeks after a cold. She has heat intolerance, tremor and bothersome palpitations; she is hemodynamically stable. What treatment?",
-    ["Beta-blocker and an NSAID", "Methimazole, beta-blocker and an NSAID", "Beta-blocker until radioactive iodine ablation", "Total thyroidectomy", "No treatment"],
+    ["Beta-blocker and an NSAID", "Methimazole, beta-blocker and an NSAID", "Beta-blocker until radioactive iodine ablation", "Total thyroidectomy", "An NSAID alone, no beta-blocker"],
     0,
     "Subacute thyroiditis is a <b>leakage</b> thyrotoxicosis: the gland releases preformed hormone, it isn't making new hormone, so <b>thionamides do nothing</b> and RAI wouldn't even be taken up. Treatment is supportive: <b>beta-blocker</b> for adrenergic symptoms, <b>NSAID</b> for pain (prednisone if severe). Then watch for a hypothyroid phase.");
 
   qb(L.tdy, "#function-tests", ["module-endo-Q103", "Module case"],
     "A healthy 24-year-old's fitness tracker shows a resting heart rate in the 50s. His mother has hypothyroidism and he's worried. TSH is 2.0 (0.3–4.5). He has no pituitary symptoms. What do you suggest?",
-    ["Reassure; periodic TSH checks given his family history", "Anti-TPO antibodies", "Thyroid ultrasound", "Free T4 to rule out central hypothyroidism", "A trial of low-dose levothyroxine"],
+    ["Reassure him, with an occasional TSH", "Check anti-TPO antibodies for early Hashimoto's", "A thyroid ultrasound to look for early disease", "Free T4 to rule out central hypothyroidism", "A trial of low-dose levothyroxine for 3 months"],
     0,
     "A <b>normal TSH rules out primary thyroid dysfunction</b>, and that ends the work-up in someone without pituitary disease. His family history justifies an occasional TSH. Anti-TPO changes nothing in a euthyroid person; ultrasound answers a structural question he doesn't have. Central hypothyroidism is the exception to 'stop at a normal TSH', but only when there's a reason to suspect the pituitary.");
 
   qb(L.tdy, "#hypo-differential", ["hippo-endo-Q26", "HippoNotes"],
     "A 50-year-old has bradycardia, cold intolerance and weight gain. TSH high, free T4 low. No previous thyroid disease, surgery, radioiodine or neck radiation, no lithium or amiodarone, and no features of pituitary disease. What next?",
-    ["Diagnose Hashimoto thyroiditis and start levothyroxine", "Order anti-TPO and anti-thyroglobulin antibodies", "Order a radioactive iodine uptake scan", "Order a free T3", "Order a thyroid ultrasound"],
+    ["Start levothyroxine for presumed Hashimoto's", "Order anti-TPO and anti-thyroglobulin antibodies", "Order a radioactive iodine uptake scan", "Order a free T3 to confirm the diagnosis", "Order a thyroid ultrasound before treating"],
     0,
     "Once past treatment, drugs and pituitary disease are excluded, primary hypothyroidism in Canada is <b>Hashimoto until proven otherwise</b>: treat it. Antibodies are sensitive but almost never change management; free T3 isn't needed for hypothyroidism; RAI scans are for working up a <i>low</i> TSH; ultrasound only if there's a nodule.");
 
   qb(L.tdy, "#hypo-treatment", ["reviews-endo-Q45", "Written from review slides"],
     "A 79-year-old with stable angina and a previous MI has primary hypothyroidism: TSH 24, free T4 low. How should levothyroxine be started?",
-    ["Low dose, titrated up slowly, with TSH rechecked every 4–6 weeks",
-     "Full replacement (~1.6 mcg/kg/day) from day one",
-     "Liothyronine (T3) for a faster response",
-     "Hold off until TSH exceeds 50",
-     "Full dose with weekly TSH checks"],
+    ["Low dose, increased slowly every 4–6 weeks",
+     "Full replacement dose from day one, by weight",
+     "Liothyronine (T3) first, for a faster response",
+     "Hold off on treatment until the TSH exceeds 50",
+     "Full dose from day one with weekly TSH checks"],
     0,
     "Full replacement is about 1.5–1.6 mcg/kg/day for a healthy young adult, but in the <b>elderly or with coronary disease, start low and go slow</b>: a sudden rise in metabolic demand can provoke ischemia. Levothyroxine's half-life is about a week, so <b>steady state takes ~6 weeks</b>: recheck TSH at 4–6 weeks, not sooner.");
 
   qb(L.tdy, "#thyrotoxicosis-differential", ["new-endo-Q74", "DSSG cases"],
     "A 70-year-old has thyrotoxicosis with a suppressed TSH. Which history items are worth asking about specifically because they can cause it? <i>(Select all that apply.)</i>",
-    ["Amiodarone, even if stopped months ago", "CT scan with iodinated contrast in the past few weeks", "'Natural' thyroid or glandular supplements bought online", "Recent pregnancy or delivery", "Lithium for 10 years"],
+    ["Amiodarone, even if stopped months ago", "A CT with iodinated contrast last month", "'Natural' thyroid or glandular supplements", "Recent pregnancy or delivery", "Lithium for bipolar disorder over the past 10 years"],
     [0, 1, 2, 3],
     "Causes of thyrotoxicosis sort into <b>synthesis</b> (Graves, toxic adenoma, MNG), <b>leakage</b> (postpartum, subacute, painless thyroiditis) and <b>exogenous</b> hormone (over-replacement, unregulated animal-thyroid supplements). An <b>iodine load</b> (contrast, amiodarone, which lingers for months) can trigger hyperthyroidism in a nodular gland or cause thyroiditis. Lithium mostly causes <i>hypo</i>thyroidism.");
 
   qb(L.tdy, "#thyrotoxicosis-differential", ["new-endo-Q84", "DSSG cases"],
     "A 26-year-old, 10 weeks postpartum, had palpitations and tremor that are already improving. Her thyroid is barely enlarged and non-tender; TSH is suppressed with a high-normal free T4. You diagnose postpartum thyroiditis. What follow-up is needed?",
-    ["Check TSH over the coming months for a hypothyroid phase",
-     "None once the palpitations stop",
-     "Monthly free T4 and T3 indefinitely",
-     "Repeat radioiodine scans",
+    ["Recheck her TSH over the next few months",
+     "None, once the palpitations have settled",
+     "Monthly free T4 and T3 for the rest of her life",
+     "Repeat radioiodine scans every few months",
      "Start methimazole to prevent recurrence"],
     0,
     "Thyroiditis leaks a finite store of hormone, so it <b>burns out → hypothyroid phase</b> (sometimes permanent). Follow <b>TSH</b> to catch it; that phase arrives months later, when fatigue gets blamed on the new baby. Methimazole has nothing to block. Note: RAI scans are avoided while breastfeeding.");
@@ -81,11 +81,11 @@
 
   qb(L.tdy, "#hyper-treatment", ["new-endo-Q190", "Weekly Rounds"],
     "Two weeks after abdominal surgery, a 57-year-old with 6 months of weight loss despite a big appetite is confused, febrile to 39.5 °C, HR 132, BP 110/52, SpO₂ 88%. He has a symmetric non-tender goitre and brisk reflexes. Labs are pending. What should happen now in the ED?",
-    ["Oxygen, IV fluids, cooling and a beta-blocker; look for and treat the precipitant",
-     "Start levothyroxine",
+    ["Resuscitate and start a beta-blocker without waiting for labs",
+     "Start levothyroxine for a presumed myxedema crisis",
      "Antipyretics and observation until the thyroid results return",
-     "Emergency total thyroidectomy",
-     "Radioactive iodine ablation"],
+     "Emergency total thyroidectomy once he is stable",
+     "Radioactive iodine ablation as soon as possible"],
     0,
     "This is <b>thyroid storm</b> until proven otherwise (fever, tachycardia, delirium, GI symptoms) in someone with untreated Graves features, precipitated by surgery or infection. Don't wait for the TSH: supportive care plus a <b>beta-blocker</b> now, cultures, and treat the trigger. Definitive blocking therapy follows (a thionamide, then iodine, plus steroids). Surgery and RAI aren't emergency treatments.");
 
@@ -98,11 +98,11 @@
 
   qb(L.pth, "#hypocalcemia-tx", ["new-endo-Q95", "DSSG cases"],
     "Six months after thyroidectomy, she has permanent hypoparathyroidism. Which long-term regimen is right?",
-    ["Calcitriol, oral calcium, a thiazide, and levothyroxine",
-     "Cholecalciferol alone",
-     "A loop diuretic to raise calcium",
-     "Recombinant PTH as standard first line",
-     "Calcium alone"],
+    ["Calcitriol, calcium, a thiazide and levothyroxine",
+     "Cholecalciferol and calcium, plus levothyroxine",
+     "Calcium and a loop diuretic, plus levothyroxine",
+     "Recombinant PTH alone as standard first-line therapy",
+     "Oral calcium alone, plus levothyroxine"],
     0,
     "Without PTH she can't activate vitamin D, so give it <b>already activated: calcitriol</b>, plus elemental calcium. A <b>thiazide</b> reduces urinary calcium and stone risk (the reverse of its role in hypercalcemia, where it's avoided); loop diuretics lower calcium. She has no thyroid, so she needs levothyroxine too. Aim for low-normal calcium to limit hypercalciuria.");
 
@@ -115,17 +115,17 @@
 
   qb(L.nod, "#management", ["reviews-endo-Q46", "Written from review slides"],
     "A 46-year-old has a 2.5 cm thyroid nodule and mild heat intolerance. TSH 0.05 mIU/L. What is the most appropriate next investigation?",
-    ["Radioactive iodine uptake and scan", "Ultrasound-guided FNA", "Hemithyroidectomy", "Serum calcitonin", "Repeat TSH in 6 months"],
+    ["Radioiodine uptake scan", "Ultrasound-guided fine needle aspiration", "Diagnostic hemithyroidectomy", "Serum calcitonin level", "Repeat TSH in 6 months"],
     0,
     "A <b>low TSH diverts the pathway to a radioiodine scan</b>. A hot (autonomous) nodule is benign: treat the hyperthyroidism (often with RAI), no FNA. A cold nodule goes back to ultrasound and TI-RADS. Biopsying a hot nodule is the error this sequence prevents (its cytology can look worrying).");
 
   qb(L.nod, "#nodule-framework", ["module-endo-Q110", "Elentra module"],
     "An ultrasound report gives a nodule a TI-RADS category. Which features feed into the TI-RADS <b>score</b>?",
-    ["Composition, echogenicity, shape, margin and echogenic foci, but not size",
-     "Size and margin only",
-     "Composition and size only",
-     "Vascularity and size",
-     "Patient age and family history"],
+    ["Composition, echogenicity, shape, margin and echogenic foci",
+     "Size, margin, vascularity and growth since the last scan",
+     "Composition, size, vascularity and the patient's age",
+     "Echogenicity, size, vascularity and lymph node status",
+     "Patient age, sex, family history and radiation exposure"],
     0,
     "TI-RADS scores what the nodule <b>looks like</b>: composition, echogenicity, taller-than-wide shape, margins, echogenic foci (microcalcifications). <b>Size enters afterwards</b>, as the threshold for whether that category gets FNA or follow-up. A small TR5 can need biopsy while a large TR3 is followed.");
 
@@ -149,11 +149,11 @@
 
   qb(L.nod, "#follicular", ["new-endo-Q90", "DSSG cases"],
     "FNA of a growing 2.3 cm nodule reads 'Bethesda IV: follicular neoplasm'. What does that mean and what next?",
-    ["Indeterminate (roughly a quarter to a third malignant); molecular testing or diagnostic hemithyroidectomy",
-     "Benign; discharge",
-     "Non-diagnostic; repeat the FNA",
-     "Malignant; total thyroidectomy and neck dissection",
-     "Medullary carcinoma; check calcitonin"],
+    ["Indeterminate; molecular testing or a hemithyroidectomy",
+     "Benign; discharge with a repeat ultrasound in 2 years",
+     "Non-diagnostic; repeat the FNA under ultrasound",
+     "Malignant; total thyroidectomy with a central neck dissection",
+     "Medullary carcinoma; check calcitonin and CEA"],
     0,
     "Bethesda IV is <b>indeterminate</b>. Follicular adenoma and carcinoma have <b>identical nuclei</b>; only <b>capsular or vascular invasion</b> separates them, and that is only visible in the resected specimen, so repeating the FNA can't settle it. Options are molecular testing or a <b>diagnostic hemithyroidectomy</b> (which also cures an adenoma). Papillary carcinoma is the opposite: its nuclei <i>are</i> the diagnosis on FNA.");
 
@@ -169,11 +169,11 @@
 
   qb(L.nod, "#management", ["new-endo-Q100", "CBL cases"],
     "After surgery for papillary thyroid cancer, what decides whether a patient gets radioactive iodine?",
-    ["Her ATA recurrence-risk category (size, extrathyroidal extension, nodes, histology, completeness of resection, metastases)",
-     "Everyone with papillary cancer gets RAI",
-     "No one with papillary cancer needs RAI",
-     "Only whether her TSH is suppressed",
-     "Her serum calcitonin"],
+    ["Her ATA risk of recurrence (tumour, nodes, spread)",
+     "Nothing: everyone with papillary cancer gets RAI",
+     "Nothing: no one with papillary cancer needs RAI",
+     "Whether her TSH stays suppressed on levothyroxine",
+     "Her serum calcitonin after surgery"],
     0,
     "RAI is <b>risk-adapted</b>: low risk (small, intrathyroidal, no aggressive features) generally no RAI; intermediate (nodes, minor extension, aggressive histology) generally favoured; high (gross extrathyroidal extension, incomplete resection, distant metastases) recommended. Calcitonin is the medullary marker; thyroglobulin is the follow-up marker for differentiated cancer.");
 
@@ -185,9 +185,9 @@
 
   qb(L.nod, "#aggressive", ["new-endo-Q108", "CBL cases"],
     "A woman in her late 50s has a rapidly growing neck mass. Ultrasound shows a large thyroid mass with abnormal nodes. The differential is lymphoma vs anaplastic vs poorly differentiated carcinoma. What is the best next step?",
-    ["Tissue sampling (FNA or core) with flow cytometry, and ask the lab to rush it",
-     "Repeat ultrasound in 6 weeks",
-     "Start radiotherapy empirically",
+    ["Urgent biopsy with flow cytometry",
+     "Repeat the ultrasound in 6 weeks to assess growth",
+     "Start radiotherapy empirically to shrink the mass",
      "Total thyroidectomy before any sampling",
      "Levothyroxine suppression and review in 3 months"],
     0,
@@ -213,47 +213,47 @@
 
   qb(L.op, "#assessment", ["module-endo-Q92", "Slide concept check"],
     "Which of these is <b>not</b> an input to the FRAX fracture-risk calculator?",
-    ["Parental history of vertebral fracture", "Personal history of fragility fracture", "Current smoking", "Alcohol ≥ 3 units/day", "Height and weight"],
+    ["Parental history of vertebral fracture", "Personal history of fragility fracture", "Current smoking", "Alcohol ≥ 3 units/day", "Personal history of rheumatoid arthritis"],
     0,
     "FRAX asks about a parent's <b>hip</b> fracture, not vertebral. Other inputs: age, sex, BMI, prior fracture, smoking, alcohol, glucocorticoids, rheumatoid arthritis, secondary osteoporosis, and (optionally) femoral neck BMD. Classic trick: one word swapped in a real risk factor.");
 
   qb(L.op, "#definition", ["new-endo-Q111", "CBL cases"],
     "A 69-year-old has a lumbar spine T-score of −2.7 and a femoral neck T-score of −2.4. No fractures. Does she have osteoporosis?",
-    ["Yes: the lowest site counts, and her spine is below −2.5",
-     "No: her femoral neck is above −2.5",
-     "No: she hasn't had a fragility fracture",
+    ["Yes, because her lowest site is below −2.5",
+     "No: her femoral neck, the site that counts, is above −2.5",
+     "No: she hasn't had a fragility fracture yet",
      "Only if her 10-year fracture risk is above 20%",
-     "Only if her Z-score is also low"],
+     "Only if her Z-score is also below −2.0"],
     0,
     "Three independent routes to the diagnosis: <b>T-score ≤ −2.5 at any site</b>, a <b>fragility fracture</b>, or <b>10-year risk > 20%</b>. Any one is enough. A normal-ish hip doesn't cancel an osteoporotic spine. The Z-score (age-matched) flags secondary causes; it isn't the diagnostic number in postmenopausal women.");
 
   qb(L.op, "#pharmacotherapy", ["new-endo-Q114", "CBL cases"],
     "Same patient, 2 years later: spine T −2.9, femoral neck −2.7, FRAX major fracture risk 15%, hip 4.4%. Still no fractures, healthy, good calcium and vitamin D. Treat?",
-    ["It's a shared decision: she's in the moderate-risk band with no fragility fracture",
-     "Must treat: her 10-year risk went up from 12% to 15%",
-     "Must treat: any T-score below −2.5 mandates drug therapy",
-     "Never treat at moderate risk",
-     "Treat only once her risk exceeds 30%"],
+    ["Discuss it: at moderate risk, treatment is a shared decision",
+     "Must treat: her 10-year risk has climbed from 12% to 15%",
+     "Must treat: any T-score below −2.5 mandates drug therapy by itself",
+     "Don't treat: drugs are never used at moderate risk",
+     "Treat only once her 10-year risk exceeds 30%"],
     0,
     "Risk bands: &lt; 10% low, <b>10–20% moderate</b>, > 20% high. In the moderate band, treatment is <b>individualized</b> and is strongly favoured by a <b>hip or vertebral fracture or > 2 other fragility fractures</b> (especially within 2 years). She has none, so deferring is reasonable. (High-risk patients clearly get treated.)");
 
   qb(L.op, "#adverse", ["new-endo-Q116", "CBL cases"],
     "Three months into oral alendronate, a 70-year-old has intolerable upper GI pain despite taking it correctly. What are good alternatives?",
-    ["Denosumab (SC every 6 months) or IV zoledronic acid (yearly)",
-     "Halve the alendronate dose",
-     "Stop all osteoporosis treatment",
-     "Raloxifene",
+    ["Denosumab or IV zoledronic acid",
+     "Halve the alendronate dose and take it with food",
+     "Stop all osteoporosis treatment for a year",
+     "Raloxifene, a SERM, taken daily",
      "Teriparatide as first-line replacement"],
     0,
     "The problem is the <b>oral route</b> (esophagus, stomach), not the bisphosphonate class. Bypass the gut with <b>IV zoledronic acid</b> (still a bisphosphonate) or <b>SC denosumab</b>. Anabolic agents are reserved for very high risk or treatment failure.");
 
   qb(L.op, "#pharmacotherapy", ["module-endo-Q94", "Module case"],
     "A woman took denosumab on schedule for 5 years and has now broken her hip anyway. She has no contraindications. Best option?",
-    ["Switch to a bone-forming agent (e.g., romosozumab or teriparatide), then follow with an antiresorptive",
-     "Continue denosumab",
-     "Switch to risedronate",
-     "Switch to raloxifene",
-     "Stop all treatment"],
+    ["Switch to a bone-forming agent such as teriparatide",
+     "Continue denosumab, since it was taken on schedule",
+     "Switch to risedronate, a different antiresorptive",
+     "Switch to raloxifene to protect the spine and hip",
+     "Stop all treatment: the drug has failed her"],
     0,
     "A fracture <b>despite adherent antiresorptive therapy</b> is treatment failure, one of the indications for <b>anabolic</b> therapy (with recent severe vertebral fracture, or > 2 vertebral fractures with a T-score below −2.5). Raloxifene has no hip data. Anabolic courses must be <b>followed by an antiresorptive</b> (after 1 year of romosozumab, 2 of teriparatide) or the gain is lost; stopping denosumab without follow-on therapy causes rebound vertebral fractures.");
 
@@ -265,11 +265,11 @@
 
   qb(L.op, "#pharmacotherapy", ["hippo-endo-Q33", "HippoNotes"],
     "A patient with osteoporosis and a prior hip fracture has had 6 months of romosozumab without problems. How do you continue?",
-    ["Complete 12 months of romosozumab, then switch to an antiresorptive such as zoledronic acid",
+    ["Finish 12 months, then switch to an antiresorptive",
      "Continue romosozumab indefinitely while it's working",
-     "Add teriparatide",
-     "Switch to raloxifene after 12 months",
-     "Stop at 6 months; the gain is permanent"],
+     "Add teriparatide now for a stronger effect",
+     "Finish 12 months, then stop all treatment",
+     "Stop now at 6 months; the gain is permanent"],
     0,
     "Romosozumab (anti-sclerostin) is given for <b>12 months</b> and must be <b>followed by an antiresorptive</b>, or the bone gained is lost. Pick one with hip data (bisphosphonate or denosumab), not raloxifene. Romosozumab's key warning is cardiovascular events (avoid after recent MI or stroke).");
 
@@ -286,38 +286,38 @@
 
   qb(L.hpg, "#gonadotropins", ["workbook-repro-Q5", "Workbook · Reproduction"],
     "Why does only one follicle usually ovulate, while the rest of the cohort becomes atretic?",
-    ["Rising estradiol lowers FSH, and only the follicle with the most FSH receptors (most sensitive) keeps growing",
-     "LH selectively destroys the smaller follicles",
-     "GnRH acts directly on the dominant follicle",
-     "Progesterone from the dominant follicle kills the others",
-     "The dominant follicle secretes hCG"],
+    ["Falling FSH leaves only the most FSH-sensitive follicle growing",
+     "An early LH surge selectively destroys the smaller follicles",
+     "GnRH acts directly on the largest follicle, sparing it alone",
+     "Progesterone from the dominant follicle makes the others atretic",
+     "The dominant follicle secretes hCG, which starves the others"],
     0,
     "As estradiol and inhibin rise, <b>FSH falls</b>. Follicles that can't keep up lose their FSH support and undergo <b>atresia</b>; the most FSH-sensitive follicle (most receptors, and it acquires LH receptors) stays dominant and responds to the LH surge. That's also why exogenous FSH in IVF produces multiple follicles.");
 
   qb(L.hpg, "#steroids", ["module-endo-Q137", "Elentra module"],
     "Which statement correctly contrasts spermatogenesis with oogenesis?",
-    ["Spermatogenesis runs continuously from puberty and gives four haploid cells; oocytes are arrested in meiosis before birth",
-     "Spermatogenesis happens in the epididymis",
-     "Spermatocytes arrest in prophase I until fertilization",
-     "Spermatogenesis is completed before birth",
-     "Both produce one gamete per meiosis"],
+    ["Sperm form continuously from puberty; oocytes arrest before birth",
+     "Spermatogenesis happens in the epididymis; oogenesis in the tube",
+     "Spermatocytes arrest in prophase I until fertilization, like oocytes",
+     "Spermatogenesis is completed before birth; oogenesis at puberty",
+     "Both produce one gamete per meiosis, plus polar bodies"],
     0,
     "Spermatogenesis occurs in the <b>seminiferous tubules</b> (testosterone and FSH via Sertoli cells), starts at <b>puberty</b>, runs without arrest and yields <b>four haploid spermatids</b> per spermatocyte (spermiogenesis then matures them; the epididymis stores and matures sperm). Oocytes are laid down <b>before birth</b>, arrested in prophase I until ovulation and in metaphase II until fertilization, and each meiosis yields one ovum plus polar bodies.");
 
   /* ---------------------------------------------------- 2.7 Histology & embryology */
   qb(L.hist, "#tract", ["module-endo-Q111", "Elentra module"],
     "Which pairing of vulvar site and epithelium is correct?",
-    ["Labia majora: keratinized squamous epithelium with hair and glands; labia minora: non-keratinized squamous, usually without adnexa",
-     "Labia majora: non-keratinized squamous; labia minora: keratinized with hair follicles",
-     "Labia majora: urothelium",
-     "Labia minora: ciliated columnar",
-     "Both: glandular columnar epithelium"],
+    ["Majora: keratinized with hair; minora: non-keratinized, no hair",
+     "Majora: non-keratinized, no hair; minora: keratinized with hair",
+     "Majora: urothelium; minora: keratinized squamous with hair",
+     "Majora: keratinized with hair; minora: ciliated columnar",
+     "Both: glandular columnar epithelium with mucous glands"],
     0,
     "The labia majora are <b>skin</b> (keratinized, with hair follicles, sebaceous, eccrine and apocrine glands), so they get skin diseases (lichen sclerosus, squamous carcinoma). The minora are <b>non-keratinized</b> with usually no adnexa.");
 
   qb(L.hist, "#tract", ["module-endo-Q112", "Elentra module"],
     "What are the layers of the vaginal wall, from inside out?",
-    ["Mucosa (non-keratinized squamous), muscularis, adventitia",
+    ["Mucosa, muscularis, adventitia",
      "Mucosa, muscularis, serosa",
      "Endometrium, myometrium, serosa",
      "Mucosa, myometrium, serosa",
@@ -333,11 +333,11 @@
 
   qb(L.hist, "#tract", ["module-endo-Q117", "Elentra module"],
     "On histology, the epithelium of the fallopian tube has which surface specialization, and why does it matter clinically?",
-    ["Cilia, which move the ovum toward the uterus; damage to them raises ectopic pregnancy risk",
-     "Microvilli for absorption",
-     "Keratin for protection",
-     "Stereocilia for sperm capacitation",
-     "None: it's smooth squamous epithelium"],
+    ["Cilia; damage to them raises the risk of an ectopic",
+     "Microvilli; they absorb tubal fluid for the embryo",
+     "Keratin; loss of it after infection raises cancer risk",
+     "Stereocilia; they capacitate sperm before fertilization",
+     "None; it's smooth squamous epithelium like the vagina"],
     0,
     "Tubal mucosa is ciliated and secretory columnar epithelium. <b>Cilia plus peristalsis</b> move the conceptus toward the uterus. After salpingitis (chlamydia, gonorrhea) or tubal surgery, transport fails and the embryo implants in the tube: <b>ectopic pregnancy</b>.");
 
@@ -349,13 +349,13 @@
 
   qb(L.hist, "#ovary", ["module-endo-Q123", "Elentra module"],
     "Ovarian tumours are named by their cell of origin. Which cell gives rise to a <b>germ cell</b> tumour such as a dermoid (mature teratoma)?",
-    ["Oocyte", "Granulosa cell", "Theca cell", "Surface epithelium", "Ovarian stroma"],
+    ["The oocyte", "The granulosa cell", "The theca cell", "The surface epithelium", "The ovarian stroma"],
     0,
     "<b>Oocytes → germ cell tumours</b> (teratoma, dysgerminoma, yolk sac tumour). Granulosa and theca cells → <b>sex cord-stromal</b> tumours (often hormonally active: granulosa cell tumours make estrogen). Surface epithelium → <b>epithelial</b> tumours, the most common ovarian malignancies.");
 
   qb(L.hist, "#week1", ["module-endo-Q125", "Elentra module"],
     "At the 4-cell stage, each blastomere is separated, cultured to a blastocyst and transferred into a separate uterus. What would you expect?",
-    ["Four genetically identical babies", "One baby", "Four genetically different babies", "Four babies with major malformations", "No births"],
+    ["Four genetically identical babies", "One baby, from the strongest blastomere", "Four genetically different babies", "Four genetically abnormal babies", "No births: separated blastomeres can't develop"],
     0,
     "Early blastomeres are <b>totipotent</b> (each can still form a whole embryo plus membranes) and they're <b>clones</b> (mitosis from one zygote). That's the basis of <b>monozygotic twinning</b>, and the reason the 'all or nothing' rule holds in weeks 1–2: lost cells can be replaced.");
 
@@ -373,7 +373,7 @@
 
   qb(L.hist, "#teratogens", ["module-endo-Q130", "Module case"],
     "A newborn has bilateral cataracts and sensorineural deafness. Which maternal exposure do you suspect?",
-    ["Rubella infection early in pregnancy", "Alcohol", "Diagnostic X-ray", "Smoking", "Undernutrition"],
+    ["Rubella infection", "Heavy alcohol use", "A diagnostic X-ray", "Smoking throughout pregnancy", "Severe undernutrition"],
     0,
     "<b>Congenital rubella</b>: cataracts, sensorineural deafness and heart defects (PDA). The risk is greatest in the first trimester, while eye and inner ear are forming, which is why rubella immunity is checked before or early in pregnancy. Alcohol gives the facial and neurodevelopmental picture of FASD; diagnostic X-ray doses are rarely teratogenic.");
 
@@ -385,11 +385,11 @@
 
   qb(L.hist, "#teratogens", ["module-endo-Q132", "Module case"],
     "A 26-year-old has binge-drunk most weekends. She has now missed two periods and is pregnant (~8 weeks). Should you be concerned about the exposure so far?",
-    ["Yes: weeks 3–8 are the embryonic period, the most sensitive window for major malformations",
-     "No: it's too early in development to matter",
-     "No: she isn't dependent on alcohol",
+    ["Yes: weeks 3–8 are the most sensitive window",
+     "No: it's still too early in development to matter",
+     "No: binge drinking matters only if she's dependent",
      "No: early exposures are always 'all or nothing'",
-     "Only if she keeps drinking after 20 weeks"],
+     "Only if she keeps drinking past 20 weeks"],
     0,
     "'All or nothing' applies to <b>weeks 1–2 only</b>. <b>Weeks 3–8</b> (organogenesis) are the <b>critical period</b> for major structural anomalies, and she has been drinking through it. There's no known safe amount or pattern of alcohol in pregnancy; binge drinking gives high peak levels. Advise stopping now; ongoing exposure still affects brain development.");
 

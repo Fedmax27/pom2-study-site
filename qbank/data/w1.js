@@ -35,9 +35,9 @@
 
   qb(L.path, "#t1dm", ["new-endo-Q40", "DSSG cases"],
     "Agnes, 32, a commercial pilot, has 3 weeks of thirst and polyuria. Random glucose is 25.4 mmol/L and urine shows 3+ glucose with no ketones. She has a normal BMI. Which results would most support type 1 rather than type 2 diabetes?",
-    ["Positive pancreatic autoantibodies with a low C-peptide",
+    ["Positive autoantibodies and a low C-peptide",
      "A high C-peptide with a high fasting insulin",
-     "An A1c above 10%",
+     "A very high A1c (above 10%) at diagnosis",
      "Absence of urine ketones at presentation",
      "A 2-hour OGTT glucose above 11.1 mmol/L"],
     0,
@@ -106,11 +106,11 @@
 
   qb(L.t1, "#insulin-regimens", ["hippo-endo-Q3", "HippoNotes"],
     "Mark, 18, was just diagnosed with type 1 diabetes. He works rotating factory shifts and often skips meals. Which regimen best protects him from hypoglycemia?",
-    ["One long-acting basal dose plus rapid-acting insulin before each meal he actually eats",
-     "Twice-daily premixed insulin at fixed times",
+    ["Basal insulin once daily plus rapid-acting insulin only when he eats",
+     "Premixed insulin twice daily, timed to his breakfast and supper",
      "NPH at breakfast and bedtime with rapid-acting at breakfast and supper",
-     "Two long-acting doses plus two fixed rapid-acting doses",
-     "Long-acting insulin alone"],
+     "Two long-acting doses plus fixed rapid-acting doses at set times",
+     "Long-acting insulin alone, with extra doses on long shifts"],
     0,
     "Basal-bolus separates the two jobs: the basal dose covers between-meal needs, and each bolus is tied to a meal. <b>If he skips the meal, he skips that bolus</b>. Premixed and NPH regimens have fixed peaks that need food on schedule, which is exactly what he can't guarantee. Basal alone leaves meals uncovered.");
 
@@ -166,9 +166,9 @@
   /* ---------------------------------------------------- 1.3 Insulin pharmacology */
   qb(L.ins, "#prandial-insulins", ["module-endo-Q10", "Elentra module"],
     "A 58-year-old injects <b>regular human insulin</b> immediately before each meal. Her 2-hour post-meal readings are 13–15 mmol/L and she has lows at 3–4 hours. Which change best fits the problem?",
-    ["Switch to a rapid-acting analogue such as lispro or aspart",
-     "Switch to NPH before meals",
-     "Double the regular insulin dose",
+    ["Switch to a rapid-acting analogue",
+     "Switch to NPH insulin before each meal",
+     "Double the regular insulin dose before meals",
      "Inject the regular insulin after the meal instead",
      "Add a second bedtime dose of glargine"],
     0,
@@ -189,19 +189,19 @@
 
   qb(L.ins, "#structure-activity", ["hippo-endo-Q15", "HippoNotes"],
     "Only the insulin <b>monomer</b> activates the insulin receptor. What best explains why a basal analogue like degludec lasts so much longer than lispro?",
-    ["It forms large multi-hexamer depots (and binds albumin), releasing monomers slowly",
-     "It binds the insulin receptor irreversibly",
-     "It escapes hepatic first-pass metabolism",
-     "It is absorbed only through lymphatics",
-     "It is a pro-drug activated slowly in the kidney"],
+    ["It forms multi-hexamer depots that release monomers slowly",
+     "It binds the insulin receptor irreversibly, so each dose acts for days",
+     "It escapes hepatic first-pass metabolism, so less is cleared early",
+     "It is absorbed only through lymphatics, which drain slowly",
+     "It is a pro-drug that the kidney activates slowly over a day"],
     0,
     "Onset and duration depend on <b>how fast monomers dissociate</b> from aggregates. Prandial analogues are engineered to dissociate faster; basal analogues slower: degludec forms multi-hexamers plus albumin binding, detemir dihexamers plus albumin, glargine microprecipitates, and NPH protamine-zinc. Same receptor, different release kinetics.");
 
   qb(L.ins, "#what-is-insulin", ["workbook-endo-Q85", "Workbook · Endocrine"],
     "A 34-year-old nurse without diabetes has recurrent confusion with documented glucose of 2.0 mmol/L. During an episode: insulin very high, <b>C-peptide low</b>, beta-hydroxybutyrate low, sulfonylurea screen negative. What is the most likely cause?",
-    ["Surreptitious injection of exogenous insulin",
-     "Insulinoma",
-     "Surreptitious sulfonylurea use",
+    ["Factitious insulin injection",
+     "Insulin-secreting tumour (insulinoma)",
+     "Hidden sulfonylurea ingestion",
      "Adrenal insufficiency",
      "Prolonged fasting"],
     0,
@@ -228,11 +228,11 @@
 
   qb(L.app, "#function-example", ["module-endo-Q20", "Elentra module"],
     "A 66-year-old with COPD has a round face, easy bruising, proximal weakness and new hyperglycemia. Before you order a dexamethasone suppression test, what is the most important step?",
-    ["Take a careful medication history for any glucocorticoid, including inhaled, topical or injected",
-     "Order a pituitary MRI",
-     "Measure plasma ACTH",
-     "Order an adrenal CT",
-     "Start ketoconazole"],
+    ["Ask about every steroid he uses, including inhalers",
+     "Order a pituitary MRI to look for a corticotroph adenoma",
+     "Measure plasma ACTH to tell pituitary from adrenal causes",
+     "Order an adrenal CT to look for a cortisol-secreting adenoma",
+     "Start ketoconazole to lower cortisol while you investigate"],
     0,
     "<b>Exogenous glucocorticoid is the most common cause of Cushing syndrome</b>, and a COPD patient has had many chances to get it (prednisone bursts, high-dose inhaled steroid). Exogenous steroid suppresses ACTH and the patient's own cortisol, which confuses every biochemical test. Ask 'could this be an outside source of hormone?' before testing or imaging.");
 
@@ -241,60 +241,60 @@
     "Jon, 22, has type 1 diabetes on rapid-acting insulin before each meal and glargine 16 units at bedtime. A1c 8.4%. His week (mmol/L):<table><tr><th></th><th>Breakfast</th><th>Lunch</th><th>Supper</th><th>Bedtime</th></tr><tr><td>Mon</td><td>4.2</td><td>6.8</td><td>12.3</td><td>16.7</td></tr><tr><td>Tue</td><td>3.9</td><td>12.5</td><td>14.6</td><td>18.2</td></tr><tr><td>Thu</td><td>3.2</td><td>6.9</td><td>8.5</td><td>4.7</td></tr><tr><td>Sat</td><td>2.8</td><td>11.4</td><td>13.4</td><td>8.4</td></tr><tr><td>Sun</td><td>3.9</td><td>9.4</td><td>14.3</td><td>15.9</td></tr></table>Which set of changes is right?",
     ["Lower bedtime glargine; raise the lunch and supper rapid-acting doses",
      "Raise bedtime glargine; lower the lunch and supper rapid-acting doses",
-     "Raise the breakfast rapid-acting dose only",
-     "Lower every dose by 20%",
+     "Lower bedtime glargine; raise the breakfast rapid-acting dose",
+     "Raise bedtime glargine; raise the lunch and supper rapid-acting doses",
      "No change; repeat the A1c in 3 months"],
     0,
     "Read the <b>columns</b>, then fix the insulin acting <b>before</b> each abnormal reading (by ~10–20%). Waking lows → the overnight basal (bedtime glargine) is too much. High pre-supper → the <b>lunch</b> bolus is too small. High bedtime → the <b>supper</b> bolus is too small. Fix the lows first.");
 
   qb(L.t1, "#dose-adjustment", ["new-endo-Q28", "DSSG cases"],
     "Steve, 37, has had type 1 diabetes for 27 years. A1c 11.0%. Over two weeks his fingersticks range from 2 to 20 mmol/L with no pattern. What should you do first?",
-    ["Look for the causes of variability: injection sites (lipohypertrophy), bolus timing, over-treated lows, carb counting, gastroparesis",
-     "Increase all of his insulin doses by 20%",
-     "Switch him to twice-daily premixed insulin",
-     "Add a sulfonylurea",
-     "Start an insulin pump today"],
+    ["Look for causes of variability, starting with his injection sites",
+     "Increase all of his insulin doses by 20% to bring the A1c down",
+     "Switch him to twice-daily premixed insulin to simplify his routine",
+     "Add a sulfonylurea to cover the high readings",
+     "Start an insulin pump today to smooth out the swings"],
     0,
     "A 2–20 range is a <b>variability</b> problem, and more insulin won't fix variability (it makes the lows worse). Check for <b>lipohypertrophy</b> (erratic absorption), bolus timing (~15 min before meals), over-correcting lows, carb counting, and gastroparesis, and refer to diabetes education. Then intensify: basal-bolus → CGM → pump. Sulfonylureas do nothing without beta cells.");
 
   /* ---------------------------------------------------- 1.9 Glycemic goals */
   qb(L.goals, "#a1c-primacy", ["new-endo-Q26", "DSSG cases"],
     "Steve's A1c is 11.0%. Which statement about A1c is correct?",
-    ["It reflects average glucose over about the past 3 months and predicts microvascular complication risk",
-     "It reflects fasting glucose over the past week",
-     "It is unaffected by anemia or recent transfusion",
+    ["It reflects average glucose over roughly the past 3 months",
+     "It reflects only fasting glucose over the past week or so",
+     "It is unaffected by anemia, blood loss or a recent transfusion",
      "It mainly reflects post-meal peaks over the last 2 weeks",
-     "It is the same test as fructosamine"],
+     "It is the same test as fructosamine, just reported differently"],
     0,
     "A1c is glucose irreversibly attached to hemoglobin, integrating <b>~90 days</b> (the red cell lifespan). It's the best-validated predictor of <b>microvascular</b> complications, and lowering it reduces eye, kidney and nerve disease. Anything that changes red cell turnover (anemia, blood loss, transfusion, hemoglobinopathy) distorts it. Fructosamine (glycated serum protein) covers ~2–3 weeks.");
 
   qb(L.goals, "#target-selection", ["new-endo-Q27", "DSSG cases"],
     "Steve, 37, with 27 years of type 1 diabetes, has an A1c of 11.0%. After a lot of work he gets to 9.5% but no lower without frequent lows. How do you counsel him?",
-    ["The 1.5% drop has meaningfully lowered his complication risk even though he missed 7.0%",
+    ["The drop to 9.5% has already lowered his complication risk",
      "Unless he reaches 7.0% there is no benefit, so he must keep intensifying",
      "He should aim for under 6.0% and accept daily lows",
-     "Targets don't apply in long-standing type 1 diabetes",
-     "He should stop basal insulin to prevent the lows"],
+     "Targets don't apply once type 1 diabetes is long-standing",
+     "He should stop his basal insulin to prevent the lows"],
     0,
     "The target is <b>A1c ≤ 7.0% without unacceptable hypoglycemia</b>. Complication risk falls <b>continuously</b> with A1c, so 11.0 → 9.5 is real benefit even though it misses the target. About half of people with type 1 for 10+ years never reach 7%. Severe or frequent lows are the limit, not a price to pay.");
 
   qb(L.goals, "#target-selection", ["new-endo-Q45", "DSSG cases"],
     "Mira, 55, has type 2 diabetes on degludec and a seizure disorder. Her A1c is 6.9%; her log shows many readings of 3–4 mmol/L and occasional values of 13–15. No retinopathy, nephropathy or neuropathy. What is the best plan?",
-    ["Reduce the degludec by 10–20% and accept a higher A1c target (~7.5%)",
-     "Increase the degludec by 20% to treat the highs",
-     "No change: an A1c under 7% is ideal",
-     "Stop insulin and start a sulfonylurea",
-     "Add rapid-acting insulin with meals"],
+    ["Lower the degludec and relax her A1c target",
+     "Raise the degludec to bring down the high readings",
+     "Keep everything the same, since her A1c is under 7%",
+     "Stop insulin and start a sulfonylurea instead",
+     "Lower the degludec but add rapid-acting insulin with meals"],
     0,
     "Her control is <b>too tight for her</b>: lows can provoke seizures, and the occasional highs are probably rebounds from over-treated lows, not loss of control. Reduce the basal and loosen the target, especially with no microvascular complications to protect. A sulfonylurea would add more hypoglycemia, not less.");
 
   qb(L.goals, "#guiding-principles", ["new-endo-Q46", "DSSG cases"],
     "Walter, 81, has advanced dementia and lives in a nursing home; staff give his basal insulin. A1c 9.1%; most pre-meal readings are 8–12 mmol/L. He has no symptoms of hyperglycemia. What should you change?",
-    ["Nothing: aim to avoid symptomatic highs and any lows, not to reach 7%",
-     "Increase the basal insulin by 20%",
+    ["Nothing: his readings suit his goals of care",
+     "Increase the basal insulin by 20% to reach target",
      "Add rapid-acting insulin at every meal",
-     "Stop insulin altogether",
-     "Switch to a sulfonylurea for simplicity"],
+     "Stop insulin altogether now that he's in care",
+     "Switch to a sulfonylurea so staff can give pills"],
     0,
     "Targets follow <b>functional status and life expectancy</b>, not age alone: independent ≤ 7.0%, dependent &lt; 8.0%, frail or demented &lt; 8.5%, and near the end of life <b>no A1c target</b>, just no symptomatic highs and no lows. With advanced dementia his goal is comfort and safety. Tightening control would buy complication prevention he won't live to see, at the cost of lows he can't report. Stopping insulin risks symptomatic hyperglycemia; a sulfonylurea adds hypoglycemia.");
 })();
@@ -309,17 +309,17 @@
   /* ---------------------------------------------------- 1.5 T2DM diagnosis */
   qb(L.t2, "#thresholds", ["module-endo-Q84", "Slide concept check"],
     "The diagnostic cut-offs for diabetes (fasting ≥ 7.0 mmol/L, A1c ≥ 6.5%, 2-h OGTT ≥ 11.1) were chosen because they mark the point where the risk of which outcome rises sharply?",
-    ["Diabetic retinopathy", "Myocardial infarction", "Stroke", "Peripheral neuropathy", "Diabetic ketoacidosis"],
+    ["Diabetic retinopathy", "Myocardial infarction", "Stroke", "Diabetic neuropathy", "Diabetic ketoacidosis"],
     0,
     "The thresholds are set where <b>retinopathy</b> (a microvascular endpoint specific to hyperglycemia) starts to climb. T2DM is strongly <i>associated</i> with MI, stroke and amputation, but cardiovascular risk rises continuously from well below these numbers, so it can't define the cut-point. Being associated with an outcome isn't the same as being defined by it.");
 
   qb(L.t2, "#thresholds", ["reviews-endo-Q2", "Review practice question"],
     "A 52-year-old with a BMI of 31 has months of thirst and polyuria. Fasting glucose 8.2 mmol/L, A1c 7.2%, 2-hour OGTT 12.0 mmol/L. Normal creatinine and liver enzymes. What is the best next step?",
-    ["Diagnose type 2 diabetes; start lifestyle changes and metformin",
-     "Repeat the A1c in 3 months before making a diagnosis",
-     "Diagnose prediabetes and advise lifestyle changes only",
-     "Start basal insulin today",
-     "Start metformin plus an SGLT2 inhibitor together"],
+    ["Diagnose type 2 diabetes; lifestyle plus metformin",
+     "Hold off on a diagnosis; repeat the A1c in 3 months",
+     "Diagnose prediabetes; lifestyle changes only",
+     "Diagnose type 2 diabetes; start basal insulin today",
+     "Diagnose type 2 diabetes; metformin plus an SGLT2 inhibitor"],
     0,
     "He's symptomatic and <b>every test is in the diabetic range</b>, so there's nothing to confirm. Without severe symptoms, catabolism or contraindications, first line is <b>lifestyle + metformin</b>. Insulin first is for marked hyperglycemia with symptoms or weight loss; up-front dual therapy is for an A1c well above target (≥ 1.5% over).");
 
@@ -396,7 +396,7 @@
 
   qb(L.gld, "#dpp4-inhibitors", ["weekly-endo-Q2", "Weekly quiz"],
     "A patient is doing well on weekly semaglutide. Which class adds nothing and should not be added?",
-    ["DPP-4 inhibitor", "SGLT2 inhibitor", "Metformin", "Thiazolidinedione", "Basal insulin"],
+    ["DPP-4 inhibitor", "SGLT2 inhibitor", "Metformin", "Alpha-glucosidase inhibitor", "Basal insulin"],
     0,
     "A GLP-1 agonist already gives <b>~10× physiological GLP-1 activity</b> with a molecule DPP-4 can't break down. A DPP-4 inhibitor only raises your own GLP-1 about 2–3×, so on top of an agonist it's <b>pharmacologically redundant</b>: cost and side effects, no extra glucose lowering. Every other class works by a different mechanism.");
 
@@ -436,43 +436,43 @@
 
   qb(L.gld, "#sglt2-inhibitors", ["new-endo-Q3", "CBL cases"],
     "Two months after starting empagliflozin, a 44-year-old has dysuria and frequency; urine culture grows <i>E. coli</i>. She is otherwise well and her glucose has improved. What is the best management?",
-    ["Treat the UTI, counsel on hygiene and fluids, and continue empagliflozin",
+    ["Treat the UTI and continue empagliflozin",
      "Stop empagliflozin permanently and treat the UTI",
-     "Treat and start daily prophylactic antibiotics",
-     "Stop empagliflozin and switch to acarbose",
-     "Increase fluids alone without antibiotics"],
+     "Treat the UTI, then start daily prophylactic antibiotics",
+     "Stop empagliflozin and switch her to acarbose",
+     "Increase her fluids and hold off on antibiotics"],
     0,
     "One uncomplicated UTI is an expected, mechanism-predictable event on an SGLT2 inhibitor, <b>not a reason to abandon a drug that's working</b> (glycemic, weight and cardiorenal benefit). Stop it for <b>recurrent or severe</b> genitourinary infection or urosepsis. A culture-positive symptomatic UTI still needs antibiotics.");
 
   qb(L.gld, "#sulfonylureas", ["new-endo-Q4", "CBL cases"],
     "A woman on glimepiride, pioglitazone and insulin is treated for <i>H. pylori</i> with amoxicillin, <b>clarithromycin</b>, bismuth and pantoprazole. Two days later she has repeated morning glucose readings of 2.8–3.3 mmol/L. What is the most likely mechanism?",
-    ["Clarithromycin inhibits CYP3A4, raising glimepiride and pioglitazone levels",
-     "Amoxicillin displaces glimepiride from plasma proteins",
-     "Pantoprazole slows absorption of glargine",
+    ["Clarithromycin blocks CYP3A4, so her oral agents build up",
+     "Amoxicillin displaces glimepiride from its plasma protein binding",
+     "Pantoprazole speeds up the absorption of her injected insulin",
      "Eradicating <i>H. pylori</i> abruptly improves insulin sensitivity",
-     "Bismuth increases renal clearance of insulin"],
+     "Bismuth increases the kidney's clearance of insulin"],
     0,
     "<b>Clarithromycin is a potent CYP3A4 inhibitor</b>; sulfonylureas and pioglitazone are hepatically metabolized, so their levels rise and a stable regimen turns hypoglycemic. (Bismuth subsalicylate may add a small glucose-lowering effect.) Protein-binding displacement is the reflex answer but the wrong mechanism here; acid suppression can't affect a subcutaneous injection.");
 
   qb(L.gld, "#comparison", ["new-endo-Q5", "CBL cases"],
     "Over 21 months a 46-year-old's BMI falls from 45 to 17 despite escalating insulin, now over 50 units/kg/day (typical 0.5–1). A1c stays 11–14%, including during supervised IV insulin in hospital. She has severe acanthosis nigricans, skin tags and new vitiligo. What is the most likely cause?",
-    ["Autoantibodies against the insulin receptor (type B insulin resistance)",
-     "Covert insulin non-adherence",
+    ["Antibodies against the insulin receptor",
+     "Covert non-adherence to her insulin",
      "A growth hormone-secreting pituitary adenoma",
-     "Endogenous hypercortisolism",
+     "Endogenous hypercortisolism (Cushing's)",
      "Congenital generalized lipodystrophy"],
     0,
     "Insulin needs an order of magnitude above ordinary resistance, extreme acanthosis, <b>catabolic wasting despite huge insulin doses</b> (insulin delivered but not acting) and vitiligo (autoimmunity) = <b>type B insulin resistance</b>. Supervised IV insulin rules out non-adherence. Acromegaly and Cushing cause resistance but not of this size, and not with weight loss and vitiligo. Confirm with <b>anti-insulin-receptor</b> antibodies, not anti-insulin antibodies.");
 
   qb(L.gld, "#glp1-agonists", ["new-endo-Q7", "CBL cases"],
     "Samuel, 47, has had type 2 diabetes for 2 years on metformin twice daily. He travels most weeks, often forgets his second dose, has gained 12 lb in a year, and has IBS. A1c 8.3%, LDL and triglycerides high, creatinine normal. Which second agent fits best?",
-    ["A once-weekly GLP-1 receptor agonist", "Glimepiride daily", "Pioglitazone daily", "Acarbose with each meal", "Repaglinide with each meal"],
+    ["A once-weekly GLP-1 receptor agonist", "A once-daily sulfonylurea (glimepiride)", "A once-daily thiazolidinedione (pioglitazone)", "Acarbose taken with each meal", "Repaglinide taken with each meal"],
     0,
     "Every problem points the same way: he needs <b>weight loss</b>, and he already fails a twice-daily schedule, so <b>once weekly</b> is the regimen he'll actually take. SU and TZD add weight; repaglinide and acarbose need dosing with every meal; and acarbose is contraindicated with chronic bowel disease like his IBS.");
 
   qb(L.gld, "#alpha-glucosidase", ["new-endo-Q8", "CBL cases"],
     "Which glucose-lowering class is contraindicated in a patient with irritable bowel syndrome or inflammatory bowel disease?",
-    ["Alpha-glucosidase inhibitors (acarbose)", "SGLT2 inhibitors", "DPP-4 inhibitors", "Thiazolidinediones", "Basal insulin"],
+    ["Alpha-glucosidase inhibitors (acarbose)", "SGLT2 inhibitors (dapagliflozin)", "DPP-4 inhibitors (sitagliptin)", "Thiazolidinediones (pioglitazone, rosiglitazone)", "Basal insulin (insulin glargine)"],
     0,
     "Acarbose blocks brush-border carbohydrate digestion, so undigested carbohydrate reaches the colon and is <b>fermented → flatulence, bloating, diarrhea</b>. In chronic intestinal disease or obstruction it reproduces and worsens the patient's symptoms, which is why the lecture lists it as a contraindication rather than a caution. It's weight neutral with no hypoglycemia on its own.");
 
@@ -484,21 +484,21 @@
 
   qb(L.gld, "#sglt2-inhibitors", ["new-endo-Q14", "CBL cases"],
     "Albert, 72, takes valsartan, hydrochlorothiazide, canagliflozin, sitagliptin, metformin and insulin. After 3 days of nausea and poor intake he is in the ICU with shock and AKI. What best explains the AKI?",
-    ["Volume depletion from canagliflozin's osmotic diuresis plus the thiazide, with the ARB removing efferent arteriolar tone",
-     "Metformin-induced lactic acidosis as the primary event",
-     "Sitagliptin-induced interstitial nephritis",
-     "Hypoglycemic collapse from insulin",
-     "Contrast nephropathy"],
+    ["Volume depletion from canagliflozin and the thiazide, plus the ARB",
+     "Lactic acidosis from metformin as the first event, injuring the kidneys",
+     "Interstitial nephritis from sitagliptin, a DPP-4 inhibitor",
+     "Hypoglycemic collapse from insulin with acute tubular necrosis",
+     "Contrast nephropathy from imaging done in the ICU"],
     0,
     "Three drugs pull the same way: canagliflozin (glucosuria → osmotic diuresis) + thiazide (natriuresis) deplete volume, and the ARB removes the angiotensin II efferent tone that would defend GFR as volume falls. Add poor intake: <b>prerenal AKI and shock</b>. Lactic acidosis from metformin is a <i>consequence</i> of the AKI here, not the trigger. Recurrent postural falls beforehand were the warning sign.");
 
   qb(L.gld, "#renal-dosing", ["new-endo-Q16", "CBL cases"],
     "Albert recovers with fluids; at discharge his eGFR is stable at 28. What is the right approach to his canagliflozin?",
-    ["Don't newly start an SGLT2 inhibitor at this eGFR, but it can be continued once he is euvolemic, for cardiorenal benefit",
-     "Restart it at full dose today for glucose control",
-     "It is permanently contraindicated and must be stopped",
-     "Replace it with glyburide",
-     "Replace it with maximum-dose metformin"],
+    ["Continue it once he is euvolemic, for kidney and heart protection",
+     "Restart it at full dose today, since his glucose needs it",
+     "Stop it for good: an eGFR under 30 rules out SGLT2 inhibitors for life",
+     "Replace it with glyburide, which is safer for his kidneys",
+     "Replace it with maximum-dose metformin to protect his heart"],
     0,
     "SGLT2 inhibitors sit in a <b>'don't initiate, may continue'</b> band at low eGFR: their glucose-lowering fades but the <b>kidney and heart protection persists</b>. What has to change is the volume context: restart only when euvolemic and review the thiazide and ARB. Glyburide is the SU to avoid first in CKD; metformin is contraindicated below 30.");
 })();
@@ -513,21 +513,21 @@
 
   qb(preg, "#pregestational-risk", ["new-endo-Q23", "DSSG cases"],
     "Molly's pregnancy test is negative. She and her partner want to conceive soon. A1c 6.7%. What is the best plan?",
-    ["Diabetes education, low threshold for metformin, pre-conception A1c target ≤ 6.5%, recheck in 3–4 months",
-     "Start insulin with an A1c target under 5.0%",
-     "Start a sulfonylurea and daily glucose monitoring",
-     "Lifestyle alone until the A1c exceeds 8.0%",
+    ["Education, consider metformin, and aim for an A1c of 6.5% or less",
+     "Start insulin now and aim for an A1c under 5.0% before conceiving",
+     "Start a sulfonylurea with daily glucose checks before conceiving",
+     "Lifestyle changes alone unless her A1c rises above 8.0%",
      "Advise her not to conceive until she has lost 20% of her weight"],
     0,
     "Pre-conception, aim for <b>A1c ≤ 6.5%</b> (organogenesis happens before most people know they're pregnant). <b>Metformin</b> is the safest oral agent around conception and also helps ovulation in PMOS. Start <b>folic acid 1 mg</b> before conception. Home monitoring is only essential if she's on a drug that can cause lows; a sulfonylurea adds hypoglycemia and weight.");
 
   qb(preg, "#pregestational-course", ["new-endo-Q24", "DSSG cases"],
     "Had Molly's pregnancy test been positive (type 2 diabetes, 7 weeks), which two preventive medications belong in her plan?",
-    ["ASA 81 mg daily from 12–16 weeks and folic acid through the first trimester",
-     "Low-molecular-weight heparin and iron",
-     "Calcium and vitamin D from conception",
-     "ASA 325 mg from conception and folic acid 5 mg throughout",
-     "Metformin and levothyroxine"],
+    ["Low-dose ASA from 12–16 weeks, plus folic acid",
+     "Low-molecular-weight heparin from 12 weeks, plus iron",
+     "Low-molecular-weight heparin from conception, plus calcium",
+     "Full-dose ASA from conception, plus folic acid",
+     "Metformin and levothyroxine through the first trimester"],
     0,
     "Pre-existing diabetes is a risk factor for <b>pre-eclampsia → low-dose ASA (81 mg) started at 12–16 weeks</b>, and for <b>neural tube defects → folic acid</b> through the first 12 weeks. She also needs referral to a diabetes-in-pregnancy clinic, home monitoring and obstetrics.");
 })();
@@ -543,13 +543,13 @@
   /* ---------------------------------------------------- 1.7 Acute & chronic complications */
   qb(L.acc, "#dka-presentation", ["module-endo-Q22", "Module case"],
     "A 22-year-old with no known diabetes has severe abdominal pain and vomiting. Na 130 (134–145), K 3.2 (3.5–5.0), HCO₃ 10 (22–32), random glucose 25 mmol/L. Which test best confirms the diagnosis?",
-    ["Venous blood gas and serum beta-hydroxybutyrate", "Lipase and liver enzymes", "CBC and blood cultures", "Urine electrolytes and osmolality", "A1c"],
+    ["Venous gas and beta-hydroxybutyrate", "Serum lipase and liver enzymes", "CBC with differential and blood cultures", "Urine electrolytes and osmolality", "A1c and a fasting glucose"],
     0,
     "Young, hyperglycemic, low bicarbonate: think <b>new type 1 presenting in DKA</b>. You've got the hyperglycemia; the gas (pH) and <b>ketones</b> complete the triad. Abdominal pain and vomiting are classic DKA features driven by the acidosis. A1c confirms diabetes but not DKA. And note his K of 3.2 <i>before</i> insulin means total-body potassium is severely depleted: replace before or alongside insulin.");
 
   qb(L.acc, "#hhs-presentation", ["reviews-endo-Q29", "Review practice question"],
     "A 57-year-old homeless man is found unresponsive. T 37.5 °C, BP 105/60, HR 125, RR 18 and unlaboured. Glucose 54.9 mmol/L, Na 129, HCO₃ 21.6. Urinalysis: 4+ glucose, no ketones. What is the underlying diagnosis?",
-    ["Type 2 diabetes presenting as HHS", "Type 1 diabetes presenting as DKA", "SIADH", "Sepsis with stress hyperglycemia", "Cushing syndrome"],
+    ["Type 2 diabetes presenting as HHS", "Type 1 diabetes presenting as DKA", "Type 1 diabetes presenting as HHS", "Sepsis with stress hyperglycemia", "Type 2 diabetes presenting as DKA"],
     0,
     "Extreme glucose, <b>no ketones</b>, near-normal bicarbonate, no Kussmaul breathing and reduced consciousness = <b>HHS</b>, the crisis of type 2: enough insulin to stop ketogenesis, not enough to stop hyperglycemia. The sodium is low because glucose pulls water out of cells (dilutional); the <i>corrected</i> sodium will be much higher. SIADH doesn't give a glucose of 55.");
 
@@ -561,11 +561,11 @@
 
   qb(L.acc, "#hhs-presentation", ["new-endo-Q32", "DSSG cases"],
     "Mr. Darcy, 55, has 2 weeks of thirst and polyuria and a random glucose of 55 mmol/L. To assess for HHS you calculate the <b>effective</b> serum osmolality. Which formula, and why?",
-    ["2 × Na + glucose; urea is left out because it crosses cell membranes and doesn't shift water",
-     "2 × Na + urea + glucose; all three are measured osmoles",
+    ["2 × Na + glucose; urea crosses cell membranes and moves no water",
+     "2 × Na + urea + glucose; all three are measured osmoles in blood",
      "Na + K + glucose; potassium is the main intracellular osmole",
-     "2 × glucose + Na; glucose is the dominant osmole in HHS",
-     "Measured osmolality minus calculated osmolality"],
+     "2 × glucose + Na; in HHS glucose outweighs sodium as an osmole",
+     "Measured minus calculated osmolality; the gap is what drives water"],
     0,
     "<b>Effective osmolality = 2[Na] + [glucose]</b> (mmol/L). Urea is an <i>ineffective</i> osmole: it equilibrates across cell membranes, so it doesn't drag water out of brain cells and doesn't explain the neurological picture. An effective osmolality <b>≥ ~320</b> with impaired mental status = HHS. Measured minus calculated is the osmolar gap, a different question (toxic alcohols).");
 
@@ -587,11 +587,11 @@
 
   qb(L.acc, "#retinopathy", ["new-endo-Q125", "Weekly Rounds"],
     "Gurdeep, 55, hasn't seen a doctor in 10 years. She has thirst, polyuria, burning feet at night and 3 months of blurred vision. BP 170/89, BMI 35. Fundoscopy: several <b>cotton wool spots</b>, macula poorly seen. Absent ankle reflexes and vibration at the toes. What do these findings mean?",
-    ["Undiagnosed diabetes already complicated by pre-proliferative retinopathy and neuropathy, plus new hypertension",
-     "Hypertensive retinopathy only; her diabetes is probably recent",
+    ["Diabetes present for years, already causing retinopathy and neuropathy",
+     "Hypertensive retinopathy only; her diabetes is probably recent onset",
      "Cotton wool spots point away from diabetes, so look for a pituitary lesion",
-     "Proliferative retinopathy needing urgent laser",
-     "Normal age-related findings"],
+     "Proliferative diabetic retinopathy that needs urgent laser today",
+     "Normal findings for her age, apart from the blood pressure"],
     0,
     "Cotton wool spots are <b>retinal infarcts → pre-proliferative</b> retinopathy (proliferative means new vessels). Absent ankle jerks and toe vibration = sensorimotor neuropathy. Type 2 diabetes is silent for years, which is why <b>complications can be present at diagnosis</b> and why eyes and feet are screened at diagnosis in T2DM. The BP of 170/89 is a new diagnosis too. A poorly seen macula with blurred vision raises macular edema.");
 
@@ -608,26 +608,26 @@
 
   qb(L.preg, "#pregestational-course", ["reviews-endo-Q37", "Written from review slides"],
     "A woman with type 1 diabetes is 9 weeks pregnant and having lows on her usual insulin doses. How will her insulin needs change?",
-    ["Fall in the first trimester, rise steeply in the third, then drop abruptly after delivery",
+    ["Fall early, rise sharply late in pregnancy, then drop at delivery",
      "Rise steadily from conception and fall only after delivery",
-     "Stay the same until the third trimester, then fall",
-     "Fall throughout pregnancy, then rise after delivery",
-     "Rise in the first trimester, then plateau"],
+     "Stay the same until the third trimester, then fall until delivery",
+     "Fall throughout pregnancy, then rise back to baseline after delivery",
+     "Rise in the first trimester, then plateau until after delivery"],
     0,
     "Rule of thumb: <b>the bigger the placenta, the more insulin</b>. Early on the placenta is small and needs fall (and not just because of nausea), so lows are common. Placental hormones (hPL/prolactin, cortisol, GH) drive rising resistance in the 2nd and especially 3rd trimester. When the placenta is delivered, needs drop sharply: watch for postpartum lows, especially while breastfeeding.");
 
   qb(L.preg, "#gdm-screening", ["module-endo-Q51", "Module case"],
     "A 29-year-old at 24 weeks has a non-fasting 50 g glucose challenge; her 1-hour glucose is 8.8 mmol/L. What is the next step?",
-    ["Fasting 75 g OGTT", "Diagnose GDM and refer to the diabetes-in-pregnancy clinic", "Reassure her: the screen is normal", "Check an A1c to confirm", "Repeat the 50 g screen in 2 weeks"],
+    ["Arrange a fasting 75 g OGTT", "Diagnose GDM and refer her to clinic", "Reassure her: the screen is normal", "Check an A1c to confirm", "Repeat the 50 g screen in 2 weeks"],
     0,
     "Canadian two-step screening at 24–28 weeks: 50 g screen <b>&lt; 7.8 normal, ≥ 11.1 diagnoses GDM, 7.8–11.0 → 75 g OGTT</b>. On the 75 g test, any one value ≥ fasting 5.3, 1 h 10.6 or 2 h 9.0 is diagnostic. A1c isn't used to diagnose GDM.");
 
   qb(L.preg, "#gdm-screening", ["hippo-endo-Q13", "HippoNotes"],
     "Twin to the last one: at 25 weeks, a patient's 1-hour glucose after the 50 g challenge is <b>12.0</b> mmol/L. What now?",
-    ["Diagnose GDM: refer for diabetes education, nutrition and glucose monitoring",
-     "Do a fasting 75 g OGTT to confirm",
-     "Order an A1c to confirm",
-     "Repeat the 50 g challenge",
+    ["Diagnose GDM and refer to a diabetes team",
+     "Do a fasting 75 g OGTT to confirm the diagnosis",
+     "Order an A1c to confirm before labelling her",
+     "Repeat the 50 g challenge in one week",
      "Reassure: values under 13 are normal in pregnancy"],
     0,
     "A 50 g result <b>≥ 11.1 mmol/L is diagnostic</b> of GDM on its own; no 75 g OGTT is needed. Only the 7.8–11.0 grey zone goes on to the 75 g test. Management starts with diet, activity and glucose monitoring, then insulin (or metformin) if targets aren't met.");
@@ -640,30 +640,30 @@
 
   qb(L.preg, "#gdm", ["new-endo-Q51", "Module case"],
     "After a week of diet and post-meal walks, a woman with GDM at 26 weeks has high fasting readings and high readings 1 hour after breakfast; lunch and supper are at target. Which insulin plan matches her log?",
-    ["Bedtime basal insulin plus rapid-acting insulin before breakfast only",
-     "Rapid-acting insulin before every meal",
-     "Basal insulin alone",
-     "Rapid-acting insulin at bedtime",
+    ["Bedtime basal plus rapid-acting before breakfast",
+     "Rapid-acting insulin before every meal, no basal",
+     "Bedtime basal insulin alone, no mealtime insulin",
+     "Rapid-acting insulin at bedtime only",
      "Premixed insulin twice daily at full replacement doses"],
     0,
     "Treat the interval that's out of range with the insulin that acts over it: high <b>fasting</b> = overnight problem → <b>bedtime basal</b>; high <b>post-breakfast</b> = a prandial problem at that meal → <b>rapid-acting before breakfast</b>. Lunch and supper are fine, so they get nothing. Start low and titrate; needs will climb a lot as the placenta grows.");
 
   qb(L.preg, "#gdm", ["new-endo-Q53", "Module case"],
     "A baby born at 38 weeks to a mother with GDM weighs 4.5 kg and needs NICU care for low blood glucose. What is the mechanism of the neonatal hypoglycemia?",
-    ["Fetal hyperinsulinemia persists after the maternal glucose supply is cut at birth",
-     "Maternal insulin crossed the placenta and is still acting",
-     "Maternal hyperglycemia damaged the fetal pancreas",
-     "The induction of labour caused it",
-     "Neonatal adrenal insufficiency from maternal stress"],
+    ["The baby's own high insulin persists once maternal glucose stops",
+     "Maternal insulin crossed the placenta and is still acting in the baby",
+     "Maternal hyperglycemia damaged the fetal pancreas before birth",
+     "The induction of labour drained the baby's glycogen stores",
+     "Neonatal adrenal insufficiency from the stress of maternal diabetes"],
     0,
     "<b>Glucose crosses the placenta; insulin doesn't.</b> Maternal hyperglycemia → fetal hyperglycemia → fetal beta cells hypersecrete insulin. Insulin is a growth factor (→ <b>macrosomia</b>, shoulder dystocia, perineal tears), and at delivery the glucose supply stops while the insulin is still high → <b>neonatal hypoglycemia</b>. Jaundice is also more common in these infants.");
 
   qb(L.preg, "#caveat", ["new-endo-Q55", "Module case"],
     "A woman was labelled with GDM at 26 weeks; she needed large insulin doses, and at 8 weeks postpartum her fasting glucose is 8.1 mmol/L. What is the most likely explanation?",
-    ["She had undiagnosed pre-existing type 2 diabetes, picked up when she was first screened in pregnancy",
-     "GDM usually persists for a year after delivery",
-     "The postpartum test is unreliable while breastfeeding",
-     "She developed type 1 diabetes from the stress of delivery",
+    ["Her diabetes predated the pregnancy and was missed until screening",
+     "GDM usually lasts for about a year after delivery before resolving",
+     "The postpartum test is unreliable while she is breastfeeding",
+     "She developed type 1 diabetes from the physical stress of delivery",
      "Insulin treatment in pregnancy caused permanent beta-cell injury"],
     0,
     "Glucose is first tested at 24–28 weeks, so anyone with silent pre-existing (usually type 2) diabetes gets labelled 'GDM' then. Clues: <b>unusually high glucose and drug needs</b> in pregnancy, and glucose that <b>doesn't normalize after delivery</b>. That's why everyone with GDM gets a 75 g OGTT 6 weeks to 6 months postpartum. A pregnancy like this also carried malformation risk.");
@@ -688,11 +688,11 @@
 
   qb(L.prev, "#landmark-trials", ["module-endo-Q77", "Slide concept check"],
     "Which were findings of the original UKPDS in newly diagnosed type 2 diabetes?",
-    ["Intensive glucose control reduced microvascular disease, and tight BP control reduced microvascular disease, strokes and diabetes-related deaths",
-     "Intensive glucose control reduced all-cause mortality within the trial",
-     "Only blood pressure control mattered; glucose control had no effect",
-     "Intensive glucose control reduced MI by half within the trial",
-     "Neither intervention changed any outcome"],
+    ["Glucose control cut microvascular disease; BP control cut strokes and deaths",
+     "Intensive glucose control reduced all-cause mortality within the trial itself",
+     "Only blood pressure control mattered; glucose control had no effect on anything",
+     "Intensive glucose control halved MI within the trial, but BP control did nothing",
+     "Neither intervention changed any outcome until the 10-year follow-up"],
     0,
     "UKPDS: intensive glucose control → <b>~25% less microvascular disease</b> (risk falls linearly with A1c), but no significant drop in mortality during the trial. The <b>BP arm</b> delivered the broad benefit in T2DM: fewer strokes, less heart failure, fewer diabetes-related deaths, less microvascular disease and vision loss. In T2DM, BP control buys more macrovascular benefit than glucose control.");
 
@@ -714,21 +714,21 @@
 
   qb(L.prev, "#cad-prevention", ["new-endo-Q37", "DSSG cases"],
     "A 58-year-old with type 2 diabetes, hypertension and dyslipidemia asks whether he should take daily low-dose aspirin. He has no known cardiovascular disease. What do you tell him?",
-    ["ASA isn't recommended for primary prevention; it's for people with established cardiovascular disease",
-     "Everyone with diabetes over 40 should take ASA 81 mg",
-     "Take ASA 325 mg daily for maximum protection",
-     "ASA is only for type 1 diabetes",
-     "Take ASA only if his A1c is above 8%"],
+    ["No: ASA is for people who already have cardiovascular disease",
+     "Yes: everyone with diabetes over 40 should take ASA 81 mg",
+     "Yes: take ASA 325 mg daily, since diabetes counts as heart disease",
+     "No: ASA is only recommended in type 1 diabetes",
+     "Only if his A1c stays above 8% despite treatment"],
     0,
     "In primary prevention the <b>bleeding risk roughly cancels the benefit</b>, so ASA is for <b>secondary prevention</b> only (known CAD, stroke or PAD). His cardiovascular risk is managed with BP control, a statin, smoking cessation and, where indicated, glucose-lowering drugs with proven cardiovascular benefit.");
 
   qb(L.prev, "#lifestyle", ["new-endo-Q38", "DSSG cases"],
     "Which package best prevents vision loss from diabetic eye disease?",
-    ["Regular eye exams, glucose and BP control, smoking cessation, and fenofibrate",
-     "Annual eye exams alone",
-     "Glucose control alone",
-     "Laser treatment for everyone at diagnosis",
-     "An ACE inhibitor alone"],
+    ["Eye screening plus glucose, BP and smoking control",
+     "Annual eye exams and an ACE inhibitor at diagnosis",
+     "Glucose control plus eye exams only once vision changes",
+     "Laser treatment for everyone at diagnosis, plus glucose control",
+     "An ACE inhibitor and daily ASA, with eye exams every 5 years"],
     0,
     "Eyes: <b>screen</b> (about yearly), control <b>glucose and BP</b>, stop <b>smoking</b>, and <b>fenofibrate</b> slows retinopathy progression. Compare the kidneys (annual ACR, glucose, BP, ACE inhibitor <i>or</i> ARB), neuropathy (glucose control is the only proven prevention) and feet (everything that prevents neuropathy and PAD, plus foot exams and education).");
 
@@ -740,21 +740,21 @@
 
   qb(L.prev, "#case", ["new-endo-Q67", "Module case"],
     "Mr. X, 30, has just been diagnosed with type 2 diabetes: BMI 35, A1c 14%, normal creatinine. What decides whether he starts insulin or metformin?",
-    ["How symptomatic he is (marked thirst, polyuria, weight loss, infections)",
+    ["How symptomatic and catabolic he is",
      "His A1c on its own",
-     "His BMI",
+     "His BMI and waist circumference",
      "Whether he has already tried lifestyle change",
-     "His age"],
+     "His age at diagnosis"],
     0,
     "The trigger is <b>symptom burden and catabolism</b>, not the number: insulin if he's very symptomatic (thirst, polyuria, weight loss, yeast infections); otherwise metformin is first line, if kidneys and liver allow. Insulin started for a severe presentation of T2DM can often be <b>tapered or stopped</b> once glucose toxicity resolves.");
 
   qb(L.prev, "#bp-lipid", ["new-endo-Q36", "DSSG cases"],
     "Mr. Darcy's father died of kidney failure. Which statement about protecting Mr. Darcy's kidneys is correct?",
-    ["Use an ACE inhibitor or an ARB (never both), with annual urine ACR and good glucose and BP control",
+    ["Use an ACE inhibitor or an ARB, but never both",
      "Combine an ACE inhibitor and an ARB for additive protection",
-     "RAAS blockers only matter once he's on dialysis",
-     "Kidney protection depends on glucose control alone",
-     "Screen with an annual serum creatinine only"],
+     "RAAS blockers only start to matter once he's on dialysis",
+     "Kidney protection depends on glucose control alone, not BP",
+     "Use an ACE inhibitor only once his creatinine rises"],
     0,
     "Kidney prevention: <b>annual urine ACR</b> (plus eGFR), glucose control, BP control and an <b>ACE inhibitor or ARB, but not both</b>. Dual RAAS blockade adds hyperkalemia and AKI without benefit. Creatinine alone misses early nephropathy; albuminuria comes first.");
 })();
@@ -771,11 +771,11 @@
   /* ---------------------------------------------------- 1.11 Vitamin D & calcium drugs */
   qb(L.vd, "#bisphosphonates", ["module-endo-Q66", "Elentra module"],
     "You start a 68-year-old on weekly alendronate. Which counselling is correct?",
-    ["Take it first thing in the morning on an empty stomach with a full glass of water, and stay upright for 30 minutes",
-     "Take it with breakfast to reduce stomach upset",
+    ["Take it on waking with plain water, then stay upright",
+     "Take it with breakfast and a coffee to reduce stomach upset",
      "Take it with your calcium supplement so they absorb together",
      "It's cleared by the liver, so alcohol must be avoided",
-     "Lie down for 30 minutes afterwards to prevent dizziness"],
+     "Take it at bedtime, then lie down so it doesn't cause dizziness"],
     0,
     "Bisphosphonates have <b>very poor oral bioavailability</b>, and food, calcium or coffee abolish absorption: empty stomach, plain water, wait 30 minutes before eating. Staying <b>upright</b> prevents pill esophagitis (esophageal disease is a contraindication). They bind bone avidly, are <b>excreted unchanged by the kidney</b> (avoid if eGFR &lt; 30–35), and the rare serious effects are ONJ and atypical femoral fractures, mostly with high-potency IV dosing.");
 
@@ -794,11 +794,11 @@
   /* ---------------------------------------------------- 1.12 Thyroid & parathyroid physiology */
   qb(L.tp, "#thyroid-synthesis", ["module-endo-Q53", "Elentra module"],
     "Thyroid follicular cells concentrate iodide against a steep gradient. Which pairing of transporter and location is correct?",
-    ["Sodium-iodide symporter (NIS) on the basolateral membrane; pendrin moves iodide into the colloid",
+    ["NIS on the basolateral membrane; pendrin moves iodide into the colloid",
      "Pendrin on the basolateral membrane; NIS moves iodide into the colloid",
-     "Thyroperoxidase transports iodide into the cell",
-     "Thyroglobulin carries iodide from the plasma into the cell",
-     "Iodide enters passively by diffusion with water"],
+     "NIS on the apical membrane; thyroperoxidase moves iodide into the colloid",
+     "Thyroglobulin on the basolateral membrane carries iodide into the cell",
+     "No transporter: iodide diffuses in passively along with water"],
     0,
     "<b>NIS</b> (basolateral) brings iodide in from the blood against its gradient using the sodium gradient. <b>Pendrin</b> (apical) moves it into the colloid. Then <b>TPO</b> oxidizes iodide, iodinates tyrosines on thyroglobulin and couples them (iodinate first, then couple). TSH upregulates NIS, TPO and thyroglobulin. Drug link: perchlorate blocks NIS; thionamides block TPO.");
 
@@ -810,20 +810,20 @@
 
   qb(L.tp, "#calcium-handling", ["module-endo-Q59", "Elentra module"],
     "In a healthy person, ionized calcium falls acutely. Which set of changes follows?",
-    ["PTH rises, calcitriol rises, and nerve and muscle excitability increases",
+    ["PTH rises, calcitriol rises, and excitability increases",
      "PTH rises, calcitriol falls, and excitability decreases",
      "PTH falls, calcitriol rises, and excitability increases",
      "No hormonal change until calcium falls below 1.5 mmol/L",
-     "PTH and calcitriol both fall"],
+     "PTH falls, calcitriol falls, and excitability decreases"],
     0,
     "The calcium-sensing receptor detects the drop → <b>PTH ↑</b> → renal 1α-hydroxylase ↑ → <b>calcitriol ↑</b>. Low calcium also lowers the threshold for depolarization → <b>↑ neuromuscular excitability</b> (tingling, Chvostek, Trousseau, tetany). That's why hypocalcemia makes nerves fire too easily, and hypercalcemia makes people sluggish.");
 
   qb(L.tp, "#pth-actions", ["weekly-endo-Q28", "Weekly quiz"],
     "PTH raises intestinal calcium absorption. How?",
-    ["Indirectly: it stimulates renal 1α-hydroxylase, and the resulting calcitriol acts on the gut",
-     "Directly, through PTH receptors on enterocytes",
-     "By increasing gastric acid secretion",
-     "By inhibiting calcitonin release",
+    ["Indirectly, by raising calcitriol production in the kidney",
+     "Directly, through PTH receptors on the enterocytes of the gut",
+     "Indirectly, by increasing gastric acid so calcium dissolves",
+     "Indirectly, by inhibiting calcitonin release from C cells",
      "It doesn't; PTH reduces gut calcium absorption"],
     0,
     "There are <b>no PTH receptors in the gut</b>. PTH acts on <b>bone</b> (resorption, via osteoblast RANKL), the <b>kidney</b> (↑ distal Ca reabsorption, ↓ phosphate reabsorption, ↑ 1α-hydroxylase), and only indirectly on the gut via calcitriol. PTHrP from tumours binds the same PTH receptor, which is how humoral hypercalcemia of malignancy happens.");
@@ -840,10 +840,10 @@
 
   qb(L.tp, "#thyroid-hormone-roles", ["new-endo-Q69", "Module case"],
     "An 8-year-old with Hashimoto thyroiditis is well below the height curve with a delayed bone age. One year after starting levothyroxine he has grown 15 cm. What best explains the catch-up growth?",
-    ["Thyroid hormone is needed for GH secretion and is permissive for GH action on growth",
+    ["Thyroid hormone supports both GH secretion and GH action",
      "Levothyroxine stimulates the growth plates independently of GH",
-     "Anti-TPO antibodies had been directly suppressing GH",
-     "It's coincidental early puberty",
+     "Anti-TPO antibodies had been directly suppressing his GH",
+     "It's coincidental early puberty with a growth spurt",
      "Levothyroxine raises IGF-binding protein, freeing IGF-1"],
     0,
     "Thyroid hormone is <b>permissive</b> for growth hormone: without it, GH can't drive linear growth, so growth stalls and bone age lags. Replace T4 and the signal returns: <b>catch-up growth</b>. Hypothyroidism belongs on every short-child differential (its hallmark is weight preserved while height falls off), and it's very treatable.");
@@ -851,11 +851,11 @@
   /* ---------------------------------------------------- 1.13 Obesity */
   qb(L.ob, "", ["module-endo-Q42", "Module case"],
     "A 45-year-old man is seeing you about his hypertension; he now also has prediabetes. You'd like to address his weight. What is the best first step?",
-    ["Ask his permission to talk about weight, and listen to his experience",
-     "Weigh him and calculate his BMI",
-     "Advise him to lose 10% of his body weight",
-     "Prescribe a GLP-1 receptor agonist",
-     "Refer him to a dietitian"],
+    ["Ask whether he's open to talking about weight",
+     "Weigh him and calculate his BMI and waist size",
+     "Advise him to lose 10% of his body weight this year",
+     "Prescribe a GLP-1 receptor agonist for weight loss",
+     "Refer him to a dietitian for a meal plan"],
     0,
     "The <b>5 As</b> start with <b>Ask</b>: ask permission and listen without judgment, then Assess, Advise, Agree, Assist. Obesity is a complex, relapsing chronic disease (genetics, hormones, medications, social determinants, environment), not a willpower problem, and a respectful start makes everything after it work.");
 
@@ -873,27 +873,27 @@
 
   qb(L.ob, "", ["hippo-endo-Q18", "HippoNotes"],
     "A 30-year-old qualifies for obesity pharmacotherapy. Her PHQ-9 suggests moderate depression. Which agent should you avoid for now?",
-    ["Naltrexone-bupropion", "Semaglutide", "Liraglutide", "Orlistat", "Tirzepatide"],
+    ["Naltrexone-bupropion tablets", "Semaglutide weekly injections", "Liraglutide daily injections", "Orlistat capsules with meals", "Tirzepatide weekly injections"],
     0,
     "Naltrexone-bupropion carries a warning for <b>suicidal thoughts in patients with depression</b> (bupropion acts centrally). Assess and treat the depression first. Orlistat works peripherally (gut lipase; GI effects, modest efficacy). Rough order of efficacy from the lecture: tirzepatide > semaglutide > naltrexone-bupropion > orlistat.");
 
   qb(L.ob, "", ["module-endo-Q44", "Module case"],
     "Sophie has taken semaglutide at the maximum tolerated dose for 12 weeks and has lost only 2% of her body weight. What is the most appropriate next step?",
-    ["Consider switching agents (for example to tirzepatide): she hasn't reached the 5% response threshold",
-     "Continue semaglutide indefinitely",
+    ["Switch to a different agent, such as tirzepatide",
+     "Continue semaglutide, since weight loss can be slow",
      "Tell her to exercise more and keep the same drug",
-     "Refer her straight to bariatric surgery",
-     "Add orlistat to the semaglutide"],
+     "Refer her straight to bariatric surgery instead",
+     "Add orlistat to the semaglutide to boost the effect"],
     0,
     "The efficacy check for obesity drugs is <b>≥ 5% weight loss after 12 weeks at the maximum tolerated dose</b>. Below that, this agent probably isn't working for her, so consider a different one. Activity matters, but it isn't the fix for a drug non-response. Surgery depends on eligibility, not on one drug failing.");
 
   qb(L.ob, "", ["reviews-endo-Q4", "Review practice question"],
     "A 38-year-old with a BMI of 37 and type 2 diabetes asks about bariatric surgery. She smokes half a pack a day and has depression that's partly controlled on sertraline. What is the most appropriate statement?",
-    ["She qualifies, but needs smoking cessation and her mental health optimized first",
-     "She's ineligible because she smokes and has depression",
-     "She's ineligible: surgery requires a BMI of at least 45",
-     "She can go ahead immediately; counselling is optional",
-     "She must start insulin before being considered"],
+    ["She qualifies, after stopping smoking and stabilizing her mood",
+     "She's ineligible for good because she smokes and has depression",
+     "She's ineligible, because surgery requires a BMI of at least 45",
+     "She qualifies and can go ahead now; counselling is optional",
+     "She qualifies only after she has been started on insulin"],
     0,
     "Eligibility: BMI ≥ 40, or ≥ 35 with obesity complications (or ≥ 30 with poorly controlled T2DM): she qualifies. <b>Smoking cessation is mandatory</b> (before and after), and mental illness must be treated and stable; only <i>unstable</i> psychiatric illness excludes. So: optimize, don't deny.");
 
@@ -906,11 +906,11 @@
   /* ---------------------------------------------------- 1.14 Preventing T2DM */
   qb(L.pt2, "", ["module-endo-Q80", "Slide concept check"],
     "In the Diabetes Prevention Program, how did lifestyle change compare with metformin in people with impaired glucose tolerance?",
-    ["Lifestyle (about 150 min/week of activity plus a lower-calorie, lower-fat diet) cut progression by ~58%, about twice metformin's ~31%",
-     "Metformin was about twice as effective as lifestyle",
-     "They were equally effective",
-     "Neither reduced progression",
-     "Lifestyle worked only in people under 30"],
+    ["Lifestyle cut progression about twice as much as metformin",
+     "Metformin cut progression about twice as much as lifestyle",
+     "They cut progression by about the same amount",
+     "Neither reduced progression once follow-up ended",
+     "Lifestyle cut progression only in people under 30"],
     0,
     "DPP: <b>lifestyle ↓ 58%, metformin ↓ 31%</b> vs placebo. The lifestyle arm targeted 7% weight loss and actually achieved about <b>5%</b>, and that was enough. Metformin came closest to lifestyle in younger people, people with BMI > 35, and women with previous GDM.");
 

@@ -55,7 +55,7 @@
         {
           id: "w4", topic: "dsd",
           q: "Which statement best explains why a baby girl with 21-hydroxylase deficiency is virilized?",
-          options: ["Precursors that can't be turned into cortisol and aldosterone are diverted into androgens", "Low cortisol directly stimulates the clitoris and labia to grow", "Her ovaries make excess testosterone in response to high LH", "Maternal androgens cross the placenta because of the enzyme defect"],
+          options: ["Blocked precursors are diverted into androgens", "Low cortisol directly makes the clitoris grow", "Her ovaries make testosterone in response to LH", "Maternal androgens cross the placenta to her"],
           a: 0,
           why: "The block stops the pathway reaching cortisol and aldosterone, so <b>17-OHP and other precursors pile up and spill into the androgen pathway</b>. Low cortisol also raises ACTH, which keeps driving the whole gland.",
           link: { href: DSD + "pathway", label: "3.x · Follow the block" },
@@ -63,7 +63,7 @@
         {
           id: "w5", topic: "adr",
           q: "Helen, 41, has months of fatigue, weight loss and salt craving. Na <b>129</b> (135–145), K <b>5.8</b> (3.5–5.0), 8 AM cortisol <b>60 nmol/L</b> (low), ACTH <b>markedly elevated</b>. What is the most likely diagnosis?",
-          options: ["Primary adrenal insufficiency (Addison's disease)", "Secondary adrenal insufficiency", "Primary hyperaldosteronism", "Syndrome of inappropriate ADH"],
+          options: ["Primary adrenal insufficiency", "Secondary adrenal insufficiency", "Primary hyperaldosteronism", "Tertiary adrenal insufficiency"],
           a: 0,
           why: "Low cortisol with a <b>high ACTH</b> means the gland itself has failed: <b>primary</b>. The high potassium fits, because aldosterone is lost too. In secondary disease ACTH is low and potassium is normal.",
           link: { href: ADR + "ai-labs", label: "3.1 · The screening labs" },
@@ -87,7 +87,7 @@
         {
           id: "w8", topic: "adr",
           q: "Raj, 38, has spells of pounding headache, palpitations and sweating. His plasma free metanephrines are markedly elevated and CT shows a 4 cm adrenal mass. Surgery is planned. What should be done first?",
-          options: ["Start an alpha-blocker, then add a beta-blocker later if needed", "Start a beta-blocker to control his heart rate", "Arrange a CT-guided biopsy to confirm the diagnosis", "Start labetalol alone"],
+          options: ["Start an alpha-blocker first", "Start a beta-blocker first", "A CT-guided biopsy of the mass", "Start labetalol alone"],
           a: 0,
           why: "<b>Alpha first.</b> A beta-blocker on its own leaves alpha vasoconstriction unopposed and can cause a hypertensive crisis; labetalol acts mostly as a beta-blocker. A suspected pheochromocytoma is never biopsied.",
           link: { href: ADR + "pheo", label: "3.1 · Preoperative blockade" },
@@ -103,7 +103,7 @@
         {
           id: "w10", topic: "pit",
           q: "Sofia, 27, has had no period for 6 months and has nipple discharge. Her pregnancy test is negative, TSH is normal, prolactin is <b>140 µg/L</b> (&lt; 25) and MRI shows a 7 mm pituitary adenoma. What is the most appropriate management?",
-          options: ["Cabergoline", "Transsphenoidal surgery", "A combined oral contraceptive", "Repeat the MRI in a year without treatment"],
+          options: ["Cabergoline, a dopamine agonist", "Transsphenoidal surgery first", "A combined oral contraceptive", "Repeat the MRI in a year without treatment"],
           a: 0,
           why: "A prolactinoma is the one pituitary tumour treated <b>medically first</b>: a dopamine agonist lowers the prolactin and shrinks the tumour. Cabergoline is better tolerated than bromocriptine. Surgery is for failure or intolerance.",
           link: { href: PIT + "prolactin-treatment", label: "3.2 · Prolactinoma treatment" },
@@ -111,7 +111,7 @@
         {
           id: "w11", topic: "pit",
           q: "Dana, 30, has irregular periods and nipple discharge. Prolactin is <b>mildly raised</b>, her pregnancy test is negative, and TSH is <b>18 mIU/L</b> (0.3–5.0). What is the best next step?",
-          options: ["Treat her hypothyroidism and recheck the prolactin", "Start cabergoline", "Order an urgent pituitary MRI", "Refer for transsphenoidal surgery"],
+          options: ["Treat the hypothyroidism, then recheck", "Start cabergoline, then recheck", "Order a pituitary MRI, then recheck", "Refer for transsphenoidal surgery"],
           a: 0,
           why: "A high TSH means <b>primary hypothyroidism</b>: low thyroid hormone drives TRH up, and TRH stimulates prolactin. Treating the thyroid may fix the prolactin without any tumour work-up.",
           link: { href: PIT + "prolactin-physiology", label: "3.2 · Prolactin" },
@@ -119,7 +119,7 @@
         {
           id: "w12", topic: "pit",
           q: "Victor, 45, says his wedding ring no longer fits and gaps have appeared between his teeth. He was recently diagnosed with hypertension and type 2 diabetes. IGF-1 is three times the upper limit of normal. What is the next investigation?",
-          options: ["Oral glucose tolerance test with growth hormone levels", "A random growth hormone level", "1 mg overnight dexamethasone suppression test", "Formal visual field testing"],
+          options: ["A glucose suppression test for GH", "A random growth hormone level", "A dexamethasone suppression test", "An arginine stimulation test for GH"],
           a: 0,
           why: "IGF-1 is the screen; the <b>OGTT</b> confirms: glucose should suppress GH, and in acromegaly it doesn't. A random GH is unreliable because GH is pulsatile. MRI then localises the adenoma.",
           link: { href: PIT + "acromegaly-workup", label: "3.2 · Acromegaly work-up" },
@@ -127,7 +127,7 @@
         {
           id: "w13", topic: "drugs",
           q: "Ruth, 70, has type 2 diabetes on metformin. She has had vomiting and diarrhea for 3 days and is barely drinking. Her eGFR has fallen to <b>28</b> from a baseline of 55. What do you advise about her metformin?",
-          options: ["Hold it until she is eating, drinking and her kidney function recovers", "Continue it, because her glucose will rise if she stops", "Double the dose to cover the stress of illness", "Switch it permanently to glyburide"],
+          options: ["Hold it until she's drinking and her kidneys recover", "Continue it, because her glucose will rise if she stops", "Double the dose to cover the stress of illness", "Switch it permanently to glyburide for her kidneys"],
           a: 0,
           why: "Acute illness with <b>volume depletion on top of kidney impairment</b> is when metformin's lactic-acidosis risk spikes. Sick-day rules: hold dehydrating drugs (metformin, SGLT2 inhibitors, diuretics) until she recovers.",
           link: { href: GLD + "biguanides", label: "Wk 1 · Metformin" },
@@ -143,7 +143,7 @@
         {
           id: "w15", topic: "drugs",
           q: "Ben, 24, has <b>type 1</b> diabetes on insulin. He asks about adding the pill his uncle with heart failure takes, empagliflozin, so he can use less insulin. What do you tell him?",
-          options: ["It isn't used in type 1 diabetes because it raises the risk of ketoacidosis", "It's a good add-on that will let him lower his insulin", "It's fine as long as he checks his glucose often", "It can replace his basal insulin"],
+          options: ["No: in type 1 it raises the risk of DKA", "Yes: it will let him lower his insulin doses", "Yes, as long as he checks his glucose often", "Yes: it can replace his basal insulin"],
           a: 0,
           why: "SGLT2 inhibitors are <b>not for type 1 diabetes</b>: they raise the risk of DKA, including <b>euglycemic DKA</b>, where the glucose looks near-normal and the diagnosis is missed. Same drug as Tom's, different patient.",
           link: { href: GLD + "sglt2-inhibitors", label: "Wk 1 · SGLT2 inhibitors" },
@@ -151,7 +151,7 @@
         {
           id: "w16", topic: "drugs",
           q: "A patient in DKA is starting an IV insulin infusion. Which insulin should be used?",
-          options: ["Regular (human) insulin", "Insulin lispro", "Insulin glargine", "NPH insulin"],
+          options: ["Regular insulin", "Insulin lispro", "Insulin glargine", "NPH insulin"],
           a: 0,
           why: "<b>Regular insulin</b> is the IV insulin: cheaper, well characterised, and how fast it breaks into monomers doesn't matter when it goes straight into the blood. Basal insulins are never given IV.",
           link: { href: INS + "prandial-insulins", label: "Wk 1 · Prandial insulins" },
@@ -183,7 +183,7 @@
         {
           id: "w20", topic: "dka",
           q: "Six hours into DKA treatment, Jordan's glucose is <b>13 mmol/L</b> but his anion gap is still <b>18</b> (&lt; 12). What is the next step?",
-          options: ["Add dextrose to his IV fluids and continue the insulin infusion", "Stop the insulin infusion", "Switch to subcutaneous basal insulin and send him to the ward", "Give IV bicarbonate"],
+          options: ["Add dextrose and continue the insulin infusion", "Stop the insulin infusion and recheck in an hour", "Switch to subcutaneous basal insulin and send him to the ward", "Give IV bicarbonate to close the gap"],
           a: 0,
           why: "Once glucose is about 12–14, <b>add dextrose</b> so the insulin can keep running until the gap closes, without causing hypoglycemia. The gap, not the glucose, tells you when DKA is over.",
           link: { href: ACC + "treatment", label: "Wk 1 · Treatment" },
@@ -244,7 +244,7 @@
         {
           id: "f7", topic: "dsd",
           q: "The parents of a newborn with atypical genitalia are anxious and ask what happens next. Which statements are appropriate to share with them? (select all that apply)",
-          options: ["A specialist team will run tests, and it may take some time to know more", "It's best to hold off naming the baby and registering the birth for now", "Deciding on a sex of rearing does not mean surgery has to happen", "We will know the baby's sex from today's examination", "Genital surgery is best done in the first week of life"],
+          options: ["A team will run tests, and answers may take time", "It's fine to wait before naming or registering the baby", "Choosing a sex of rearing doesn't commit to surgery", "We will know the baby's sex for certain from today's exam", "Genital surgery is best done in the first week of life"],
           a: [0, 1, 2],
           why: "Be honest that the <b>team work-up takes time</b>, ask the family to <b>hold off on the name and registration</b>, and explain that <b>assignment isn't surgery</b>. The exam alone can't tell you, and early surgery isn't the rule.",
           link: { href: DSD + "assignment", label: "3.x · Assigning sex" },
@@ -261,7 +261,7 @@
         {
           id: "f9", topic: "adr",
           q: "Priya, 52, stopped long-term prednisone abruptly and now feels weak and dizzy. Na <b>131</b> (135–145), K <b>4.3</b> (3.5–5.0), morning cortisol <b>low</b>, ACTH <b>low</b>. Her skin is a normal colour. What is the most likely cause?",
-          options: ["Secondary adrenal insufficiency from suppression of the axis", "Primary adrenal insufficiency", "Primary hyperaldosteronism", "Cushing syndrome"],
+          options: ["Secondary adrenal insufficiency", "Primary adrenal insufficiency", "Primary hyperaldosteronism", "Cushing syndrome from the prednisone"],
           a: 0,
           why: "Low cortisol with a <b>low ACTH</b> and a normal potassium is <b>secondary</b>: the steroids switched the axis off, and it takes time to recover. Aldosterone is spared, so there's no high potassium and no darkening of the skin.",
           link: { href: ADR + "ai-types", label: "3.1 · Primary vs secondary" },
@@ -276,10 +276,10 @@
         },
         {
           id: "f11", topic: "adr",
-          q: "You are teaching Lucas, newly diagnosed with Addison's disease, how to stay safe. Which advice should you give?",
-          options: ["All of the above", "Increase your hydrocortisone dose when you are sick with a fever", "Use your injectable hydrocortisone kit if you are vomiting", "Wear a medical alert identifier"],
-          a: 0,
-          why: "All three prevent a crisis: <b>stress dosing</b> when ill, an <b>injection</b> when tablets won't stay down, and a <b>medical alert</b> so others know. Prevention lives with the patient.",
+          q: "You are teaching Lucas, newly diagnosed with Addison's disease, how to stay safe. Which advice should you give? (select all that apply)",
+          options: ["Skip your hydrocortisone on days you can't eat", "Increase your hydrocortisone dose when you are sick with a fever", "Use your injectable hydrocortisone kit if you are vomiting", "Wear a medical alert identifier"],
+          a: [1, 2, 3],
+          why: "All three prevent a crisis: <b>stress dosing</b> when ill, an <b>injection</b> when tablets won't stay down, and a <b>medical alert</b> so others know. Prevention lives with the patient. Skipping doses when you can't eat is how a crisis starts.",
           link: { href: ADR + "ai-treatment", label: "3.1 · Stress dosing and follow-up" },
         },
         {
@@ -293,7 +293,7 @@
         {
           id: "f13", topic: "adr",
           q: "Nadia, 49, has resistant hypertension and a potassium of 3.3. Her aldosterone : renin ratio comes back <b>normal</b> while she is taking ramipril and hydrochlorothiazide. What is the best interpretation?",
-          options: ["Her drugs raise renin, so the ratio may be falsely normal", "Her drugs suppress renin, so the ratio may be falsely high", "Antihypertensives don't affect the ratio", "A normal ratio rules out primary hyperaldosteronism"],
+          options: ["Her drugs raise renin, so the ratio may be falsely normal", "Her drugs suppress renin, so the ratio may be falsely high", "Her drugs raise aldosterone, so the ratio is accurate", "A normal ratio rules out primary hyperaldosteronism"],
           a: 0,
           why: "Renin is the denominator. <b>ACE inhibitors, ARBs and diuretics raise renin</b>, which lowers the ratio and can give a <b>false negative</b>. Beta-blockers and NSAIDs suppress renin and give false positives.",
           link: { href: ADR + "hyperaldo-workup", label: "3.1 · Drugs that lie" },
@@ -317,7 +317,7 @@
         {
           id: "f16", topic: "adr",
           q: "Linda, 48, on no medications, has easy bruising, trouble rising from a chair, new hypertension and new diabetes. Her 1 mg overnight dexamethasone suppression test shows that cortisol does not suppress. What is the next step?",
-          options: ["A second screening test, such as a 24-hour urine cortisol or a late-night salivary cortisol", "An ACTH level to find the source", "A pituitary MRI", "An adrenal CT"],
+          options: ["A second, different screening test", "An ACTH level to find the source", "A pituitary MRI to find the source", "An adrenal CT to find the source"],
           a: 0,
           why: "Cushing syndrome needs <b>two positive screening tests</b> before you look for the cause, because each test has false positives. Only then does ACTH decide whether to image the adrenal or the pituitary.",
           link: { href: ADR + "cushing-diagnosis", label: "3.1 · Diagnosing Cushing" },
@@ -334,7 +334,7 @@
         {
           id: "f18", topic: "pit",
           q: "Greg, 60, has a 3 cm non-functioning pituitary mass. Prolactin is <b>45 µg/L</b> (&lt; 20), and LH, FSH, TSH and cortisol are all low. Which statement best explains his prolactin?",
-          options: ["The mass compresses the stalk, so dopamine can no longer hold prolactin down", "The mass is a prolactinoma", "Low cortisol stimulates prolactin release", "Low LH and FSH remove the brake on prolactin"],
+          options: ["Stalk compression cuts off dopamine's brake", "The mass is a small prolactinoma", "Low cortisol stimulates prolactin release", "Low LH and FSH remove the brake on prolactin"],
           a: 0,
           why: "Prolactin is held down by <b>dopamine</b> from the hypothalamus. Compress the stalk and the releasing hormones stop arriving (the others fall), but so does the dopamine, so prolactin rises <b>modestly</b>. A prolactinoma this size would give a far higher level.",
           link: { href: PIT + "prolactin-physiology", label: "3.2 · Dopamine is the brake" },
@@ -342,7 +342,7 @@
         {
           id: "f19", topic: "pit",
           q: "Which of the following is NOT a cause of a raised prolactin?",
-          options: ["Treatment with a dopamine agonist", "Pregnancy", "Primary hypothyroidism", "Metoclopramide"],
+          options: ["Cabergoline treatment", "Late pregnancy", "Primary hypothyroidism", "Metoclopramide use"],
           a: 0,
           why: "Dopamine <b>agonists lower</b> prolactin; they're the treatment. Pregnancy, primary hypothyroidism (via TRH) and dopamine <em>antagonists</em> such as metoclopramide all raise it.",
           link: { href: PIT + "prolactin-causes", label: "3.2 · Causes of high prolactin" },
@@ -358,7 +358,7 @@
         {
           id: "f21", topic: "pit",
           q: "Which statement best explains how a high prolactin causes amenorrhea?",
-          options: ["Prolactin suppresses GnRH, so LH and FSH don't rise and the ovary isn't stimulated", "Prolactin directly destroys ovarian follicles", "Prolactin raises estrogen so high that ovulation stops", "Prolactin blocks the endometrium from responding to estrogen"],
+          options: ["Prolactin suppresses GnRH, so LH and FSH fall", "Prolactin directly destroys ovarian follicles", "Prolactin raises estrogen so high that ovulation stops", "Prolactin blocks the endometrium from responding to estrogen"],
           a: 0,
           why: "Prolactin inhibits <b>GnRH</b>, so LH and FSH stay low and estradiol falls: a <b>secondary</b> hypogonadism. The higher the prolactin, the further down the axis it shuts things off.",
           link: { href: PIT + "prolactin-clinical", label: "3.2 · The mechanism" },
@@ -407,7 +407,7 @@
         {
           id: "f27", topic: "drugs",
           q: "Paula's A1C has kept rising over two years despite the maximum dose of gliclazide and metformin. She takes her tablets reliably. What is the most appropriate next step?",
-          options: ["Add an agent that works independently of β-cells, such as an SGLT2 inhibitor", "Switch the gliclazide to glyburide", "Add repaglinide", "Increase the gliclazide above the maximum dose"],
+          options: ["Add an SGLT2 inhibitor", "Switch the gliclazide to glyburide", "Add repaglinide with meals", "Increase the gliclazide above the maximum dose"],
           a: 0,
           why: "'Secondary failure' on a sulfonylurea reflects <b>progressive β-cell decline</b>. Another secretagogue (glyburide, repaglinide) can't fix a pancreas with less capacity, so add a <b>β-cell-independent</b> class.",
           link: { href: GLD + "sulfonylureas", label: "Wk 1 · Secondary failure" },
@@ -456,7 +456,7 @@
         {
           id: "f33", topic: "dka",
           q: "Edith (84, type 2 diabetes, glucose 52, pH 7.34, trace ketones) has HHS. Which statement best explains why she isn't ketotic?",
-          options: ["She still has enough insulin to block ketone production, but not enough to control her glucose", "She has no insulin at all", "Older adults can't make ketones", "Her infection suppresses ketone formation"],
+          options: ["She still has enough insulin to block ketogenesis", "She has no insulin, so ketones can't form", "Her insulin resistance blocks ketone production", "Her infection suppresses ketone formation"],
           a: 0,
           why: "HHS is <b>relative</b> insulin deficiency: enough insulin remains to stop fat breakdown and ketone formation, just not enough to prevent hyperglycemia. DKA is absolute deficiency.",
           link: { href: ACC + "who-what", label: "Wk 1 · Who gets what" },
@@ -464,7 +464,7 @@
         {
           id: "f34", topic: "dka",
           q: "Which of the following are true when comparing DKA and HHS? (select all that apply)",
-          options: ["The fluid deficit is usually larger in HHS", "Abdominal pain and vomiting are more typical of DKA", "HHS usually develops over several days", "Ketones are strongly positive in HHS", "Kussmaul breathing is typical of HHS"],
+          options: ["The fluid deficit is usually larger in HHS", "Abdominal pain and vomiting are more typical of DKA", "HHS usually develops over several days", "Ketones are strongly positive in HHS as well", "Kussmaul breathing is typical of HHS"],
           a: [0, 1, 2],
           why: "HHS has the <b>bigger water deficit</b> and builds over <b>days</b>; <b>abdominal pain and vomiting</b> belong to DKA. Strong ketones and Kussmaul breathing both go with the acidosis of DKA.",
           link: { href: ACC + "comparison-table", label: "Wk 1 · Comparing DKA & HHS" },
@@ -472,7 +472,7 @@
         {
           id: "f35", topic: "dka",
           q: "Jordan's admission labs show a sodium of <b>129</b> (135–145) with a glucose of <b>38 mmol/L</b>. How should the sodium be interpreted?",
-          options: ["It is likely falsely low, because the high glucose draws water into the blood; correct it for the glucose", "True hyponatremia; restrict his fluids", "Severe hyponatremia; give hypertonic saline", "Kidney salt wasting; start fludrocortisone"],
+          options: ["Glucose is drawing water in; correct it for glucose", "True hyponatremia; restrict his fluid intake", "Severe hyponatremia; give hypertonic saline", "Kidney salt wasting; start fludrocortisone"],
           a: 0,
           why: "High glucose pulls water into the vessels and <b>dilutes</b> the sodium, so the measured value looks low even when the true balance is fine or high. <b>Correct sodium for the glucose</b> before acting on it.",
           link: { href: ACC + "lyte-pearls", label: "Wk 1 · Sodium" },
@@ -504,7 +504,7 @@
         {
           id: "f39", topic: "dka",
           q: "Peter, 63, has type 2 diabetes on metformin, empagliflozin and a diuretic. He calls with a day of vomiting and diarrhea. What do you advise?",
-          options: ["Hold the metformin, empagliflozin and diuretic until he's eating and drinking, and check his glucose more often", "Continue all his medications as usual", "Double his empagliflozin to keep his glucose down", "Stop drinking fluids until the diarrhea settles"],
+          options: ["Hold all three until he's eating and drinking", "Continue all his medications exactly as usual", "Double his empagliflozin to keep his glucose down", "Stop drinking fluids until the diarrhea settles"],
           a: 0,
           why: "Type 2 sick-day rule: <b>stop the dehydrating drugs</b> (SGLT2 inhibitors, diuretics, metformin) during a GI illness, and <b>monitor</b> more often.",
           link: { href: ACC + "prevention", label: "Wk 1 · Sick-day rules" },
@@ -512,7 +512,7 @@
         {
           id: "f40", topic: "dka",
           q: "Mark, 55, has type 2 diabetes on metformin and empagliflozin. Two days after surgery he has nausea, vomiting and abdominal pain. Glucose <b>11 mmol/L</b>, pH <b>7.18</b> (7.35–7.45), bicarbonate <b>11</b> (22–28), ketones <b>high</b>. What is the most likely diagnosis?",
-          options: ["Euglycemic DKA from the SGLT2 inhibitor", "HHS", "Post-operative ileus", "Lactic acidosis from metformin"],
+          options: ["Euglycemic DKA from empagliflozin", "HHS from post-operative stress", "Post-operative ileus with vomiting", "Lactic acidosis from metformin"],
           a: 0,
           why: "Acidosis with high ketones but only a modestly raised glucose, on an <b>SGLT2 inhibitor</b>, after surgery as the stressor: <b>euglycemic DKA</b>. The near-normal glucose is exactly why it's missed.",
           link: { href: GLD + "sglt2-inhibitors", label: "Wk 1 · SGLT2 inhibitors" },

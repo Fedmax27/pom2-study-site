@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP_DIRS = {".git", "tools", "assets", "node_modules", "daily-case"}
+SKIP_DIRS = {".git", "tools", "assets", "node_modules", "daily-case", "dssg"}  # dssg/ = unlisted DSSG sheets
 # Pages that are pure navigation add noise without adding answers.
 SKIP_FILES = {"index.html"} if False else set()
 

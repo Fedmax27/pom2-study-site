@@ -36,7 +36,7 @@ window.REVIEW = {
         topic: "dec",
         q: "<p>A 34-year-old is brought in from an outdoor festival on a hot day. Rectal temperature 41.8&nbsp;&deg;C, confused, HR 140, BP 100/60.</p><p>What comes first?</p>",
         options: [
-          "Cool him now: mist and fans, cool-water immersion or cooling blankets",
+          "Rapid cooling, then reassess",
           "IV acetaminophen, then reassess",
           "CT head, then a lumbar puncture",
           "Blood cultures, then ceftriaxone",
@@ -50,7 +50,7 @@ window.REVIEW = {
         topic: "hx",
         q: "<p>A 58-year-old finished chemotherapy for lymphoma 10 days ago. Temperature 38.6&nbsp;&deg;C, HR 104, BP 118/70. He says he feels fairly well.</p><p>What do you do?</p>",
         options: [
-          "Treat it as neutropenic fever: cultures, prompt broad-spectrum IV antibiotics, admit",
+          "Cultures, then IV antibiotics right away, and admit",
           "Get a CXR, and if it's clear, send him home on oral antibiotics",
           "Hold antibiotics until the CBC confirms neutropenia",
           "Give acetaminophen and recheck the temperature in 2 hours",
@@ -64,7 +64,7 @@ window.REVIEW = {
         topic: "hx",
         q: "<p>An 84-year-old with dementia is brought in &ldquo;not herself&rdquo; with a low-grade fever. She can't give a history.</p><p>What is the most useful next step in the history?</p>",
         options: [
-          "Ask a family member or caregiver what her baseline is and what has changed",
+          "Ask her caregiver what has changed",
           "Wait until she can give her own history",
           "Rely on the nursing-home transfer form alone",
           "Skip the history and go straight to tests",
@@ -78,7 +78,7 @@ window.REVIEW = {
         topic: "exam",
         q: "<p>A shivering 72-year-old looks unwell. The triage nurse records an <strong>axillary</strong> temperature of 37.6&nbsp;&deg;C.</p><p>What next?</p>",
         options: [
-          "Recheck it rectally",
+          "Recheck it with a rectal temperature",
           "Accept it: no fever, so look for a non-infectious cause",
           "Recheck it with a tympanic thermometer",
           "Give an antipyretic for the shivering",
@@ -106,7 +106,7 @@ window.REVIEW = {
         topic: "ddx",
         q: "<p>A 24-year-old has a fever, a severe sore throat, drooling and a muffled, &ldquo;hot potato&rdquo; voice.</p><p>What is the priority?</p>",
         options: [
-          "The airway: think epiglottitis or a peritonsillar or retropharyngeal abscess",
+          "The airway, because of a deep neck infection",
           "A rapid strep test, and discharge if it's negative",
           "A monospot test and a check for a big spleen",
           "Oral antibiotics and a review in 48 hours",
@@ -148,8 +148,8 @@ window.REVIEW = {
         topic: "dec",
         q: "<p>An 82-year-old with diabetes and chronic kidney disease has a temperature of 38.3&nbsp;&deg;C. The history, exam, urinalysis and chest x-ray find no source.</p><p>Disposition?</p>",
         options: [
-          "Admit: blood and urine cultures plus broad-spectrum antibiotics",
-          "Home, with outpatient blood cultures",
+          "Admit with cultures and IV antibiotics",
+          "Home, with outpatient blood cultures tomorrow",
           "Home on empiric oral antibiotics",
           "Observe for 2 hours and discharge if the fever settles",
         ],
