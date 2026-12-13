@@ -1,0 +1,44 @@
+/* 10.6 MSK Oncology: Soft Tissue Tumours · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */
+(function () {
+  const L = "w10-msk-oncology";
+  // SKIPPED (pairing/unkeyed/free): new-msk-Q209, new-msk-Q210, new-msk-Q211, new-msk-Q212, new-msk-Q213
+  Q2.sba({ id: "m10-msk-oncology-01", lec: L, ref: "#soft-tissue", src: ["hippo-msk-Q35"],
+    q: "Patient with a family history of neurofibromatosis presents with a mass that is less than 5cm, tethered, and deep on the hip. What is the best sampling method for this lesion?",
+    options: ["FNAB", "Core biopsy", "Incisional biopsy", "Excisional biopsy"],
+    a: 1, why: "Suspect sarcoma, so best sampling method is core biopsy. FNAB cannot provide cell organization and structure. Incisional is more invasive than core biopsy. Excisional biopsy is not ideal for sarcoma." });
+
+  Q2.sata({ id: "m10-msk-oncology-02", lec: L, ref: "#soft-tissue", src: ["hippo-msk-Q36"],
+    q: "Patient with a family history of neurofibromatosis presents with a mass that is less than 5cm, tethered, and deep on the hip.\nThe biopsy sample confirms sarcoma. What are the next management steps?",
+    options: ["Pre op chemo", "Pre op radiation", "Surgery", "Adjuvant chemo", "Post op chest CT"],
+    a: [1, 2, 4], why: "Treatment is pre op radiation, then surgery. These tumors are resistant to chemotherapy, so no chemo done. Post op chest CT important to monitor recovery." });
+
+  // note: LETTER REF
+  Q2.sba({ id: "m10-msk-oncology-03", lec: L, ref: "#soft-tissue", src: ["new-msk-Q57"],
+    q: "Case 1. 33 year old ♂ with back/flank mass. History: noticed 6 years ago; \"big\"; not quite doubled in size; uncomfortable; multiple other lumps; has an uncle with lumps. Physical exam: obvious mass; skin over intact, normal; \"big\"; in subcutaneous tissues; easily mobile; other lesions, obvious lipomas.\nWhat Do You Do Next?",
+    options: ["Excisional biopsy with minimal surrounding tissue", "Fine needle aspiration for cytology", "Imaging (MRI preferred) or a surgical expert", "Reassure as a lipoma, no further workup"],
+    a: 2, why: "The lecture answers with its guideline: a mass > 5 cm goes to imaging (MRI preferred, CT, rarely ultrasound) or a surgical expert, then biopsy, whatever its other features. \"Big\" here is 17 × 16 × 5 cm on the ultrasound that follows: \"probable lipoma, cannot rule out sarcoma, recommend MRI... or referral to surgeon familiar with soft-tissue tumors.\" Excision (“Excisional biopsy with minimal surrounding tissue”: is only for a mass < 5 cm with no suspicious features, and an excisional biopsy is \"not ideal if sarcoma\". Fine needle aspiration (“Fine needle aspiration for cytology”: is not widely used for primary diagnosis: poor cell yield, hard to tell tumour types apart. Reassuring (“Reassure as a lipoma, no further workup”: is the \"whoops\" the lecture warns about: a lump assumed benign that turns out to be a sarcoma." });
+
+  // note: LETTER REF
+  Q2.sba({ id: "m10-msk-oncology-04", lec: L, ref: "#soft-tissue", src: ["new-msk-Q58"],
+    q: "Case 1, continued. The mass is excised. On pathology there are fat cells with spindle and multinucleated cells. Immunohistochemistry is MDM2 negative and CD34 positive.\nWhich of the following is the most likely diagnosis? (follow-up assembled from the case notes, which pose no question here)",
+    options: ["Well-differentiated liposarcoma", "Spindle cell/pleomorphic lipoma", "Dedifferentiated liposarcoma", "Myxoid liposarcoma"],
+    a: 1, why: "The notes give the differential for fat with spindle and multinucleated cells: benign spindle cell/pleomorphic lipoma (observe) versus malignant well-differentiated liposarcoma (atypical lipomatous tumour), and resolves it with immunohistochemistry: \"MDM2 negative and CD34 positive -> lipoma\" (the result is labelled spindle cell/pleomorphic lipoma). Well-differentiated liposarcoma (“Well-differentiated liposarcoma”: is the alternative that MDM2 negativity rules out. Dedifferentiated liposarcoma (“Dedifferentiated liposarcoma”: is case 4's diagnosis, shown with MDM2 staining. Myxoid liposarcoma (“Myxoid liposarcoma”: shows lipoblasts, uniform oval cells, branching capillaries and a myxoid stroma." });
+
+  Q2.sba({ id: "m10-msk-oncology-05", lec: L, ref: "#soft-tissue", src: ["new-msk-Q59"],
+    q: "Case 2. 18 year old ♂ brought in by his mother with right hip mass. History: noticed 18 mos ago? no change?; no trauma; asymptomatic; no other lumps; no family history. Physical exam: obvious mass; skin over intact, normal; size of small plum; in subcutaneous tissues; tethered; nodes clear.\nWhat Next?",
+    options: ["Reassure, and review the mass in clinic in a year", "Excise it, since it is under 5 cm and asymptomatic", "Fine needle aspiration, then excise if it is benign", "Imaging (MRI preferred), then a biopsy"],
+    a: 3, why: "The notes answer with their guideline and then show the imaging and \"Management - Case 2: Biopsy; discussion at multidisciplinary tumor board\". A plum is under 5 cm, but this mass is tethered, and \"fixed\" is one of the suspicious features (rapid growth, pain, recurrent, deep, fixed, difficult location). A mass < 5 cm with a suspicious feature goes to imaging (MRI preferred, CT, rarely ultrasound) or a surgical expert before biopsy. “Excise it, since it is under 5 cm and asymptomatic” applies only to a mass < 5 cm with no suspicious features. “Fine needle aspiration, then excise if it is benign” uses fine needle aspiration, which is not widely used for primary diagnosis. A ignores the suspicious feature." });
+
+  // note: LETTER REF; FLAG: "lymphadenoapthy" is the lecture's own spelling, copied as it is.
+  Q2.sba({ id: "m10-msk-oncology-06", lec: L, ref: "#soft-tissue", src: ["new-msk-Q60"],
+    q: "Case 3. 55 year old ♂ left thigh mass, neurofibromatosis. History: noticed past year; now a football, more than doubled in size; dull ache last 2-3 months, takes voltaren, continues to work; neurofibromatosis. Physical exam: obvious mass quadriceps; skin over intact, normal; size of cantaloupe; in muscle, tethered; no inguinal lymphadenoapthy. An MRI of the mass and a core biopsy are done.\nWhich of the following is the most likely diagnosis? (the lecture asks \"What Next?\" and answers it with its guideline; this asks for the diagnosis it gives instead, leaving it out of the stem)",
+    options: ["Malignant peripheral nerve sheath tumour", "Well-differentiated liposarcoma (atypical lipomatous tumor)", "Neurofibroma", "Rhabdomyosarcoma"],
+    a: 0, why: "The lecture: \"Sarcoma arising in the setting of neurofibromatosis, consistent with malignant peripheral nerve sheath tumour.\" Neurofibromatosis is a genetic predisposition to sarcoma (neurofibromin mutation), and the mass has every suspicious feature on the lecture's guideline: > 5 cm, more than doubled in a year, painful, deep (in muscle) and tethered. Neurofibroma (“Neurofibroma”: is the benign peripheral nerve tumour in the nomenclature table, and benign tumours have limited growth. A well-differentiated liposarcoma (“Well-differentiated liposarcoma (atypical lipomatous…”: is a fatty tumour (case 1's malignant alternative), not one arising from nerve in neurofibromatosis. Rhabdomyosarcoma (“Rhabdomyosarcoma”: is the malignant skeletal muscle tumour, one of the pediatric sarcomas." });
+
+  // note: LETTER REF
+  Q2.sba({ id: "m10-msk-oncology-07", lec: L, ref: "#soft-tissue", src: ["new-msk-Q61"],
+    q: "Case 4. 55 year old ♂ with abdominal mass. History: ER visit for paresthesia's; ↑ abdominal girth; ↓ appetite, early satiety; 20 lb weight loss; N bowel movements; fatigue; otherwise well; no family hx. A CT scan shows a very large abdominal mass.\nWhich of the following is the most likely diagnosis?",
+    options: ["Malignant peripheral nerve sheath tumour", "Spindle cell/pleomorphic lipoma", "Rhabdomyosarcoma", "Dedifferentiated liposarcoma"],
+    a: 3, why: "The lecture: \"no biopsy needed - all agreed liposarcoma\" from the CT; it then names it a dedifferentiated liposarcoma (on MDM2 staining) and contrasts it with a well-differentiated liposarcoma, which recurs locally but does not metastasize distantly and can progress to a dedifferentiated liposarcoma, which can. ⚠ The lecture makes the final call between those two on pathology after resection; from the history and CT alone the lecture gets as far as \"liposarcoma\", which is why only one liposarcoma is offered. Rhabdomyosarcoma (“Rhabdomyosarcoma”: is the malignant skeletal muscle tumour, one of the pediatric sarcomas. A spindle cell/pleomorphic lipoma (“Spindle cell/pleomorphic lipoma”: is benign, case 1's diagnosis. A malignant peripheral nerve sheath tumour (“Malignant peripheral nerve sheath tumour”: is case 3's, a thigh sarcoma in neurofibromatosis." });
+
+})();

@@ -898,3 +898,154 @@
     0,
     "Awake but <b>inattentive, fluctuating and disoriented</b>, with a disrupted sleep–wake cycle = delirium (encephalopathy), common in elderly inpatients. Look for medications and metabolic or infectious causes to correct.");
 })();
+
+/* Week 14 Friday · Neurology (2026-12-11). POM2 originals written from the 14.10 and 14.11 pages. */
+(function () {
+  const NSE = "w14-neurosurgical-emergencies", REC = "w14-nerve-regeneration";
+
+  /* ---------------------------------------------- 14.10 Neurosurgical Emergencies */
+  qb(NSE, "#pressure", null,
+    "After a fall, a 60-year-old's GCS drops from 14 to 9. His left pupil is 6 mm and sluggish, the right is 3 mm, and his right arm and leg are weaker. Where is the mass?",
+    ["Left hemisphere", "Right hemisphere", "Left cerebellum", "Right cerebellum", "Midbrain, in the midline"],
+    0,
+    "The uncus presses on the third nerve on the <b>same side as the mass</b> (left pupil), while the motor pathways compressed on that side cross lower down, so the weakness is on the <b>opposite</b> side (right). A falling GCS comes from midline shift.");
+
+  qb(NSE, "#pressure", null,
+    "Why does an expanding temporal clot dilate the pupil on its own side first?",
+    ["The uncus squeezes the third nerve", "Blood irritates the sympathetic chain", "The clot presses on the optic chiasm", "Midline shift stretches the Edinger–Westphal nucleus", "Raised pressure swells the optic disc"],
+    0,
+    "The medial temporal lobe (<b>uncus</b>) herniates onto the <b>oculomotor nerve</b>, whose outer fibres carry the pupil-constricting parasympathetics, so the pupil blows before the eye movements fail. Papilledema doesn't change pupil size.");
+
+  qb(NSE, "#edh", null,
+    "A 19-year-old is hit on the left temple by a hockey puck, is dazed for a minute, then talks normally. Three hours later he is hard to rouse, with a large left pupil. What will the CT most likely show?",
+    ["A lens-shaped bright clot against the skull", "A thin crescent of blood over the hemisphere", "Blood in the basal cisterns", "Hugely dilated ventricles", "A ring-enhancing mass with surrounding edema"],
+    0,
+    "Blow to the temple, brief stun, <b>lucid interval</b>, then decline = an <b>epidural hematoma</b>: a fracture tears the middle meningeal artery and the clot strips the dura off the skull in a biconvex lens. A crescent is a subdural.");
+
+  qb(NSE, "#edh", null,
+    "The same young man's CT shows a large left epidural hematoma with midline shift. What is the treatment?",
+    ["Emergency craniotomy to remove the clot", "A single burr hole to let the clot drain", "Dexamethasone and a repeat CT in 6 hours", "An external ventricular drain", "Mannitol and observation in the ICU"],
+    0,
+    "An acute clot has the consistency of <b>jam</b>, so a burr hole won't drain it: the bone flap comes off and the clot is removed by hand and suction. Mannitol only buys time, and steroids don't treat a clot.");
+
+  qb(NSE, "#sdh", null,
+    "Both an epidural and an acute subdural hematoma are removed promptly. Why is recovery after the subdural much less predictable?",
+    ["The brain under the clot is injured", "Subdural clots re-form after surgery", "Subdurals are too thin to remove fully", "Subdurals come from an arterial tear", "Subdurals occur in younger patients"],
+    0,
+    "An acute subdural comes from <b>damaged brain underneath</b> (torn bridging veins, sheared axons), so removing the pressure doesn't undo the injury. An epidural usually sits on healthy brain, so early decompression gives a predictably good result.");
+
+  qb(NSE, "#edh", null,
+    "Why are epidural hematomas rare in people in their eighties?",
+    ["The dura sticks to the skull", "The middle meningeal artery has calcified", "Older skulls rarely fracture", "Brain atrophy leaves room for blood", "Bridging veins tear first instead"],
+    0,
+    "Blood can only collect in the epidural space by <b>stripping the dura off the bone</b>, which is easy in teenagers and young adults and hard once the dura is stuck down. Older patients with head injuries get subdurals instead.");
+
+  qb(NSE, "#exam", null,
+    "An intubated, unsedated trauma patient doesn't open his eyes to pain, and his best arm response is abnormal flexion. How is his GCS recorded?",
+    ["E1 VT M3", "E1 V1 M4", "E2 VT M3", "E1 VT M4", "E1 V1 M2"],
+    0,
+    "No eye opening = <b>E1</b>; intubated = <b>VT</b> (verbal can't be tested); abnormal (decorticate) flexion = <b>M3</b>. Withdrawal would be M4 and extension M2. Reporting E, V and M separately is more useful than the total.");
+
+  qb(NSE, "#sah", null,
+    "A 43-year-old with migraines has a sudden explosive headache “like being hit with a bat”, unlike any before. She vomits and has a stiff neck; GCS 15, no focal signs. What next?",
+    ["Non-contrast CT head", "Triptan and a dark room", "MRI brain with gadolinium", "Migraine follow-up in clinic", "Lumbar puncture before imaging"],
+    0,
+    "The <b>worst headache of her life</b>, sudden, with meningismus, is a <b>subarachnoid hemorrhage</b> until proven otherwise, whatever her migraine history. CT first: blood shows white in the basal cisterns. Then angiography to find the aneurysm.");
+
+  qb(NSE, "#sah", null,
+    "Her CT shows subarachnoid blood and the angiogram an aneurysm. She is alert with a normal exam. Why must the aneurysm be secured early?",
+    ["To prevent a second bleed", "To reverse the damage already done", "To drain the subarachnoid blood", "To lower her blood pressure", "To prevent hydrocephalus"],
+    0,
+    "Re-rupture is common in the first weeks, and each bleed carries the same risk of death and disability, so a patient doing well is worth protecting with a <b>clip or coil</b>. Repair does nothing for the first bleed: outcome follows the presenting neurological state.");
+
+  qb(NSE, "#tumour", null,
+    "A 69-year-old with 4 weeks of word-finding trouble and a clumsy right hand becomes drowsy over 12 hours. GCS 7: E1 V2 M4. What is the first step?",
+    ["Intubate to secure her airway", "MRI brain with contrast", "Give dexamethasone", "Give a mannitol bolus", "Book urgent resection of the tumour"],
+    0,
+    "<b>GCS under 9</b> means she can't protect her airway, so it's <b>ABC before D</b>: intubate, then scan. Dexamethasone and mannitol came next for this glioblastoma, and surgery once she was stable.");
+
+  qb(NSE, "#tumour", null,
+    "Which patient should be given dexamethasone?",
+    ["Glioblastoma with surrounding edema", "Diffuse brain swelling after a car crash", "Acute subdural with midline shift", "Epidural hematoma awaiting surgery", "Hydrocephalus from bacterial meningitis"],
+    0,
+    "Dexamethasone restores the leaky blood–brain barrier of tumour vessels and shrinks <b>vasogenic edema</b>. It does nothing for a clot, and in traumatic brain injury steroids increased deaths (the CRASH trial).");
+
+  qb(NSE, "#tumour", null,
+    "Mannitol is given to a patient with raised intracranial pressure. It shrinks brain tissue only where…",
+    ["The blood–brain barrier is intact", "The tumour's new vessels are leaky", "The ventricles are dilated", "CSF flow out of the ventricles is blocked", "The edema is vasogenic"],
+    0,
+    "Mannitol stays in the blood and <b>draws water out of the brain osmotically</b>, which only works where the barrier holds it inside the vessels. Where the barrier is leaky, the mannitol leaks out with the water.");
+
+  qb(NSE, "#hydrocephalus", null,
+    "A 14-year-old, febrile and unwell for 2 days, can't be woken. GCS 12; the CT shows massively dilated ventricles. What does the emergency department do now?",
+    ["Insert an external ventricular drain", "Insert a ventriculoperitoneal shunt", "Perform a craniotomy", "Drill a burr hole over the convexity", "Give dexamethasone and observe"],
+    0,
+    "Acute hydrocephalus can kill, so <b>divert the CSF</b> now with an <b>external ventricular drain</b> into the lateral ventricle. A shunt to the peritoneum is the long-term answer if the hydrocephalus persists; here the CSF was cloudy and it settled once the meningitis was treated.");
+
+  qb(NSE, "#meningioma", null,
+    "A 45-year-old has 6 months of worsening morning headaches with nausea that ease through the day, mild papilledema and left-sided hyperreflexia with an upgoing toe. MRI shows a brightly enhancing mass attached to the dura over the right hemisphere. What is it?",
+    ["Meningioma", "Glioblastoma", "Brain abscess", "Chronic subdural hematoma", "Brain metastasis"],
+    0,
+    "A slow-growing, <b>dura-based</b>, brightly enhancing mass that pushes on the brain rather than invading it = a <b>meningioma</b>, benign and often cured by surgery. The morning headache and papilledema are raised pressure.");
+
+  /* ---------------------------------------------- 14.11 Potential for Recovery */
+  qb(REC, "#axotomy", null,
+    "A glass cut severs the median nerve at the wrist. Over the next days, what happens to the axon segment beyond the cut?",
+    ["It degenerates and is cleared", "It regrows toward the cell body", "It survives on Schwann cell support", "It fuses back onto the proximal stump", "It loses myelin but the axon survives"],
+    0,
+    "Cut off from its nucleus, the distal segment can't be maintained: <b>Wallerian degeneration</b>. The myelin breaks into ovoids, the debris is cleared and the muscle it supplied atrophies. Regrowth comes from the proximal stump.");
+
+  qb(REC, "#axotomy", null,
+    "Days after a peripheral nerve is cut, the neuron's cell body is swollen and pale, with its Nissl substance dispersed. What does this mean?",
+    ["It is ramping up protein production", "It is dying from loss of trophic support", "It is being demyelinated by macrophages", "It is forming a neuroma", "It has been infected from the wound"],
+    0,
+    "<b>Central chromatolysis</b>: the Nissl substance (RNA) disperses as the cell body upregulates its machinery to make the parts it will ship to the cut end. It is a sign of rebuilding, not of death.");
+
+  qb(REC, "#pns", null,
+    "Which peripheral nerve injury has the best chance of regrowing?",
+    ["A clean, sutured cut", "A crush that mangles the nerve", "A cut with a long segment missing", "A cut in an infected, ischemic wound", "A cut whose two ends have retracted far apart"],
+    0,
+    "Regrowth works best with a <b>clean cut</b>, <b>stumps close together</b> and an intact Schwann tube to grow down. Crush and maceration distort the architecture, a wide gap is hard to cross, and ischemia and infection hold growth back.");
+
+  qb(REC, "#pns", null,
+    "Which help a cut peripheral axon regrow to its target? (Select all that apply.)",
+    ["Nerve growth factor", "Laminin in the extracellular matrix", "An empty Schwann cell tube", "Mature CNS myelin proteins", "A crushed, macerated nerve", "Infection at the injury site"],
+    [0, 1, 2],
+    "Sprouts are guided by <b>trophic factors</b> (nerve growth factor), <b>matrix molecules</b> (laminin) and the <b>empty Schwann tube</b> they grow down. Mature CNS myelin proteins inhibit growth, and crush and infection are barriers.");
+
+  qb(REC, "#pns", null,
+    "A nerve at the elbow is compressed so badly that its axons are cut, but the Schwann cell tubes stay intact. What is expected?",
+    ["Slow recovery without surgery", "Full recovery within a few days", "No recovery without surgical repair", "Recovery only with a nerve graft", "Permanent loss of the muscle's nerve supply"],
+    0,
+    "With the tube intact (axonotmesis) the sprouts follow it back to the target, growing about <b>1–2 mm a day</b>, so recovery takes months. A full transection (neurotmesis) needs the ends brought together surgically.");
+
+  qb(REC, "#awry", null,
+    "Months after Bell's palsy, a man's eye closes whenever he smiles, and his eye waters when he eats. What explains this?",
+    ["Regrown axons reached the wrong targets", "The facial nerve never regenerated", "A traumatic neuroma formed on the nerve", "The herpes infection has come back", "The facial nucleus was rewired"],
+    0,
+    "<b>Synkinesis</b>: axons regenerated successfully but went down the <b>wrong Schwann tubes</b>, so mouth fibres reach orbicularis oculi. It is proof that regeneration happened, just to the wrong address.");
+
+  qb(REC, "#awry", null,
+    "Which misrouted fibres cause “crocodile tears” after a facial nerve injury?",
+    ["Salivary parasympathetics reaching the lacrimal gland", "Lacrimal parasympathetics reaching the salivary glands", "Sympathetics reaching the lacrimal gland", "Sympathetics reaching the salivary glands", "Taste fibres reaching the lacrimal nucleus"],
+    0,
+    "Fibres meant to make you <b>salivate</b> grow down the tube to the <b>lacrimal gland</b>, so eating brings tears on the same side (gustatory lacrimation).");
+
+  qb(REC, "#awry", null,
+    "A woman who wears tight high-heeled shoes has burning pain and a tender spot between her 3rd and 4th metatarsal heads. What is the lesion?",
+    ["A traumatic digital-nerve neuroma", "Synkinesis of the plantar nerves", "Wallerian degeneration of the tibial nerve", "Segmental demyelination", "A Schwann cell tumour"],
+    0,
+    "<b>Morton's neuroma</b> is a traumatic neuroma: the digital nerve is squeezed nutcracker-style between the metatarsal heads, and its sprouts grow haphazardly into scar, a lump that causes chronic pain.");
+
+  qb(REC, "#cns", null,
+    "A lesion is made in the CNS and a peripheral nerve graft plugged in; central axons grow into the graft. What does this show?",
+    ["The CNS environment blocks regrowth", "CNS neurons can't regrow axons at all", "Schwann cells become oligodendrocytes", "The graft makes new neurons", "Regrowth needs the cell body nearby"],
+    0,
+    "Aguayo's experiment: CNS neurons <b>can</b> regrow axons when given a peripheral environment, so it is the CNS surroundings (mature myelin proteins, among others) that stop them, not the neurons themselves.");
+
+  qb(REC, "#cns", null,
+    "Six months after a stroke, a patient has regained much of his hand use. What mostly explains the recovery?",
+    ["Plasticity of surviving networks", "Long axons regrowing to their old targets", "Schwann cells invading the infarct", "New neurons filling in the infarct", "Wallerian degeneration reversing"],
+    0,
+    "The CNS barely regrows long axons, but it is built for <b>plasticity</b>: dendrites, filopodia and spines remodel constantly, so surviving networks take over. Schwann cells belong to the peripheral nervous system.");
+})();

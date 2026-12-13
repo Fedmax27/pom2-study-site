@@ -1,28 +1,37 @@
 /*
- * Question bank.
+ * Question bank (engine v2, 2026-12-12).
  *
  * Data (loaded before this file):
  *   window.QB_LECTURES = [{ id, unit, unitLabel, week, num, title, href }]
- *   window.QB = [{ id, lec, q, options: [...], a: index | [indices],
- *                  why, img?, alt?, src?: { t, u? }, ref?: "#section" }]
- *   A question whose `a` is an array is select-all-that-apply, scored
- *   all-or-nothing. Options are shuffled each time a block is built.
+ *   window.QB = entries. An entry without `type` is the original format:
+ *     { id, lec, q, options, a, why, img?, alt?, src?, ref? }  (`a` array = select-all)
+ *   Typed entries (qbank/data/v2/_kit.js builds these):
+ *     sba    { q, options, a: i, why }                    single best answer
+ *     sata   { q, options, a: [i, ...], why }             select all that apply, all-or-nothing
+ *     pick   { q, options, a: [i, ...], why }             "choose the N best", exactly a.length picks
+ *     order  { q, options: [in the right order], why }    shown shuffled, all-or-nothing
+ *     match  { q, options, items: [{ q, a: i, why? }], why }   extended matching, one unit per item
+ *     case   { stem, parts: [{ type, q, options, a, why, add? }], wrap? }   one unit per part
+ *   Any entry may carry img/alt, ref ("#section" on the lecture page) and
+ *   src ({ t, u? } or { t, list: [{ label, u }] }).
+ *
+ * Units: a unit is what gets marked and scheduled. A plain entry is one unit
+ * whose id is the entry id; match items and case parts are "<id>.<k>" (k from 1).
+ * Blocks are built from whole entries, so a case is never split and its parts
+ * always run in order. A case part locks once you move on to the next part,
+ * because the next part may give its answer away. Options shuffle each time a
+ * block is built (matching options keep their order, as in real matching sets).
  *
  * Views (hash-routed so the back button works):
- *   #home              pick lectures/weeks, filters, count, mode
- *   #block             the running block, one question at a time
- *   #results           score, per-lecture breakdown, review list
- *   #lec=<id>          home with that lecture preselected
+ *   #home  #block  #results  #lec=<id>
  *
- * Progress lives in localStorage ("pom2-qbank-v1"): the last result,
- * attempts, flag and a Leitner box + due date per question, plus the
- * running block so a refresh resumes it. Everything still works without
- * storage; it just isn't kept. Export/import moves it between browsers.
+ * Progress lives in localStorage ("pom2-qbank-v1"): the last result, attempts,
+ * a Leitner box + due date per unit, flags per entry, and the running block
+ * so a refresh resumes it. Export/import moves it between browsers.
  */
 (function () {
   "use strict";
   const LECS = window.QB_LECTURES || [];
-  const BANK = (window.QB || []).filter((q) => q && q.id && q.lec);
   const root = document.getElementById("qb-app");
   if (!root) return;
 
@@ -31,14 +40,35 @@
   const DAY = 86400000;
   const BOX_DAYS = [0, 1, 3, 7, 16, 35];
   const EXAM_SECONDS = 90;
+  const LETTERS = "ABCDEFGHIJKLMNOP";
+  const PART = "abcdefgh";
 
-  const byId = new Map(BANK.map((q) => [q.id, q]));
+  /* ------------------------------------------------------------ bank */
+  const typeOf = (e) => e.type || (Array.isArray(e.a) ? "sata" : "sba");
+  function valid(e) {
+    if (!e || !e.id || !e.lec) return false;
+    const t = typeOf(e);
+    if (t === "case") return Array.isArray(e.parts) && e.parts.length > 0 && e.parts.every((p) => Array.isArray(p.options));
+    if (t === "match") return Array.isArray(e.options) && Array.isArray(e.items) && e.items.length > 0;
+    return Array.isArray(e.options);
+  }
+  const BANK = (window.QB || []).filter(valid);
+  BANK.forEach((e) => {
+    e._t = typeOf(e);
+    e._u = e._t === "case" ? e.parts.map((_, k) => e.id + "." + (k + 1))
+      : e._t === "match" ? e.items.map((_, k) => e.id + "." + (k + 1))
+      : [e.id];
+    e._n = e._u.length;
+  });
+
+  const byId = new Map(BANK.map((e) => [e.id, e]));
   const lecById = new Map(LECS.map((l) => [l.id, l]));
   const qsByLec = new Map();
-  BANK.forEach((q) => {
-    if (!qsByLec.has(q.lec)) qsByLec.set(q.lec, []);
-    qsByLec.get(q.lec).push(q);
+  BANK.forEach((e) => {
+    if (!qsByLec.has(e.lec)) qsByLec.set(e.lec, []);
+    qsByLec.get(e.lec).push(e);
   });
+  const unitCount = (list) => list.reduce((n, e) => n + e._n, 0);
 
   /* ------------------------------------------------------------ storage */
   function load(key, fallback) {
@@ -64,11 +94,25 @@
   S.history = S.history || [];
   const P = Object.assign({ unit: "endocrinology", sel: [], filter: "unused", count: 40, mode: "tutor" }, load(PREFS, {}));
 
+  // A block saved by the first engine has items { id, ... }: carry it over.
+  function upgradeBlock(b) {
+    if (!b || !Array.isArray(b.items)) return null;
+    b.items = b.items.map((x) => {
+      if (x && x.e) return byId.has(x.e) ? x : null;
+      if (!x || !byId.has(x.id)) return null;
+      const e = byId.get(x.id);
+      if (e._t === "case" || e._t === "match" || e._t === "order") return null;
+      return { e: x.id, p: null, order: x.order, pick: x.pick || [], struck: x.struck || [], done: !!x.done, locked: !!x.done, guess: !!x.guess, t: x.t || 0 };
+    }).filter(Boolean);
+    if (!b.items.length) return null;
+    b.cur = Math.min(b.cur || 0, b.items.length - 1);
+    return b;
+  }
+  S.block = upgradeBlock(S.block);
+
   /* ------------------------------------------------------------ helpers */
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const strip = (s) => String(s).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-  const isMulti = (q) => Array.isArray(q.a);
-  const answerSet = (q) => (isMulti(q) ? q.a.slice().sort() : [q.a]);
+  const strip = (s) => String(s || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
   function shuffle(arr) {
     const a = arr.slice();
@@ -89,30 +133,39 @@
   function lecLabel(l) {
     return l ? l.num + " · " + l.title : "";
   }
-  function stat(id) {
-    return S.q[id] || null;
-  }
-  function status(id) {
-    const s = stat(id);
-    if (!s || !s.n) return "unused";
-    return s.ok ? "right" : "wrong";
-  }
+  const stat = (id) => S.q[id] || null;
+  const flagged = (e) => !!(stat(e.id) && stat(e.id).flag);
   function isDue(id, now) {
     const s = stat(id);
     return !!(s && s.n && s.due && s.due <= now);
   }
+  function entryStat(e, now) {
+    const r = { used: 0, right: 0, wrong: 0, guess: 0, due: 0, box: 99, next: Infinity };
+    e._u.forEach((id) => {
+      const s = stat(id);
+      if (!s || !s.n) return;
+      r.used++;
+      if (s.ok) r.right++; else r.wrong++;
+      if (s.guess) r.guess++;
+      if (s.due && s.due <= now) { r.due++; r.box = Math.min(r.box, s.box || 0); r.next = Math.min(r.next, s.due); }
+    });
+    return r;
+  }
 
   function lecStats(lecId) {
     const list = qsByLec.get(lecId) || [];
-    let used = 0, right = 0;
-    list.forEach((q) => {
-      const s = stat(q.id);
-      if (s && s.n) {
-        used++;
-        if (s.ok) right++;
-      }
+    let total = 0, used = 0, right = 0;
+    list.forEach((e) => {
+      e._u.forEach((id) => {
+        total++;
+        const s = stat(id);
+        if (s && s.n) {
+          used++;
+          if (s.ok) right++;
+        }
+      });
     });
-    return { total: list.length, used, right };
+    return { total, used, right };
   }
 
   function heat(p, used) {
@@ -133,51 +186,129 @@
   function pool(lecIds, filter) {
     const now = Date.now();
     const set = new Set(lecIds);
-    return BANK.filter((q) => {
-      if (!set.has(q.lec)) return false;
-      const s = stat(q.id);
+    return BANK.filter((e) => {
+      if (!set.has(e.lec)) return false;
+      const s = entryStat(e, now);
       switch (filter) {
-        case "unused": return !s || !s.n;
-        case "wrong": return !!(s && s.n && !s.ok);
-        case "flagged": return !!(s && s.flag);
-        case "guessed": return !!(s && s.guess);
-        case "due": return isDue(q.id, now);
+        case "unused": return !s.used;
+        case "wrong": return s.wrong > 0;
+        case "flagged": return flagged(e);
+        case "guessed": return s.guess > 0;
+        case "due": return s.due > 0;
         default: return true;
       }
     });
   }
+  // Whole entries, in order, until at least n units are in.
+  function takeUnits(list, n) {
+    const out = [];
+    let u = 0;
+    for (const e of list) {
+      if (u >= n) break;
+      out.push(e);
+      u += e._n;
+    }
+    return out;
+  }
+  const ids = (list) => list.map((e) => e.id);
 
-  function makeBlock(ids, mode, label) {
-    const items = ids.map((id) => {
-      const q = byId.get(id);
-      return { id, order: shuffle(q.options.map((_, i) => i)), pick: [], struck: [], done: false, guess: false, flag: !!(stat(id) && stat(id).flag), t: 0 };
+  /* ------------------------------------------------------------ screens */
+  // One block item = one screen: a plain question, a matching set, or one case part.
+  function view(it) {
+    const e = byId.get(it.e);
+    if (e._t === "case") {
+      const p = e.parts[it.p];
+      return { e, t: p.type || (Array.isArray(p.a) ? "sata" : "sba"), q: p.q, options: p.options, a: p.a, why: p.why, img: p.img, alt: p.alt, part: it.p };
+    }
+    return { e, t: e._t, q: e.q, options: e.options, a: e.a, why: e.why, items: e.items, img: e.img, alt: e.alt, part: null };
+  }
+  const unitsOf = (it) => {
+    const e = byId.get(it.e);
+    return e._t === "case" ? [e._u[it.p]] : e._u;
+  };
+  function newItem(e, p) {
+    const it = { e: e.id, p, pick: [], struck: [], done: false, locked: false, guess: false, t: 0 };
+    const v = view(it);
+    const idx = v.options.map((_, i) => i);
+    if (v.t === "order") {
+      let arr = shuffle(idx);
+      for (let k = 0; k < 6 && idx.length > 1 && arr.every((x, i) => x === i); k++) arr = shuffle(idx);
+      it.order = arr;
+      it.touched = false;
+    } else if (v.t === "match") {
+      it.order = idx;
+      it.sel = v.items.map(() => null);
+    } else {
+      it.order = shuffle(idx);
+    }
+    return it;
+  }
+  function answered(it) {
+    const v = view(it);
+    if (v.t === "order") return !!it.touched;
+    if (v.t === "match") return (it.sel || []).some((x) => x !== null);
+    return it.pick.length > 0;
+  }
+  function canCheck(it) {
+    const v = view(it);
+    if (v.t === "order") return true;
+    if (v.t === "match") return (it.sel || []).every((x) => x !== null);
+    if (v.t === "pick") return it.pick.length === v.a.length;
+    return it.pick.length > 0;
+  }
+  const sameSet = (a, b) => a.length === b.length && a.slice().sort((x, y) => x - y).join() === b.slice().sort((x, y) => x - y).join();
+  // One boolean per unit on the screen.
+  function marks(it) {
+    const v = view(it);
+    if (v.t === "match") return v.items.map((x, k) => (it.sel || [])[k] === x.a);
+    if (v.t === "order") return [it.order.every((x, i) => x === i)];
+    if (v.t === "sata" || v.t === "pick") return [sameSet(it.pick, v.a)];
+    return [it.pick.length === 1 && it.pick[0] === v.a];
+  }
+  const judge = (it) => marks(it).every(Boolean);
+  const scoreOf = (items) => items.reduce((a, it) => { const m = marks(it); a.t += m.length; a.r += m.filter(Boolean).length; return a; }, { t: 0, r: 0 });
+
+  function makeBlock(entryIds, mode, label) {
+    const items = [];
+    entryIds.forEach((id) => {
+      const e = byId.get(id);
+      if (!e) return;
+      if (e._t === "case") e.parts.forEach((_, k) => items.push(newItem(e, k)));
+      else items.push(newItem(e, null));
     });
-    S.block = { mode, label, items, cur: 0, start: Date.now(), elapsed: 0, limit: mode === "exam" ? items.length * EXAM_SECONDS : 0, submitted: false };
+    if (!items.length) return;
+    const units = items.reduce((n, it) => n + unitsOf(it).length, 0);
+    S.block = { v: 2, mode, label, items, cur: 0, start: Date.now(), elapsed: 0, limit: mode === "exam" ? units * EXAM_SECONDS : 0, submitted: false };
     save();
     if (location.hash === "#block") renderBlock();
     else location.hash = "block";
   }
+  // "7", or "7a", "7b" for case parts; numbered by entry.
+  function labels(items) {
+    let n = 0, prev = null;
+    return items.map((it) => {
+      if (it.p === null || it.p === 0 || it.e !== prev) n++;
+      prev = it.e;
+      return it.p === null ? String(n) : n + PART[it.p];
+    });
+  }
 
   /* ------------------------------------------------------------ record */
-  function record(item, correct) {
-    const s = S.q[item.id] || { n: 0, r: 0, box: 0 };
+  function record(uid, correct, guess) {
+    const s = S.q[uid] || { n: 0, r: 0, box: 0 };
     s.n += 1;
     if (correct) s.r += 1;
     s.ok = correct;
-    s.guess = !!item.guess && correct;
+    s.guess = !!guess && correct;
     s.last = Date.now();
-    if (!correct || item.guess) s.box = 1;
+    if (!correct || guess) s.box = 1;
     else s.box = Math.min((s.box || 0) + 1, BOX_DAYS.length - 1);
     s.due = s.last + BOX_DAYS[s.box] * DAY;
-    s.flag = !!item.flag;
-    S.q[item.id] = s;
+    S.q[uid] = s;
   }
-
-  function judge(item) {
-    const q = byId.get(item.id);
-    const want = answerSet(q).join(",");
-    const got = item.pick.slice().sort().join(",");
-    return want === got;
+  function recordItem(it) {
+    const m = marks(it);
+    unitsOf(it).forEach((uid, k) => record(uid, m[k], it.guess));
   }
 
   /* ------------------------------------------------------------ HOME */
@@ -191,26 +322,29 @@
       savePrefs();
     }
     const now = Date.now();
-    const total = BANK.length;
-    let used = 0, right = 0, due = 0, flagged = 0;
-    BANK.forEach((q) => {
-      const s = stat(q.id);
-      if (s && s.n) {
-        used++;
-        if (s.ok) right++;
-        if (s.due && s.due <= now) due++;
-      }
-      if (s && s.flag) flagged++;
+    let total = 0, used = 0, right = 0, due = 0, nflag = 0;
+    BANK.forEach((e) => {
+      e._u.forEach((id) => {
+        total++;
+        const s = stat(id);
+        if (s && s.n) {
+          used++;
+          if (s.ok) right++;
+          if (s.due && s.due <= now) due++;
+        }
+      });
+      if (flagged(e)) nflag++;
     });
 
     const unitLecs = LECS.filter((l) => l.unit === P.unit);
     const weeks = [...new Set(unitLecs.map((l) => l.week))];
     const sel = new Set(P.sel.filter((id) => lecById.has(id)));
+    const mock = mockUnits();
 
     let h = "";
     if (S.block && !S.block.submitted) {
       const b = S.block;
-      const doneN = b.items.filter((i) => i.done || i.pick.length).length;
+      const doneN = b.items.filter((i) => i.done || answered(i)).length;
       h += `<div class="qb-resume"><div><strong>Block in progress</strong> · ${esc(b.label)} · ${doneN}/${b.items.length} answered</div>
         <div class="qb-resume-actions"><button class="qb-btn" data-act="resume">Resume</button><button class="qb-btn qb-btn-ghost" data-act="discard">Discard</button></div></div>`;
     }
@@ -219,17 +353,17 @@
       <div class="qb-stat"><span class="qb-stat-num">${used}<small>/${total}</small></span><span class="qb-stat-label">answered</span></div>
       <div class="qb-stat"><span class="qb-stat-num ${used ? heat(pct(right, used), used).replace("qb-heat", "qb-ink") : ""}">${used ? pct(right, used) + "%" : "–"}</span><span class="qb-stat-label">correct (last try)</span></div>
       <div class="qb-stat"><span class="qb-stat-num">${due}</span><span class="qb-stat-label">due for review</span></div>
-      <div class="qb-stat"><span class="qb-stat-num">${flagged}</span><span class="qb-stat-label">flagged</span></div>
+      <div class="qb-stat"><span class="qb-stat-num">${nflag}</span><span class="qb-stat-label">flagged</span></div>
     </div>`;
 
     h += `<div class="qb-quick">
       <button class="qb-quick-btn" data-act="due" ${due ? "" : "disabled"}><strong>Review what's due</strong><span>${due} question${due === 1 ? "" : "s"} you missed, guessed or haven't seen in a while</span></button>
       <button class="qb-quick-btn" data-act="weak" ${used ? "" : "disabled"}><strong>Hit my weak spots</strong><span>40 from your lowest-scoring lectures, unseen first</span></button>
-      <button class="qb-quick-btn" data-act="mock"><strong>Mock progress test</strong><span>100 questions across Endo + Repro, timed at 90 s each</span></button>
+      <button class="qb-quick-btn" data-act="mock"><strong>Mock progress test</strong><span>100 questions across ${esc(mock.label)}, timed at ${EXAM_SECONDS} s each</span></button>
     </div>`;
 
     h += `<div class="qb-tabs" role="tablist">` + UNITS.map((u) => {
-      const n = BANK.filter((q) => (lecById.get(q.lec) || {}).unit === u.id).length;
+      const n = unitCount(BANK.filter((e) => (lecById.get(e.lec) || {}).unit === u.id));
       return `<button role="tab" class="qb-tab${u.id === P.unit ? " is-active" : ""}" data-unit="${u.id}" aria-selected="${u.id === P.unit}">${esc(u.label)} <span>${n}</span></button>`;
     }).join("") + `</div>`;
 
@@ -263,7 +397,7 @@
     // builder
     const selIds = [...sel];
     const counts = {};
-    ["unused", "all", "wrong", "guessed", "flagged", "due"].forEach((f) => { counts[f] = pool(selIds, f).length; });
+    ["unused", "all", "wrong", "guessed", "flagged", "due"].forEach((f) => { counts[f] = unitCount(pool(selIds, f)); });
     const avail = counts[P.filter] || 0;
     const n = Math.min(P.count, avail);
     h += `<aside class="qb-builder">
@@ -283,6 +417,7 @@
         </div>
         <p class="qb-muted qb-small">${P.mode === "tutor" ? "Marked as you go, with the full explanation." : `Nothing marked until you submit. ${EXAM_SECONDS} s a question, like the progress test.`}</p></div>
       <button class="qb-btn qb-btn-big" data-act="start" ${n ? "" : "disabled"}>Start ${n || ""} question${n === 1 ? "" : "s"}</button>
+      <p class="qb-muted qb-small">Cases and matching sets count each part as a question and are never split.</p>
       ${selIds.length ? `<button class="qb-btn qb-btn-ghost qb-small" data-act="clear">Clear selection</button>` : ""}
       <div class="qb-search">
         <label class="qb-field-label" for="qb-q">Search the bank</label>
@@ -315,9 +450,9 @@
     }));
     root.querySelectorAll("input[data-week]").forEach((c) => c.addEventListener("change", () => {
       const w = +c.dataset.week;
-      const ids = LECS.filter((l) => l.unit === P.unit && l.week === w && lecStats(l.id).total).map((l) => l.id);
+      const lecIds = LECS.filter((l) => l.unit === P.unit && l.week === w && lecStats(l.id).total).map((l) => l.id);
       const set = new Set(P.sel);
-      ids.forEach((id) => (c.checked ? set.add(id) : set.delete(id)));
+      lecIds.forEach((id) => (c.checked ? set.add(id) : set.delete(id)));
       P.sel = [...set]; savePrefs(); renderHome();
     }));
     root.querySelectorAll("[data-filter]").forEach((b) => b.addEventListener("click", () => { P.filter = b.dataset.filter; savePrefs(); renderHome(); }));
@@ -343,6 +478,14 @@
     });
   }
 
+  // The mock follows the unit tab you're on: Endo + Repro, or MSK + Neuro.
+  function mockUnits() {
+    const later = ["musculoskeletal", "neurology"];
+    return later.includes(P.unit)
+      ? { units: later, label: "MSK + Neuro" }
+      : { units: ["endocrinology", "female-reproductive"], label: "Endo + Repro" };
+  }
+
   function homeAction(act, el) {
     if (act === "resume") { location.hash = "block"; return; }
     if (act === "discard") { if (confirm("Discard the block in progress? Answers you already submitted stay saved.")) { S.block = null; save(); renderHome(); } return; }
@@ -351,53 +494,53 @@
       const range = root.querySelector("#qb-count");
       const n = range ? +range.value : P.count;
       P.count = n; savePrefs();
-      const ids = shuffle(pool(P.sel, P.filter)).slice(0, n).map((q) => q.id);
-      if (ids.length) makeBlock(ids, P.mode, blockLabel(P.sel));
+      const list = takeUnits(shuffle(pool(P.sel, P.filter)), n);
+      if (list.length) makeBlock(ids(list), P.mode, blockLabel(P.sel));
       return;
     }
     if (act === "lec") {
       const id = el.dataset.lec;
       let list = pool([id], "unused");
       if (!list.length) list = pool([id], "all");
-      makeBlock(shuffle(list).map((q) => q.id), "tutor", lecLabel(lecById.get(id)));
+      makeBlock(ids(shuffle(list)), "tutor", lecLabel(lecById.get(id)));
       return;
     }
     if (act === "week") {
       const w = +el.dataset.week;
-      const ids = LECS.filter((l) => l.unit === P.unit && l.week === w).map((l) => l.id);
-      let list = pool(ids, "unused");
-      if (!list.length) list = pool(ids, "all");
-      makeBlock(shuffle(list).slice(0, 40).map((q) => q.id), "tutor", "Week " + w);
+      const lecIds = LECS.filter((l) => l.unit === P.unit && l.week === w).map((l) => l.id);
+      let list = pool(lecIds, "unused");
+      if (!list.length) list = pool(lecIds, "all");
+      makeBlock(ids(takeUnits(shuffle(list), 40)), "tutor", "Week " + w);
       return;
     }
     if (act === "due") {
       const now = Date.now();
-      const list = BANK.filter((q) => isDue(q.id, now));
-      list.sort((a, b) => (stat(a.id).box - stat(b.id).box) || (stat(a.id).due - stat(b.id).due));
-      makeBlock(list.slice(0, 50).map((q) => q.id), "tutor", "Due review");
+      const list = BANK.map((e) => ({ e, s: entryStat(e, now) })).filter((x) => x.s.due > 0)
+        .sort((a, b) => (a.s.box - b.s.box) || (a.s.next - b.s.next)).map((x) => x.e);
+      makeBlock(ids(takeUnits(list, 50)), "tutor", "Due review");
       return;
     }
     if (act === "weak") {
       const ranked = LECS.map((l) => ({ l, s: lecStats(l.id) })).filter((x) => x.s.used >= 3)
         .sort((a, b) => pct(a.s.right, a.s.used) - pct(b.s.right, b.s.used)).slice(0, 6);
       if (!ranked.length) return;
-      const ids = ranked.map((x) => x.l.id);
-      let list = shuffle(pool(ids, "unused"));
-      if (list.length < 40) list = list.concat(shuffle(pool(ids, "wrong")).filter((q) => !list.includes(q)));
-      if (list.length < 40) list = list.concat(shuffle(pool(ids, "all")).filter((q) => !list.includes(q)));
-      makeBlock(list.slice(0, 40).map((q) => q.id), "tutor", "Weak spots: " + ranked.map((x) => x.l.num).join(", "));
+      const lecIds = ranked.map((x) => x.l.id);
+      let list = shuffle(pool(lecIds, "unused"));
+      if (unitCount(list) < 40) list = list.concat(shuffle(pool(lecIds, "wrong")).filter((e) => !list.includes(e)));
+      if (unitCount(list) < 40) list = list.concat(shuffle(pool(lecIds, "all")).filter((e) => !list.includes(e)));
+      makeBlock(ids(takeUnits(list, 40)), "tutor", "Weak spots: " + ranked.map((x) => x.l.num).join(", "));
       return;
     }
     if (act === "mock") {
-      const units = ["endocrinology", "female-reproductive"];
-      const ids = [];
-      units.forEach((u) => {
+      const m = mockUnits();
+      const picked = [];
+      m.units.forEach((u) => {
         const lecIds = LECS.filter((l) => l.unit === u).map((l) => l.id);
         const unused = shuffle(pool(lecIds, "unused"));
-        const rest = shuffle(pool(lecIds, "all")).filter((q) => !unused.includes(q));
-        unused.concat(rest).slice(0, 50).forEach((q) => ids.push(q.id));
+        const rest = shuffle(pool(lecIds, "all")).filter((e) => !unused.includes(e));
+        takeUnits(unused.concat(rest), 50).forEach((e) => picked.push(e.id));
       });
-      makeBlock(shuffle(ids), "exam", "Mock progress test");
+      makeBlock(shuffle(picked), "exam", "Mock progress test · " + m.label);
       return;
     }
     if (act === "export") {
@@ -422,7 +565,7 @@
       try {
         const j = JSON.parse(r.result);
         if (!j || j.app !== "pom2-qbank" || !j.data || !j.data.q) throw new Error("not a qbank file");
-        S.q = j.data.q; S.history = j.data.history || []; S.block = j.data.block || null;
+        S.q = j.data.q; S.history = j.data.history || []; S.block = upgradeBlock(j.data.block || null);
         save(); renderHome();
       } catch (e) {
         alert("That file isn't a POM2 qbank export.");
@@ -431,21 +574,29 @@
     r.readAsText(file);
   }
 
-  function blockLabel(ids) {
-    if (ids.length === 1) return lecLabel(lecById.get(ids[0]));
-    const weeks = [...new Set(ids.map((id) => (lecById.get(id) || {}).week))].sort((a, b) => a - b);
-    return (weeks.length === 1 ? "Week " + weeks[0] : "Weeks " + weeks.join(", ")) + ` · ${ids.length} lectures`;
+  function blockLabel(lecIds) {
+    if (lecIds.length === 1) return lecLabel(lecById.get(lecIds[0]));
+    const weeks = [...new Set(lecIds.map((id) => (lecById.get(id) || {}).week))].sort((a, b) => a - b);
+    return (weeks.length === 1 ? "Week " + weeks[0] : "Weeks " + weeks.join(", ")) + ` · ${lecIds.length} lectures`;
   }
 
+  function entryText(e) {
+    const bits = [e.q, e.stem, e.why, e.wrap].concat(e.options || []);
+    (e.parts || []).forEach((p) => bits.push(p.q, p.add, p.why, ...(p.options || [])));
+    (e.items || []).forEach((x) => bits.push(x.q, x.why));
+    return strip(bits.filter(Boolean).join(" ")).toLowerCase();
+  }
+  const firstLine = (e) => strip(e.stem || e.q);
   function runSearch(text) {
     const out = root.querySelector(".qb-search-out");
     const t = text.trim().toLowerCase();
     if (t.length < 3) { out.innerHTML = ""; return; }
-    const hits = BANK.filter((q) => strip(q.q + " " + q.options.join(" ") + " " + (q.why || "")).toLowerCase().includes(t));
+    const hits = BANK.filter((e) => entryText(e).includes(t));
     if (!hits.length) { out.innerHTML = `<p class="qb-muted qb-small">No questions mention “${esc(text)}”.</p>`; return; }
-    out.innerHTML = `<p class="qb-small"><b>${hits.length}</b> question${hits.length === 1 ? "" : "s"} · <button class="qb-link" data-search-start>Practise ${Math.min(hits.length, 60)}</button></p>
-      <ul class="qb-search-list">${hits.slice(0, 6).map((q) => `<li><span class="qb-lec-num">${esc((lecById.get(q.lec) || {}).num || "")}</span> ${esc(strip(q.q).slice(0, 110))}…</li>`).join("")}</ul>`;
-    out.querySelector("[data-search-start]").addEventListener("click", () => makeBlock(shuffle(hits).slice(0, 60).map((q) => q.id), "tutor", `Search: “${text.trim()}”`));
+    const n = unitCount(takeUnits(hits, 60));
+    out.innerHTML = `<p class="qb-small"><b>${unitCount(hits)}</b> question${unitCount(hits) === 1 ? "" : "s"} · <button class="qb-link" data-search-start>Practise ${n}</button></p>
+      <ul class="qb-search-list">${hits.slice(0, 6).map((e) => `<li><span class="qb-lec-num">${esc((lecById.get(e.lec) || {}).num || "")}</span> ${esc(firstLine(e).slice(0, 110))}…</li>`).join("")}</ul>`;
+    out.querySelector("[data-search-start]").addEventListener("click", () => makeBlock(ids(takeUnits(shuffle(hits), 60)), "tutor", `Search: “${text.trim()}”`));
   }
 
   /* ------------------------------------------------------------ BLOCK */
@@ -482,82 +633,165 @@
     }, 1000);
   }
 
+  const revealed = (b, it) => it.done && (b.mode === "tutor" || b.submitted);
+  const frozen = (b, it) => revealed(b, it) || it.locked || b.submitted;
+
+  function renderSource(src) {
+    if (!src) return "POM2 original";
+    if (src.list && src.list.length) {
+      return esc(src.t) + ": " + src.list.map((s) => (s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.label)}</a>` : esc(s.label))).join(", ");
+    }
+    return src.u ? `<a href="${esc(src.u)}" target="_blank" rel="noopener">${esc(src.t)}</a>` : esc(src.t);
+  }
+  const fig = (img, alt) => (img ? `<figure class="qb-fig"><img src="${esc(rel(img))}" alt="${esc(alt || "")}" loading="lazy"></figure>` : "");
+
+  function renderChoice(b, it, v) {
+    const show = revealed(b, it);
+    const lock = frozen(b, it);
+    const want = Array.isArray(v.a) ? v.a : [v.a];
+    let h = "";
+    if (v.t === "sata") h += `<p class="qb-multi">Select all that apply.</p>`;
+    if (v.t === "pick") h += `<p class="qb-multi">Choose ${v.a.length}. <span class="qb-muted">${it.pick.length} of ${v.a.length} chosen</span></p>`;
+    h += `<div class="qb-opts" role="${v.t === "sba" ? "radiogroup" : "group"}">`;
+    it.order.forEach((k, i) => {
+      const picked = it.pick.includes(k);
+      let cls = picked ? " is-picked" : "";
+      if (it.struck.includes(k)) cls += " is-struck";
+      if (show) {
+        if (want.includes(k)) cls += " is-right";
+        else if (picked) cls += " is-wrong";
+      }
+      h += `<button class="qb-opt${cls}" data-k="${k}" ${lock ? "disabled" : ""} role="${v.t === "sba" ? "radio" : "checkbox"}" aria-checked="${picked}">
+        <span class="qb-opt-key">${LETTERS[i]}</span><span class="qb-opt-text">${v.options[k]}</span></button>`;
+    });
+    return h + `</div>`;
+  }
+
+  function renderOrder(b, it, v) {
+    const show = revealed(b, it);
+    const lock = frozen(b, it);
+    let h = `<p class="qb-multi">Put these in order, first step at the top.</p><ol class="qb-order">`;
+    it.order.forEach((k, pos) => {
+      const cls = show ? (k === pos ? " is-right" : " is-wrong") : "";
+      h += `<li class="qb-order-row${cls}"><span class="qb-opt-key">${pos + 1}</span><span class="qb-opt-text">${v.options[k]}</span>
+        ${lock ? "" : `<span class="qb-order-btns"><button class="qb-order-btn" data-mv="${pos}" data-dir="-1" ${pos === 0 ? "disabled" : ""} aria-label="Move up">↑</button><button class="qb-order-btn" data-mv="${pos}" data-dir="1" ${pos === it.order.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button></span>`}
+        ${show && k !== pos ? `<span class="qb-order-fix">belongs at ${k + 1}</span>` : ""}</li>`;
+    });
+    h += `</ol>`;
+    if (show && !judge(it)) {
+      h += `<div class="qb-order-key"><b>Right order:</b><ol>${v.options.map((o) => `<li>${o}</li>`).join("")}</ol></div>`;
+    }
+    return h;
+  }
+
+  function renderMatch(b, it, v) {
+    const show = revealed(b, it);
+    const lock = frozen(b, it);
+    let h = `<p class="qb-multi">Pick the best option for each patient. Each option may be used once, more than once, or not at all.</p>
+      <ol class="qb-match-opts">${v.options.map((o, i) => `<li><span class="qb-opt-key">${LETTERS[i]}</span><span>${o}</span></li>`).join("")}</ol>
+      <ol class="qb-match-items">`;
+    v.items.forEach((x, k) => {
+      const s = it.sel[k];
+      const cls = show ? (s === x.a ? " is-right" : " is-wrong") : "";
+      h += `<li class="qb-match-item${cls}">
+        <div class="qb-match-q">${x.q}</div>
+        <select class="qb-match-sel" data-sel="${k}" ${lock ? "disabled" : ""} aria-label="Answer for patient ${k + 1}">
+          <option value="">Choose…</option>
+          ${v.options.map((o, i) => `<option value="${i}" ${s === i ? "selected" : ""}>${LETTERS[i]}. ${esc(strip(o))}</option>`).join("")}
+        </select>
+        ${show && s !== x.a ? `<div class="qb-match-key">Answer: <b>${LETTERS[x.a]}</b> · ${v.options[x.a]}</div>` : ""}
+        ${show && x.why ? `<div class="qb-match-why">${x.why}</div>` : ""}
+      </li>`;
+    });
+    return h + `</ol>`;
+  }
+
   function renderBlock() {
     const b = S.block;
     if (!b) { location.hash = "home"; return; }
     if (b.submitted && b.mode === "exam" && !b.review) { location.hash = "results"; return; }
     const it = b.items[b.cur];
-    const q = byId.get(it.id);
-    if (!q) { b.items.splice(b.cur, 1); b.cur = Math.min(b.cur, b.items.length - 1); save(); return renderBlock(); }
-    const l = lecById.get(q.lec);
-    const reveal = it.done && (b.mode === "tutor" || b.submitted);
-    const multi = isMulti(q);
-    const letters = "ABCDEFGH";
+    if (!it || !byId.has(it.e)) { b.items.splice(b.cur, 1); if (!b.items.length) { S.block = null; save(); location.hash = "home"; return; } b.cur = Math.min(b.cur, b.items.length - 1); save(); return renderBlock(); }
+    const v = view(it);
+    const e = v.e;
+    const l = lecById.get(e.lec);
+    const show = revealed(b, it);
+    const labs = labels(b.items);
 
     let h = `<div class="qb-bar">
       <button class="qb-btn qb-btn-ghost qb-small" data-b="home">← Bank</button>
       <span class="qb-bar-title">${esc(b.label)}</span>
       <span class="qb-timer">${b.mode === "exam" ? fmtTime(b.limit - b.elapsed) + " left" : fmtTime(b.elapsed)}</span>
-      <button class="qb-btn qb-btn-ghost qb-small" data-b="grid" aria-expanded="false">Q ${b.cur + 1}/${b.items.length} ▾</button>
+      <button class="qb-btn qb-btn-ghost qb-small" data-b="grid" aria-expanded="false">Q ${labs[b.cur]} of ${labs.length ? labs[labs.length - 1].replace(/[a-h]$/, "") : 0} ▾</button>
       ${b.submitted ? `<button class="qb-btn qb-small" data-b="results">Results</button>` : `<button class="qb-btn qb-small" data-b="end">${b.mode === "exam" ? "Submit block" : "End block"}</button>`}
     </div>
     <div class="qb-grid" hidden>${b.items.map((x, i) => {
       let cls = "";
-      if (x.done && (b.mode === "tutor" || b.submitted)) cls = judge(x) ? "is-right" : "is-wrong";
-      else if (x.pick.length) cls = "is-answered";
-      return `<button class="qb-grid-cell ${cls}${i === b.cur ? " is-cur" : ""}${x.flag ? " is-flag" : ""}" data-go="${i}">${i + 1}</button>`;
+      if (revealed(b, x)) cls = judge(x) ? "is-right" : "is-wrong";
+      else if (answered(x)) cls = "is-answered";
+      return `<button class="qb-grid-cell ${cls}${i === b.cur ? " is-cur" : ""}${flagged(byId.get(x.e)) ? " is-flag" : ""}" data-go="${i}">${labs[i]}</button>`;
     }).join("")}</div>
-    <div class="qb-track"><i style="width:${pct(b.items.filter((x) => x.done || (b.mode === "exam" && x.pick.length)).length, b.items.length)}%"></i></div>`;
+    <div class="qb-track"><i style="width:${pct(b.items.filter((x) => x.done || (b.mode === "exam" && answered(x))).length, b.items.length)}%"></i></div>`;
 
+    const isCase = e._t === "case";
     h += `<article class="qb-card">
       <div class="qb-card-top">
-        <span class="qb-tag">${esc(l ? "Week " + l.week + " · " + lecLabel(l) : q.lec)}</span>
-        <button class="qb-flag${it.flag ? " is-on" : ""}" data-b="flag" title="Flag (F)">⚑ ${it.flag ? "Flagged" : "Flag"}</button>
-      </div>
-      <div class="qb-stem">${q.q}</div>
-      ${q.img ? `<figure class="qb-fig"><img src="${esc(rel(q.img))}" alt="${esc(q.alt || "")}"></figure>` : ""}
-      ${multi ? `<p class="qb-multi">Select all that apply.</p>` : ""}
-      <div class="qb-opts" role="${multi ? "group" : "radiogroup"}">`;
-    it.order.forEach((k, i) => {
-      const picked = it.pick.includes(k);
-      let cls = picked ? " is-picked" : "";
-      if (it.struck.includes(k)) cls += " is-struck";
-      if (reveal) {
-        const right = answerSet(q).includes(k);
-        if (right) cls += " is-right";
-        else if (picked) cls += " is-wrong";
-      }
-      h += `<button class="qb-opt${cls}" data-k="${k}" ${reveal ? "disabled" : ""} role="${multi ? "checkbox" : "radio"}" aria-checked="${picked}">
-        <span class="qb-opt-key">${letters[i]}</span><span class="qb-opt-text">${q.options[k]}</span></button>`;
-    });
-    h += `</div>`;
+        <span class="qb-tag">${esc(l ? "Week " + l.week + " · " + lecLabel(l) : e.lec)}</span>
+        <button class="qb-flag${flagged(e) ? " is-on" : ""}" data-b="flag" title="Flag (F)">⚑ ${flagged(e) ? "Flagged" : "Flag"}</button>
+      </div>`;
+    if (isCase) {
+      const adds = e.parts.slice(0, it.p + 1).map((p) => p.add).filter(Boolean);
+      h += `<section class="qb-case">
+        <div class="qb-case-head"><span>Case</span><span class="qb-case-step">Part ${it.p + 1} of ${e.parts.length}</span></div>
+        <div class="qb-case-stem">${e.stem}</div>
+        ${fig(e.img, e.alt)}
+        ${adds.map((a) => `<div class="qb-case-add">${a}</div>`).join("")}
+      </section>`;
+    }
+    if (e._t === "match") h += `<div class="qb-kind">Matching · ${e.items.length} patients</div>`;
+    h += `<div class="qb-stem">${v.q}</div>${fig(v.img, v.alt)}`;
+    if (b.msg) { h += `<p class="qb-warn" role="alert">${esc(b.msg)}</p>`; b.msg = null; }
+    if (v.t === "order") h += renderOrder(b, it, v);
+    else if (v.t === "match") h += renderMatch(b, it, v);
+    else h += renderChoice(b, it, v);
 
-    if (!reveal) {
+    const next = b.cur < b.items.length - 1;
+    const nextLabel = next ? (b.items[b.cur + 1].e === it.e ? "Next part" : "Next") : (b.submitted ? "See results" : "See results");
+    if (!show) {
+      const lockedNote = it.locked && !b.submitted ? `<span class="qb-muted qb-small">Locked: you've moved on in this case.</span>` : "";
       h += `<div class="qb-actions">
-        <label class="qb-guess"><input type="checkbox" data-b="guess" ${it.guess ? "checked" : ""}> I'm guessing <kbd>G</kbd></label>
+        ${it.locked || b.submitted ? lockedNote : `<label class="qb-guess"><input type="checkbox" data-b="guess" ${it.guess ? "checked" : ""}> I'm guessing <kbd>G</kbd></label>`}
         <span class="qb-spacer"></span>
         ${b.cur > 0 ? `<button class="qb-btn qb-btn-ghost" data-b="prev">← Back</button>` : ""}
         ${b.mode === "tutor"
-          ? `<button class="qb-btn" data-b="check" ${it.pick.length ? "" : "disabled"}>Check <kbd>↵</kbd></button>`
-          : `<button class="qb-btn" data-b="next">${b.cur < b.items.length - 1 ? "Next →" : "Review &amp; submit"}</button>`}
+          ? `<button class="qb-btn" data-b="check" ${canCheck(it) && !it.done ? "" : "disabled"}>Check <kbd>↵</kbd></button>`
+          : `<button class="qb-btn" data-b="next">${next ? nextLabel + " →" : "Review &amp; submit"}</button>`}
       </div>
-      <p class="qb-hint">Keys: <kbd>A</kbd>–<kbd>E</kbd> pick · right-click an option to cross it out · <kbd>F</kbd> flag · <kbd>←</kbd><kbd>→</kbd> move</p>`;
+      <p class="qb-hint">${v.t === "match" ? "Choose an option for every patient, then check." : v.t === "order" ? "Use the arrows to move a step up or down." : `Keys: <kbd>A</kbd>–<kbd>E</kbd> pick · right-click an option to cross it out`} · <kbd>F</kbd> flag · <kbd>←</kbd><kbd>→</kbd> move${isCase ? " · a case part locks once you go on to the next part" : ""}</p>`;
     } else {
-      const ok = judge(it);
-      const src = q.src ? (q.src.u ? `<a href="${esc(q.src.u)}" target="_blank" rel="noopener">${esc(q.src.t)}</a>` : esc(q.src.t)) : "POM2 original";
-      const lecHref = l && l.href ? rel(l.href) + (q.ref || "") : null;
+      const m = marks(it);
+      const r = m.filter(Boolean).length;
+      const ok = r === m.length;
+      const lastPart = isCase && it.p === e.parts.length - 1;
+      let verdict;
+      if (e._t === "match") verdict = `${r} of ${m.length} right.`;
+      else if (ok) verdict = it.guess ? "Right, but you guessed: it'll come back tomorrow." : "Right.";
+      else if (!answered(it)) verdict = "Not answered.";
+      else if (v.t === "pick") verdict = `Not quite: ${it.pick.filter((k) => v.a.includes(k)).length} of ${v.a.length} picks right.`;
+      else verdict = "Not quite.";
+      const lecHref = l && l.href ? rel(l.href) + (e.ref || "") : null;
       h += `<div class="qb-why ${ok ? "is-right" : "is-wrong"}">
-        <div class="qb-verdict">${ok ? (it.guess ? "Right, but you guessed: it'll come back tomorrow." : "Right.") : it.pick.length ? "Not quite." : "Not answered."}
-          <span class="qb-time">${fmtTime(it.t)}</span></div>
-        <div class="qb-why-body">${q.why || ""}</div>
+        <div class="qb-verdict">${verdict} <span class="qb-time">${fmtTime(it.t)}</span></div>
+        <div class="qb-why-body">${v.why || ""}</div>
+        ${lastPart && e.wrap ? `<div class="qb-case-wrap"><b>The case in one line:</b> ${e.wrap}</div>` : ""}
         <div class="qb-why-foot">
           ${lecHref ? `<a class="qb-lec-link" href="${esc(lecHref)}" target="_blank" rel="noopener">Review ${esc(lecLabel(l))} →</a>` : `<span class="qb-muted">${esc(lecLabel(l))}</span>`}
-          <span class="qb-src">Source: ${src}</span>
+          <span class="qb-src">Source: ${renderSource(e.src)}</span>
         </div>
       </div>
       <div class="qb-actions"><span class="qb-spacer"></span>
         ${b.cur > 0 ? `<button class="qb-btn qb-btn-ghost" data-b="prev">← Back</button>` : ""}
-        ${b.cur < b.items.length - 1 ? `<button class="qb-btn" data-b="next">Next <kbd>↵</kbd></button>` : `<button class="qb-btn" data-b="${b.submitted ? "results" : "end"}">See results</button>`}
+        ${next ? `<button class="qb-btn" data-b="next">${nextLabel} <kbd>↵</kbd></button>` : `<button class="qb-btn" data-b="${b.submitted ? "results" : "end"}">See results</button>`}
       </div>`;
     }
     h += `</article>`;
@@ -573,6 +807,12 @@
       o.addEventListener("click", () => pick(+o.dataset.k));
       o.addEventListener("contextmenu", (e) => { e.preventDefault(); strike(+o.dataset.k); });
     });
+    root.querySelectorAll("[data-mv]").forEach((btn) => btn.addEventListener("click", () => move(+btn.dataset.mv, +btn.dataset.dir)));
+    root.querySelectorAll("[data-sel]").forEach((s) => s.addEventListener("change", () => {
+      if (frozen(b, it)) return;
+      it.sel[+s.dataset.sel] = s.value === "" ? null : +s.value;
+      save(); renderBlock();
+    }));
     root.querySelectorAll("[data-go]").forEach((g) => g.addEventListener("click", () => go(+g.dataset.go)));
     root.querySelectorAll("[data-b]").forEach((el) => {
       const act = el.dataset.b;
@@ -588,14 +828,12 @@
     if (act === "grid") {
       const g = root.querySelector(".qb-grid");
       g.hidden = !g.hidden;
-      el.setAttribute("aria-expanded", String(!g.hidden));
+      if (el) el.setAttribute("aria-expanded", String(!g.hidden));
       return;
     }
     if (act === "flag") {
-      it.flag = !it.flag;
-      const s = S.q[it.id];
-      if (s) s.flag = it.flag;
-      else if (it.flag) S.q[it.id] = { n: 0, r: 0, box: 0, flag: true };
+      const s = S.q[it.e] || (S.q[it.e] = { n: 0, r: 0, box: 0 });
+      s.flag = !s.flag;
       save(); renderBlock(); return;
     }
     if (act === "check") return check();
@@ -608,12 +846,16 @@
   function pick(k) {
     const b = S.block;
     const it = b.items[b.cur];
-    if (it.done && (b.mode === "tutor" || b.submitted)) return;
-    const q = byId.get(it.id);
-    if (isMulti(q)) {
-      it.pick = it.pick.includes(k) ? it.pick.filter((x) => x !== k) : it.pick.concat(k);
-    } else {
+    if (frozen(b, it)) return;
+    const v = view(it);
+    if (v.t === "order" || v.t === "match") return;
+    if (v.t === "sba") {
       it.pick = [k];
+    } else if (it.pick.includes(k)) {
+      it.pick = it.pick.filter((x) => x !== k);
+    } else {
+      if (v.t === "pick" && it.pick.length >= v.a.length) { b.msg = `You can choose ${v.a.length}. Unpick one first.`; return renderBlock(); }
+      it.pick = it.pick.concat(k);
     }
     it.struck = it.struck.filter((x) => x !== k);
     save();
@@ -621,10 +863,23 @@
   }
 
   function strike(k) {
-    const it = S.block.items[S.block.cur];
-    if (it.done) return;
+    const b = S.block;
+    const it = b.items[b.cur];
+    if (frozen(b, it)) return;
     it.struck = it.struck.includes(k) ? it.struck.filter((x) => x !== k) : it.struck.concat(k);
     if (it.struck.includes(k)) it.pick = it.pick.filter((x) => x !== k);
+    save();
+    renderBlock();
+  }
+
+  function move(pos, dir) {
+    const b = S.block;
+    const it = b.items[b.cur];
+    if (frozen(b, it)) return;
+    const to = pos + dir;
+    if (to < 0 || to >= it.order.length) return;
+    [it.order[pos], it.order[to]] = [it.order[to], it.order[pos]];
+    it.touched = true;
     save();
     renderBlock();
   }
@@ -632,13 +887,30 @@
   function check() {
     const b = S.block;
     const it = b.items[b.cur];
-    if (!it.pick.length || it.done) return;
+    if (it.done || b.mode !== "tutor" || !canCheck(it)) return;
     it.done = true;
-    record(it, judge(it));
+    it.locked = true;
+    recordItem(it);
     save();
     renderBlock();
     const why = root.querySelector(".qb-why");
     if (why && why.getBoundingClientRect().top > window.innerHeight * 0.7) why.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // Entering a later part of a case: the earlier parts must be checked (tutor)
+  // or answered (exam), and they lock. Returns a message if not allowed.
+  function enterCasePart(i) {
+    const b = S.block;
+    const target = b.items[i];
+    if (b.submitted || target.p === null || target.p === 0) return null;
+    const earlier = b.items.filter((x, j) => j < i && x.e === target.e && x.p < target.p);
+    if (b.mode === "tutor") {
+      if (earlier.some((x) => !x.done)) return "Check this part first: the next part of the case can give the answer away.";
+      return null;
+    }
+    if (earlier.some((x) => !answered(x))) return "Answer this part first: the next part of the case can give the answer away, so it locks once you move on.";
+    earlier.forEach((x) => { x.locked = true; });
+    return null;
   }
 
   function go(i) {
@@ -650,6 +922,8 @@
       if (b.items.every((x) => x.done)) return submitBlock(false);
       return;
     }
+    const msg = enterCasePart(i);
+    if (msg) { b.msg = msg; return renderBlock(); }
     b.cur = i;
     save();
     renderBlock();
@@ -659,7 +933,7 @@
   function submitBlock(timeUp) {
     const b = S.block;
     if (b.submitted) { location.hash = "results"; return; }
-    const unanswered = b.items.filter((x) => !(x.done || (b.mode === "exam" && x.pick.length))).length;
+    const unanswered = b.items.filter((x) => !(x.done || (b.mode === "exam" && answered(x)))).length;
     if (!timeUp && unanswered) {
       const msg = b.mode === "exam"
         ? `${unanswered} question${unanswered === 1 ? " is" : "s are"} unanswered and will be marked wrong. Submit anyway?`
@@ -669,7 +943,8 @@
     if (b.mode === "exam") {
       b.items.forEach((x) => {
         x.done = true;
-        record(x, judge(x));
+        x.locked = true;
+        recordItem(x);
       });
     } else {
       b.items = b.items.filter((x) => x.done);
@@ -677,8 +952,8 @@
     }
     b.submitted = true;
     stopTimer();
-    const right = b.items.filter((x) => judge(x)).length;
-    if (b.items.length) S.history.push({ date: Date.now(), label: b.label, total: b.items.length, right, mode: b.mode, secs: Math.round(b.elapsed) });
+    const sc = scoreOf(b.items);
+    if (b.items.length) S.history.push({ date: Date.now(), label: b.label, total: sc.t, right: sc.r, mode: b.mode, secs: Math.round(b.elapsed) });
     if (S.history.length > 60) S.history = S.history.slice(-60);
     save();
     location.hash = b.items.length ? "results" : "home";
@@ -689,19 +964,23 @@
     stopTimer();
     const b = S.block;
     if (!b || !b.submitted) { location.hash = b ? "block" : "home"; return; }
-    const total = b.items.length;
-    const right = b.items.filter((x) => judge(x)).length;
-    const guessed = b.items.filter((x) => x.guess && judge(x)).length;
+    const sc = scoreOf(b.items);
+    const total = sc.t;
+    const right = sc.r;
+    const guessed = b.items.filter((x) => x.guess && judge(x)).reduce((n, x) => n + marks(x).length, 0);
     const p = pct(right, total);
     const per = new Map();
     b.items.forEach((x) => {
-      const q = byId.get(x.id);
-      if (!per.has(q.lec)) per.set(q.lec, { t: 0, r: 0 });
-      const s = per.get(q.lec);
-      s.t++;
-      if (judge(x)) s.r++;
+      const e = byId.get(x.e);
+      if (!per.has(e.lec)) per.set(e.lec, { t: 0, r: 0 });
+      const s = per.get(e.lec);
+      const m = marks(x);
+      s.t += m.length;
+      s.r += m.filter(Boolean).length;
     });
     const rows = [...per.entries()].map(([id, s]) => ({ l: lecById.get(id), s })).sort((a, c) => pct(a.s.r, a.s.t) - pct(c.s.r, c.s.t));
+    const labs = labels(b.items);
+    const missed = [...new Set(b.items.filter((x) => !judge(x)).map((x) => x.e))];
 
     let h = `<div class="qb-bar"><button class="qb-btn qb-btn-ghost qb-small" data-r="home">← Bank</button><span class="qb-bar-title">${esc(b.label)}</span></div>
     <div class="qb-score">
@@ -712,7 +991,7 @@
         <p class="qb-muted qb-small">${fmtTime(b.elapsed)} total · ${fmtTime(b.elapsed / Math.max(1, total))} a question${guessed ? ` · ${guessed} right by guessing (they'll come back tomorrow)` : ""}</p>
         <div class="qb-res-actions">
           <button class="qb-btn" data-r="review">Review answers</button>
-          ${right < total ? `<button class="qb-btn qb-btn-ghost" data-r="misses">Redo my ${total - right} miss${total - right === 1 ? "" : "es"}</button>` : ""}
+          ${missed.length ? `<button class="qb-btn qb-btn-ghost" data-r="misses">Redo my misses</button>` : ""}
         </div>
       </div>
     </div>
@@ -721,19 +1000,19 @@
       <td class="qb-num">${s.r}/${s.t}</td><td class="qb-bar-cell"><span class="qb-lec-bar"><i class="${heat(pct(s.r, s.t), s.t)}" style="width:${pct(s.r, s.t)}%"></i></span></td></tr>`).join("")}</tbody></table>
     <h2 class="qb-h2">Every question</h2>
     <ol class="qb-res-list">${b.items.map((x, i) => {
-      const q = byId.get(x.id);
-      const ok = judge(x);
-      return `<li class="${ok ? "is-right" : "is-wrong"}"><button class="qb-link" data-open="${i}"><span class="qb-res-mark">${ok ? "✓" : "✗"}</span> ${esc(strip(q.q).slice(0, 140))}${strip(q.q).length > 140 ? "…" : ""}</button></li>`;
+      const v = view(x);
+      const m = marks(x);
+      const ok = m.every(Boolean);
+      const mark = m.length > 1 ? `${m.filter(Boolean).length}/${m.length}` : ok ? "✓" : "✗";
+      const lead = v.e._t === "case" ? (x.p === 0 ? strip(v.e.stem) + " · " : "") + strip(v.q) : strip(v.q);
+      return `<li class="${ok ? "is-right" : "is-wrong"}"><button class="qb-link" data-open="${i}"><span class="qb-res-mark">${labs[i]} ${mark}</span> ${esc(lead.slice(0, 140))}${lead.length > 140 ? "…" : ""}</button></li>`;
     }).join("")}</ol>`;
     root.innerHTML = h;
     root.querySelectorAll("[data-r]").forEach((el) => el.addEventListener("click", () => {
       const a = el.dataset.r;
       if (a === "home") { location.hash = "home"; return; }
       if (a === "review") { b.review = true; b.cur = 0; save(); location.hash = "block"; renderBlock(); return; }
-      if (a === "misses") {
-        const ids = b.items.filter((x) => !judge(x)).map((x) => x.id);
-        makeBlock(shuffle(ids), "tutor", "Misses · " + b.label);
-      }
+      if (a === "misses") makeBlock(shuffle(missed), "tutor", "Misses · " + b.label);
     }));
     root.querySelectorAll("[data-open]").forEach((el) => el.addEventListener("click", () => {
       b.review = true; b.cur = +el.dataset.open; save(); location.hash = "block"; renderBlock();
@@ -743,14 +1022,16 @@
   /* ------------------------------------------------------------ keys */
   document.addEventListener("keydown", (e) => {
     if (location.hash.replace("#", "") !== "block" || !S.block) return;
-    if (e.target.matches("input[type=search], input[type=text], textarea")) return;
+    if (e.target.matches("input[type=search], input[type=text], textarea, select")) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     const b = S.block;
     const it = b.items[b.cur];
+    if (!it || !byId.has(it.e)) return;
+    const v = view(it);
     const key = e.key.toLowerCase();
     const letters = "abcdefgh";
-    const revealed = it.done && (b.mode === "tutor" || b.submitted);
-    if (!revealed && (letters.includes(key) || /^[1-8]$/.test(key)) && key.length === 1) {
+    const choice = v.t !== "order" && v.t !== "match";
+    if (choice && !frozen(b, it) && (letters.includes(key) || /^[1-8]$/.test(key)) && key.length === 1) {
       const idx = letters.includes(key) ? letters.indexOf(key) : +key - 1;
       if (idx < it.order.length) { e.preventDefault(); pick(it.order[idx]); }
       return;
@@ -763,7 +1044,7 @@
     if (key === "arrowright") return go(b.cur + 1);
     if (key === "arrowleft") return go(b.cur - 1);
     if (key === "f") return blockAction("flag");
-    if (key === "g" && !revealed) { it.guess = !it.guess; save(); renderBlock(); }
+    if (key === "g" && !frozen(b, it)) { it.guess = !it.guess; save(); renderBlock(); }
   });
 
   /* ------------------------------------------------------------ router */

@@ -149,7 +149,25 @@ window.QB_LECTURES = [
   {"id": "w14-sensory-symptoms", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.6", "title": "Approach to Sensory Symptoms", "href": "units/neurology/week-14/sensory-symptoms/index.html"},
   {"id": "w14-neuroinfections", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.7", "title": "Neuroinfections: Meningitis and Encephalitis", "href": "units/neurology/week-14/neuroinfections/index.html"},
   {"id": "w14-seizures", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.8", "title": "Approach to Seizures and Epilepsy", "href": "units/neurology/week-14/seizures/index.html"},
-  {"id": "w14-consciousness", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.9", "title": "Approach to Altered Level of Consciousness", "href": "units/neurology/week-14/consciousness/index.html"}
+  {"id": "w14-consciousness", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.9", "title": "Approach to Altered Level of Consciousness", "href": "units/neurology/week-14/consciousness/index.html"},
+  {"id": "w14-neurosurgical-emergencies", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.10", "title": "Neurosurgical Emergencies", "href": "units/neurology/week-14/neurosurgical-emergencies/index.html"},
+  {"id": "w14-nerve-regeneration", "unit": "neurology", "unitLabel": "Neurology", "week": 14, "num": "14.11", "title": "Potential for Recovery in the Nervous System", "href": "units/neurology/week-14/nerve-regeneration/index.html"},
+  {"id": "w15-movement-disorders", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.1", "title": "Parkinson's Disease and Other Movement Disorders", "href": "units/neurology/week-15/movement-disorders/index.html"},
+  {"id": "w15-brain-tumours", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.2", "title": "Brain Tumours and Raised Intracranial Pressure", "href": "units/neurology/week-15/brain-tumours/index.html"},
+  {"id": "w15-als", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.3", "title": "Multidisciplinary Care in ALS", "href": "units/neurology/week-15/als/index.html"},
+  {"id": "w15-epilepsy-cases", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.4", "title": "Approach to Seizures: Epilepsy Cases", "href": "units/neurology/week-15/epilepsy-cases/index.html"},
+  {"id": "w15-child-ataxia", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.5", "title": "Approach to the Child with Ataxia", "href": "units/neurology/week-15/child-ataxia/index.html"},
+  {"id": "w15-child-seizures", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.6", "title": "Approach to the Child with Seizures", "href": "units/neurology/week-15/child-seizures/index.html"},
+  {"id": "w15-infant-hypotonia", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.7", "title": "Approach to the Infant with Hypotonia", "href": "units/neurology/week-15/infant-hypotonia/index.html"},
+  {"id": "w15-non-mendelian-genetics", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.8", "title": "Non-Mendelian Genetics: Mitochondrial and Triplet Repeat Disorders", "href": "units/neurology/week-15/non-mendelian-genetics/index.html"},
+  {"id": "w15-integration-medicine-neurology", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.9", "title": "Integration of Medicine and Neurology", "href": "units/neurology/week-15/integration-medicine-neurology/index.html"},
+  {"id": "w15-vertigo", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.10", "title": "Vertigo", "href": "units/neurology/week-15/vertigo/index.html"},
+  {"id": "w15-hearing-loss", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.11", "title": "Hearing Loss", "href": "units/neurology/week-15/hearing-loss/index.html"},
+  {"id": "w15-pediatric-ophthalmology", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.12", "title": "Pediatric Ophthalmology", "href": "units/neurology/week-15/pediatric-ophthalmology/index.html"},
+  {"id": "w15-red-eye-ocular-trauma", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.13", "title": "Red Eye and Ocular Trauma", "href": "units/neurology/week-15/red-eye-ocular-trauma/index.html"},
+  {"id": "w15-monocular-vision-loss", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.14", "title": "Monocular Vision Loss", "href": "units/neurology/week-15/monocular-vision-loss/index.html"},
+  {"id": "w15-autopsy", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.15", "title": "Autopsy and Cause of Death", "href": "units/neurology/week-15/autopsy/index.html"},
+  {"id": "w15-dying-patient-maid", "unit": "neurology", "unitLabel": "Neurology", "week": 15, "num": "15.16", "title": "The Dying Patient and MAiD", "href": "units/neurology/week-15/dying-patient-maid/index.html"}
 ];
 window.QB = window.QB || [];
 
