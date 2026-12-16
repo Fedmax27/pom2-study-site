@@ -5,7 +5,7 @@
  *   window.QB_LECTURES = [{ id, unit, unitLabel, week, num, title, href }]
  *   window.QB = entries. An entry without `type` is the original format:
  *     { id, lec, q, options, a, why, img?, alt?, src?, ref? }  (`a` array = select-all)
- *   Typed entries (qbank/data/v2/_kit.js builds these):
+ *   Typed entries (qbank/data/v2/kit.js builds these):
  *     sba    { q, options, a: i, why }                    single best answer
  *     sata   { q, options, a: [i, ...], why }             select all that apply, all-or-nothing
  *     pick   { q, options, a: [i, ...], why }             "choose the N best", exactly a.length picks

@@ -28,7 +28,7 @@ for name in sorted(groups, key=lambda n: (n.startswith("neuro"), int(n.split("-w
     print(f"{name}.js  {len(lids)} lectures")
 idx = os.path.join(ROOT, "qbank", "index.html")
 h = open(idx).read()
-v = re.search(r'data/v2/_kit\.js\?v=(\d+)', h).group(1)
+v = re.search(r'data/v2/kit\.js\?v=(\d+)', h).group(1)
 tags = "".join(f'  <script src="data/v2/{n}.js?v={v}"></script>\n' for n in names)
 h = re.sub(r"(  <!-- v2:start[^\n]*-->\n)(.*?)(  <!-- v2:end -->)", lambda m: m.group(1) + tags + m.group(3), h, flags=re.S)
 open(idx, "w").write(h)

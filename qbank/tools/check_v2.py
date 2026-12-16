@@ -23,7 +23,7 @@ NUMWORDS = {2: "two", 3: "three", 4: "four", 5: "five"}
 
 def load_bank(files):
     js = ["var window = this;", f'load({json.dumps(os.path.join(DATA, "lectures.js"))});',
-          f'load({json.dumps(os.path.join(DATA, "v2", "_kit.js"))});', "var __n = window.QB.length; var __where = [];"]
+          f'load({json.dumps(os.path.join(DATA, "v2", "kit.js"))});', "var __n = window.QB.length; var __where = [];"]
     for f in files:
         js.append(f"try {{ load({json.dumps(f)}); }} catch (e) {{ print('LOADERROR ' + {json.dumps(os.path.basename(f))} + ': ' + e); }}")
         js.append(f"while (__where.length < window.QB.length - __n) __where.push({json.dumps(os.path.basename(f))});")
