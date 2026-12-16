@@ -251,7 +251,7 @@
       { type: "sba", ref: "#imaging", q: "Which imaging should be ordered now?",
         options: ["CT head and a CTA of the head and neck", "CT head and a CTA of the head alone", "Non-contrast CT head with no angiogram", "MRI brain with diffusion imaging and MR angiography", "Carotid Doppler ultrasound and an echocardiogram"],
         a: 0,
-        why: "Acute stroke imaging is a <b>non-contrast CT</b> plus a <b>CTA of the head and neck</b>. Including the neck shows the whole carotid (stenosis, dissection), and including the <b>aortic arch</b> rules out an aortic dissection, in which thrombolysis would be devastating. A CTA of the head alone misses all of that, and a CT with no angiogram can't show a large vessel occlusion. MRI takes too long in the hyperacute phase, and Dopplers and an echo are for finding the cause later." },
+        why: "Acute stroke imaging is a <b>non-contrast CT</b> plus a <b>CTA of the head and neck</b>. Including the neck shows the whole carotid (stenosis, dissection), and including the <b>aortic arch</b> rules out an aortic dissection, in which thrombolysis would be devastating. CTA of the head alone misses all of that, and a CT with no angiogram can't show a large vessel occlusion. MRI takes too long in the hyperacute phase, and Dopplers and an echo are for finding the cause later." },
       { type: "sba", ref: "#ich",
         add: "<p>The CT shows an acute hemorrhage in the white matter just beneath the cortex of the left temporal lobe. The CTA shows no aneurysm, no vascular malformation and no carotid stenosis.</p>",
         q: "What is the most likely cause of the hemorrhage?",

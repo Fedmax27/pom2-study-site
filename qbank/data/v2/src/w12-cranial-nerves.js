@@ -42,12 +42,12 @@
   Q2.sba({ id: "n12-cranial-nerves-08", lec: L, ref: "#overview", src: ["workbook-neuro-Q125"],
     q: "A patient presents with left facial weakness with the left forehead being spared. These symptoms could be attributed to a:",
     options: ["Left lower motor neuron lesion", "Right lower motor neuron lesion", "Left upper motor neuron lesion", "Right upper motor neuron lesion"],
-    a: 3, why: "The forehead is supplied by both motor cortices, so a right-sided stroke gives left facial weakness with the left forehead spared — the left forehead still has input from the left motor cortex. The rule in one line: an UMN lesion is forehead-sparing; a LMN lesion affects the entire face, because the facial nerve itself is damaged and no signal gets through at all. Same principle as Q78, and the reason Bell's palsy involves the whole hemiface. See facial nerve palsy ." });
+    a: 3, why: "The forehead is supplied by both motor cortices, so a right-sided stroke gives left facial weakness with the left forehead spared — the left forehead still has input from the left motor cortex. The rule in one line: an UMN lesion is forehead-sparing; a LMN lesion affects the entire face, because the facial nerve itself is damaged and no signal gets through at all. See facial nerve palsy ." });
 
   Q2.sba({ id: "n12-cranial-nerves-09", lec: L, ref: "#overview", src: ["workbook-neuro-Q26"],
     q: "A patient presents with unilateral facial paralysis and loss of taste sensation on the anterior two-thirds of the tongue. Imaging reveals a mass in the posterior fossa of the brainstem. Which cranial nerve is most likely affected by the mass?",
     options: ["Cranial nerve III", "Cranial nerve V", "Cranial nerve VII", "Cranial nerve IX", "Cranial nerve XII"],
-    a: 2, why: "The facial nerve (CN VII) . The loss of taste on the anterior two-thirds of the tongue is due to the chorda tympani, a branch of the facial nerve — pair that with the facial paralysis and CN VII accounts for both findings at once. Contrast Q77, where taste to the posterior third is the discriminator." });
+    a: 2, why: "The facial nerve (CN VII) . The loss of taste on the anterior two-thirds of the tongue is due to the chorda tympani, a branch of the facial nerve — pair that with the facial paralysis and CN VII accounts for both findings at once." });
 
   // note: LETTER REF
   Q2.sba({ id: "n12-cranial-nerves-10", lec: L, ref: "#overview", src: ["workbook-neuro-Q28"],
@@ -64,7 +64,7 @@
   Q2.sba({ id: "n12-cranial-nerves-12", lec: L, ref: "#overview", src: ["workbook-neuro-Q62"],
     q: "A 36-year-old woman is taken to the emergency department for stitches of a laceration just above the right eyebrow. Branches of which of the following nerves must be anesthetized?",
     options: ["Cranial Nerve V1", "Cranial Nerve V2", "Cranial Nerve V3", "Cranial Nerve VII"],
-    a: 0, why: "The ophthalmic division of the trigeminal nerve (V1) supplies the forehead, upper eyelid and most of the nose — that is what needs anesthetizing. Same territory as Q19. See 05 - cranial nerve V ." });
+    a: 0, why: "The ophthalmic division of the trigeminal nerve (V1) supplies the forehead, upper eyelid and most of the nose — that is what needs anesthetizing. See 05 - cranial nerve V ." });
 
   Q2.sba({ id: "n12-cranial-nerves-13", lec: L, ref: "#overview", src: ["workbook-neuro-Q77"],
     q: "Which of the following is not a function of the facial nerve and its branches?",
@@ -75,7 +75,7 @@
   Q2.sba({ id: "n12-cranial-nerves-14", lec: L, ref: "#overview", src: ["workbook-neuro-Q78"],
     q: "A 55-year-old male presents to your clinic with acute facial paralysis. He is able to raise his forehead normally and has left facial weakness. He has a history of hypertension, diabetes, hypercholesterolemia and smoking. What is the most likely cause of his facial weakness?",
     options: ["Right-sided stroke affecting right motor cortex", "Bell's palsy", "Left-sided stroke affecting left motor cortex", "Herpes zoster oticus", "Facial neuroma"],
-    a: 0, why: "The forehead receives innervation from both the left and right motor cortices, so a right-sided stroke gives left facial weakness with normal forehead raising — forehead sparing is the hallmark of an upper motor neuron lesion. Bell's palsy (“Bell's palsy”: is the trap, because it is the common cause of acute facial paralysis — but Bell's palsy is a lower motor neuron lesion and would not spare the forehead (see Q125). Also note the stroke risk factors stacked in the stem: hypertension, diabetes, hypercholesterolemia, smoking." });
+    a: 0, why: "The forehead receives innervation from both the left and right motor cortices, so a right-sided stroke gives left facial weakness with normal forehead raising — forehead sparing is the hallmark of an upper motor neuron lesion. Bell's palsy is the trap, because it is the common cause of acute facial paralysis — but Bell's palsy is a lower motor neuron lesion and would not spare the forehead. Also note the stroke risk factors stacked in the stem: hypertension, diabetes, hypercholesterolemia, smoking." });
 
   // note: LETTER REF
   Q2.sba({ id: "n12-cranial-nerves-15", lec: L, ref: "#overview", src: ["workbook-neuro-Q79"],

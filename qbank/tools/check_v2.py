@@ -222,7 +222,7 @@ def main(argv):
             if len(set(strip(o).lower() for o in opts)) != len(opts):
                 E(e, "duplicate option text")
             P["types"]["match-item"] += len(items)
-            P["units"] += len(items)
+            P["units"] += 1  # a matching set is one question (engine scores it all-or-nothing)
         else:
             check_choice(e, dict(e, type=t), t)
             P["types"][t] += 1

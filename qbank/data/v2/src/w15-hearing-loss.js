@@ -25,7 +25,7 @@
   Q2.sba({ id: "n15-hearing-loss-05", lec: L, ref: "#sound", src: ["workbook-neuro-Q123"],
     q: "The ______ attaches to the malleus and is innervated by _____, and functions to dampen sound waves.",
     options: ["Stapedius, CN VII", "Stapedius, CN V3", "Tensor tympani, CN VII", "Tensor tympani, CN V3"],
-    a: 3, why: "The two dampening muscles pair with the bone they attach to and the nerve that supplies them: Tensor tympani → malleus → CN V3 Stapedius → stapes → CN VII Both function to dampen sound waves — hence the hyperacusis in a CN VII lesion (Q30). The name gives the attachment away in each case." });
+    a: 3, why: "The two dampening muscles pair with the bone they attach to and the nerve that supplies them: Tensor tympani → malleus → CN V3 Stapedius → stapes → CN VII Both function to dampen sound waves — hence the hyperacusis in a CN VII lesion. The name gives the attachment away in each case." });
 
   // flag: The key reads: "124. Answer: A. Connects the middle ear to the nasopharynx b) Is more horizontal in infants and children than adults c) True, it is commonly infected in otitis media" .
   // Option A as printed says "inner ear", which the key's own correction ("middle ear") makes false. The key then explicitly marks C as "True". So C is the correct answer and the printed letter is a slip.

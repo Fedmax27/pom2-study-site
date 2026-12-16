@@ -3,7 +3,7 @@
   const L = "w15-epilepsy-cases";
   Q2.sba({ id: "n15-epilepsy-cases-01", lec: L, ref: "#review",
     q: "Nadia, 19, collapsed while standing in a hot crowded bus. She felt lightheaded and sweaty, her vision greyed out, witnesses saw a few seconds of stiffening with two or three jerks, and she was fully oriented within a minute. What happened?",
-    options: ["Syncope with a few convulsive movements", "A focal seizure spreading to both sides", "A generalized tonic-clonic seizure", "A nonepileptic (functional) attack", "Hypoglycemia"],
+    options: ["Syncope with a few convulsive movements", "A focal seizure spreading to both sides", "A generalized tonic-clonic seizure", "A nonepileptic (functional) attack triggered by stress at work", "Hypoglycemia"],
     a: 0, why: "The prodrome (lightheaded, sweaty, greying vision), the standing trigger and the rapid full recovery are syncope's signature; brief stiffening or a few jerks are common in syncope and do not make it a seizure. A tonic-clonic seizure declares itself afterwards: post-ictal confusion and a slow return to baseline." });
 
   Q2.sba({ id: "n15-epilepsy-cases-02", lec: L, ref: "#review",
@@ -13,17 +13,17 @@
 
   Q2.sba({ id: "n15-epilepsy-cases-03", lec: L, ref: "#review",
     q: "After a single unprovoked tonic-clonic seizure, Owen's EEG shows generalized 3-per-second spike-wave discharges. What follows from this result?",
-    options: ["He meets the definition of epilepsy, and starting a drug is reasonable", "Nothing changes: epilepsy still requires a second seizure", "The EEG must be repeated sleep-deprived before any conclusion", "The discharge pattern proves a focal structural lesion", "He should have an MRI before any diagnosis is made"],
+    options: ["He meets the definition of epilepsy, and starting a drug is reasonable", "Nothing changes: epilepsy still requires a second unprovoked seizure more than a day after the first", "The EEG must be repeated sleep-deprived before any conclusion is drawn", "The discharge pattern proves a focal structural lesion", "He should have an MRI before any diagnosis is made"],
     a: 0, why: "Epilepsy is two unprovoked seizures more than 24 hours apart — or ONE unprovoked seizure with a high chance of recurrence. Generalized spike-wave on the EEG marks exactly that high recurrence risk, so he already meets the definition and offering treatment is reasonable. Focal findings, by contrast, would send him to MRI for a structural cause." });
 
   Q2.sba({ id: "n15-epilepsy-cases-04", lec: L, ref: "#review",
     q: "Why does it matter whether a seizure has a focal onset rather than a generalized one? Pick the best summary.",
-    options: ["Focal onset means look for a structural lesion, and it changes drug choice and prognosis", "Focal seizures are always milder, so treatment can wait", "Only generalized seizures ever need medication", "Focal onset rules out surgery as an option", "The distinction matters only for driving rules"],
+    options: ["Focal onset means look for a structural lesion, and it changes drug choice and prognosis", "Focal seizures are always milder, so treatment can wait", "Only generalized seizures ever need medication", "Focal onset rules out surgery as an option", "The distinction matters only for driving rules and the length of the driving restriction"],
     a: 0, why: "An aura or an asymmetric start means focal onset, and focal onset means a localized piece of cortex is misfiring: MRI to find the structural lesion, drugs chosen for focal epilepsy, a different prognosis, and — if drugs fail — the possibility of resective surgery. The focal/generalized split drives the whole work-up." });
 
   Q2.sba({ id: "n15-epilepsy-cases-05", lec: L, ref: "#review",
     q: "Mia, 27, takes carbamazepine for focal epilepsy and the combined oral contraceptive pill. She wants to plan a pregnancy in the next year. Which advice is correct?",
-    options: ["Her carbamazepine can make the pill fail, and she should start folic acid before conception without stopping her seizure medication", "She should stop carbamazepine as soon as the test is positive", "The pill blocks carbamazepine, so her seizures will worsen first", "Anti-seizure drugs are safe only if started after the first trimester", "She must switch to barrier contraception because no pill ever works with epilepsy"],
+    options: ["Carbamazepine can make the pill fail; start folic acid before conception and keep her seizure medication", "She should stop carbamazepine as soon as the test is positive", "The pill blocks carbamazepine, so her seizures will worsen first", "Anti-seizure drugs are safe only if started after the first trimester", "She must switch to barrier contraception for good, because no hormonal pill ever works in a woman with epilepsy"],
     a: 0, why: "Enzyme-inducing drugs such as carbamazepine and phenytoin speed the clearance of contraceptive hormones, so the pill can fail. Planning means folic acid before conception and a medication review — but never simply stopping the anti-seizure drug, because uncontrolled convulsions endanger mother and fetus more than the medication does." });
 
   Q2.sba({ id: "n15-epilepsy-cases-06", lec: L, ref: "#review",

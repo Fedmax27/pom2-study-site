@@ -12,37 +12,58 @@
     options: ["Oligoarticular JIA", "Polyarticular JIA", "Enthesitis related arthritis", "Systemic onset JIA"],
     a: 2, why: "In all other types of JIA, uveitis is a serious yet asymptomatic complication that can potentially lead to blindness ( essential that children get regular screening done). However, in enthesitis related JIA, uveitis is markedly painful (aka symptomatic) and red!" });
 
-  Q2.sba({ id: "m11-jia-03", lec: L, ref: "#diagnosis", src: ["module-msk-Q142"],
-    q: "Sarah is a 3 year old girl who presents of a 3 month history of pain and swelling in her right knee and left ankle. You suspect childhood arthritis. What is the most likely subtype?",
-    options: ["juvenile idiopathic arthritis, oglioarthritis", "polyarticular juvenile chronic arthritis", "pauciarticular juvenile rheumatoid arthritis", "systemic arthritis"],
-    a: 0, why: "Reflects current nomenclature/classification criteria in use Most likely subtype to presetn at this age with large joint involvement is oligiarticular JIA" });
+  Q2.case({ id: "m11-jia-03", lec: L, ref: "#diagnosis", src: ["module-msk-Q142", "module-msk-Q147", "module-msk-Q143", "module-msk-Q144", "module-msk-Q145", "module-msk-Q146"],
+    stem: "<p>Sarah, a 3-year-old girl, has had pain and swelling in her right knee and left ankle for 3 months.</p>",
+    parts: [
+      { type: "sba", ref: "#diagnosis", add: "You suspect childhood arthritis.", q: "What is the most likely subtype?", options: ["juvenile idiopathic arthritis, oligoarthritis", "polyarticular juvenile chronic arthritis", "pauciarticular juvenile rheumatoid arthritis", "systemic arthritis"], a: 0, why: "Reflects current nomenclature/classification criteria in use Most likely subtype to presetn at this age with large joint involvement is oligiarticular JIA" },
+      { type: "sba", ref: "#diagnosis", add: "Her mother asks you if Sarah will outgrow her arthritis.", q: "What do you tell her about children whose chronic arthritis involves only a few joints?", options: ["arthritis never continues into adulthood", "in more than 80% of patients arthritis resolve before adulthood", "in approximately 50% of the arthritis resolved before adulthood", "it always continues into adulthood"], a: 2, why: "Even in the \"mildest\" form of childhood arthritis (oligoarthritis) subtype, when patients are followed, at least 50% of patients will have had to seek medical attention for arthritis treatment as an adult" },
+      { type: "sba", ref: "#diagnosis", add: "You refer Sarah to a rheumatologist.", q: "While she waits for the appointment, what is the most important next step besides testing for antinuclear antibodies?", options: ["rheumatoid factor", "ESR", "CRP", "Refer to ophthalmologist"], a: 3, why: "In oligoarthrits, most common extraarticular manifestation is uveitis affecting up to 20% of this group of patients. It is \"silent\" meaning no red eye, no photophobia etc so request regular slit lamp screening examinations." },
+      { type: "sba", ref: "#diagnosis", q: "What is the most appropriate first-line medication to manage her symptoms?", options: ["Ibuprofen", "Naproxen", "Tylenol", "Aspirin"], a: 1, why: "The most commonly prescribed NSAID to treat inflammatory arthritis in children is Naprosyn, it is twice daily dosing and is available in a liquid format making it suitable for young children." },
+    ],
+    wrap: "A few swollen joints in a toddler mean oligoarticular JIA. About half resolve before adulthood, every child needs an ophthalmologist to screen for uveitis, and an NSAID such as naproxen comes first." });
 
   Q2.case({ id: "m11-jia-04", lec: L, ref: "#diagnosis", src: ["module-msk-Q143", "module-msk-Q144", "module-msk-Q145", "module-msk-Q146"],
-    stem: "Sarah is a 3 year old girl who presents of a 3 month history of pain and swelling in her right knee and left ankle.",
+    stem: "<p>Sarah, now 5, has had oligoarticular juvenile idiopathic arthritis since she was 3, when her right knee and left ankle became painful and swollen.</p>",
+    parts: [
+      { type: "sba", ref: "#diagnosis", add: "She is followed by rheumatology. Over the past two years she has developed arthritis in both knees, ankles and wrists.", q: "What is the most common second-line agent used in childhood arthritis?", options: ["Prednisone", "Sulfasalazine", "Methotrexate", "Hydroxychloroquine"], a: 2, why: "In extended oligoarticular JIA or in polyarticular JIA, the first DMARD of choice is methotrexate" },
+      { type: "sata", ref: "#diagnosis", q: "Which of these are known complications of childhood arthritis? Select all that apply.", options: ["Leg length discrepancy", "Micrognathia", "Vision impairment", "Precocious puberty"], a: [0, 1, 2], why: "Given the effect of arthritis on the growing skeleton, with knee involvement and \"hyperemia\" to the area, a leg length discrepancy can develop. Similarly, with temporomandibular joint involvement the growth of the mandible can be affected producing small jaw. Finally, uveitis can lead to visual impairment if untreated or in treatment refractory cases Puberty is not brought early: chronic inflammation, and steroids, delay growth and puberty instead." },
+    ],
+    wrap: "When childhood arthritis spreads to more joints, methotrexate is the usual second-line agent. Its complications include leg length discrepancy, micrognathia and vision loss." });
+
+  Q2.sba({ id: "m11-jia-06", lec: L, ref: "#diagnosis", src: ["new-msk-Q39"],
+    q: "<p>Case 1. 5 year old girl previously well. Presents with a 3 month history of bilateral knee swelling and morning limp. She is otherwise systemically well. O/E there are multiple active joints: bilateral knees, left wrist, many small joints of the hands.</p><p>Case 2. 3 year old boy previously well. Presents with: 3 months of intermittent fevers; 2 months of joint pain and swelling involving both knees and ankles; several episodes of faint rash, lasting up to a few hours. O/E he appears fatigued, pale; splenomegaly; effusions of both knees and ankles.</p><p>Do these patients have JIA?</p>",
+    options: ["Only Case 1: Case 2's fevers rule out JIA", "Only Case 2: Case 1 has too many joints", "Neither: both have lasted too short a time", "Both fit, once other causes are excluded"],
+    a: 3, why: "reasoned from the lecture; the lecture asks the question and says \"We will return to this case at the end\", but never states an answer. The lecture's criteria are onset under 16, arthritis in one or more joints, duration over 6 weeks, and other causes excluded. Case 1 (age 5, 3 months) and Case 2 (age 3, 2 months of joint swelling) both meet the first three, and JIA is \"a diagnosis of exclusion\", so both fit once other causes are ruled out. Fever does not rule JIA out (“Only Case 1: Case 2's fevers rule out JIA”): high spiking fevers define systemic JIA, which is often first thought to be infection or leukemia, so those must be excluded. No joint count is too many (“Only Case 2: Case 1 has too many joints”): one or more joints qualifies, and 5 or more is polyarticular JIA. Both have lasted well over the 6 weeks the criteria need (“Neither: both have lasted too short a time”)." });
+
+  Q2.case({ id: "m11-jia-07", lec: L, ref: "#diagnosis", src: ["new-msk-Q40", "new-msk-Q41"],
+    stem: "5 year old girl previously well. Presents with a 3 month history of bilateral knee swelling and morning limp. She is otherwise systemically well. O/E there are multiple active joints: bilateral knees, left wrist, many small joints of the hands.",
     parts: [
       { type: "sba", ref: "#diagnosis",
-        q: "You refer Sarah to a rheumatologist while waiting for the appointment. What is the most important Next Step you can do an addition to testing for antinuclear antibodies?",
-        options: ["rheumatoid factor", "ESR", "CRP", "Refer to ophthalmologist"],
-        a: 3, why: "In oligoarthrits, most common extraarticular manifestation is uveitis affecting up to 20% of this group of patients. It is \"silent\" meaning no red eye, no photophobia etc so request regular slit lamp screening examinations." },
+        q: "If this is JIA, what is the most likely subtype?",
+        options: ["Oligoarticular JIA", "Polyarticular JIA", "Systemic JIA", "Enthesitis-related arthritis"],
+        a: 1, why: "reasoned from the lecture; the session poses the question without an answer. Both knees, the left wrist and many small joints of the hands are 5 or more joints, which is polyarticular JIA (the notes: \"joint pain and swelling in 5 or more joints during the first 6 months\"); a younger child with polyarthritis fits the rheumatoid factor-negative group, though the case gives no rheumatoid factor result here. Oligoarticular JIA (“Oligoarticular JIA”) is 4 or fewer joints. Systemic JIA (“Systemic JIA”) needs high spiking fevers and rash, and she is systemically well. Enthesitis-related arthritis (“Enthesitis-related arthritis”) is more common in boys, usually over 10, with enthesitis and sacroiliitis." },
       { type: "sba", ref: "#diagnosis",
-        q: "To initially manage their symptoms the most appropriate first-line medication you would prescribe is",
-        options: ["Ibuprofen", "Naproxen", "Tylenol", "Aspirin"],
-        a: 1, why: "The most commonly prescribed NSAID to treat inflammatory arthritis in children is Naprosyn, it is twice daily dosing and is available in a liquid format making it suitable for young children." },
-      { type: "sba", ref: "#diagnosis",
-        q: "Sarah is seen and followed by Rheumatology over the next two years she develops arthritis in both knees ankles and wrists. The most common Second Line agent used in childhood arthritis is",
-        options: ["Prednisone", "Sulfasalazine", "Methotrexate", "hydroxychloroquine"],
-        a: 2, why: "In extended oligoarticular JIA or in polyarticular JIA, the first DMARD of choice is methotrexate" },
-      { type: "sata", ref: "#diagnosis",
-        q: "Known complications of childhood arthritis include (select all that apply)",
-        options: ["Leg length discrepancy", "Micrognathaia", "Vision impairment"],
-        a: [0, 1, 2], why: "Nd “Vision impairment”. Given the effect of arthritis on the growing skeleton, with knee involvement and \"hyperemia\" to the area, a leg length discrepancy can develop. Similarly, with temporomandibular joint involvement the growth of the mandible can be affected producing small jaw. Finally, uvieits can lead to visual impairment if untreated or in treatment refractory cases" },
+        q: "As this child's primary care provider, what will your next steps in management be?",
+        options: ["Order an ANA, and refer to rheumatology only if it comes back positive", "Start oral prednisone and book an eye exam in 12 months", "Order initial tests, start an NSAID, refer to rheumatology and eyes", "Start methotrexate, then refer to rheumatology if she fails it"],
+        a: 2, why: "reasoned from the lecture's take-home message, since the lecture poses the question without answering it: \"The initial management often includes ordering preliminary investigations, starting NSAID therapy and referring to Rheumatology and Optometry/Ophthalmology.\" The ANA does not decide the referral (“Order an ANA, and refer to rheumatology only if it c…”): it is \"used to prognosticate risk of uveitis, NOT to diagnose JIA\". Oral steroids are a bridge in polyarticular disease, not the first step, and a young child with polyarthritis is screened for uveitis every 3 to 6 months, not yearly (“Start oral prednisone and book an eye exam in 12 months”). Methotrexate is a second-line agent started in rheumatology care (“Start methotrexate, then refer to rheumatology if sh…”)." }
     ],
-  });
+    wrap: "Many joints including the small joints of the hand in a systemically well child is polyarticular JIA; the primary care job is initial tests, an NSAID, and referral to rheumatology and ophthalmology." });
 
-  // flag: The module's own stem stops at involve... ; it is copied as written.
-  Q2.sba({ id: "m11-jia-05", lec: L, ref: "#diagnosis", src: ["module-msk-Q147"],
-    q: "Sarah is a 3 year old girl who presents of a 3 month history of pain and swelling in her right knee and left ankle.\nSarah's mother asks you if Sarah will outgrow her arthritis. You tell her in children who have chronic arthritis with a few joints involve...",
-    options: ["arthritis never continues into adulthood", "in more than 80% of patients arthritis resolve before adulthood", "in approximately 50% of the arthritis resolved before adulthood", "it always continues into adulthood"],
-    a: 2, why: "Even in the \"mildest\" form of childhood arthritis (oligoarthritis) subtype, when patients are followed, at least 50% of patients will have had to seek medical attention for arthritis treatment as an adult" });
-
+  Q2.case({ id: "m11-jia-08", lec: L, ref: "#diagnosis", src: ["new-msk-Q42", "new-msk-Q43", "new-msk-Q44"],
+    stem: "3 year old boy previously well. Presents with: 3 months of intermittent fevers; 2 months of joint pain and swelling involving both knees and ankles; several episodes of faint rash, lasting up to a few hours. O/E he appears fatigued, pale; splenomegaly; effusions of both knees and ankles.",
+    parts: [
+      { type: "sba", ref: "#diagnosis",
+        q: "If this is JIA, what is the most likely subtype?",
+        options: ["Systemic JIA", "Oligoarticular JIA", "Psoriatic JIA", "Polyarticular JIA"],
+        a: 0, why: "reasoned from the lecture; the lecture poses the question without an answer. Fevers, a faint rash that comes and goes (\"evanescent\"), splenomegaly (organomegaly) and arthritis are the systemic JIA picture (high spiking fevers, inflammatory arthritis, rash), which affects boys and girls equally at any age. Four joints would make it oligoarticular (“Oligoarticular JIA”) and 5 or more polyarticular (“Polyarticular JIA”), but neither explains the fever, rash or spleen. Psoriatic JIA (“Psoriatic JIA”) needs a family history of psoriasis, nail pitting, onycholysis or dactylitis." },
+      { type: "sba", ref: "#diagnosis",
+        q: "What is one serious complication of this particular subtype of JIA?",
+        options: ["Progression to ankylosing spondylitis", "Silent anterior uveitis", "Micrognathia", "Macrophage activation syndrome"],
+        a: 3, why: "reasoned from the lecture; the lecture poses the question without an answer. Systemic JIA is \"the most serious and potentially life threatening subtype\", and the summary names its unique consideration: \"macrophage activation syndrome in the context of SJIA\". Ankylosing spondylitis (“Progression to ankylosing spondylitis”) develops in 30% of enthesitis-related arthritis. Silent uveitis (“Silent anterior uveitis”) is the risk of oligo- and polyarticular JIA; in the screening table systemic JIA has the longest interval, every 12 months. Micrognathia (“Micrognathia”) is a local growth disturbance any subtype can cause, not the complication particular to systemic JIA." },
+      { type: "sba", ref: "#diagnosis",
+        q: "As this child's primary care provider, what will your next steps in management be?",
+        options: ["Start an IL-1 blocker now, before any blood work is drawn", "Order initial tests, start an NSAID, refer to rheumatology and eyes", "Treat as septic arthritis and wait for the fever to settle first", "Reassure the family; the faint rash and fevers point to a passing virus"],
+        a: 1, why: "reasoned from the lecture's take-home points, since the lecture poses the question without answering it: \"The initial management often includes ordering preliminary investigations, starting NSAID therapy and referring to Rheumatology and Optometry/Ophthalmology.\" The preliminary bloods matter more than usual here, because systemic JIA is \"often thought to have an infection or leukemia\" and those have to be excluded. Interleukin-1 blockade (“Start an IL-1 blocker now, before any blood work is…”) is specialist treatment for fever and systemic features that persist on systemic steroids. Three months of fever, two of joint swelling and a big spleen are not a passing virus (“Reassure the family; the faint rash and fevers point…”), and the lecture gives no reason to treat this as septic arthritis (“Treat as septic arthritis and wait for the fever to…”)." }
+    ],
+    wrap: "Fevers, an evanescent rash, splenomegaly and arthritis are systemic JIA; watch for macrophage activation syndrome and refer urgently." });
 })();

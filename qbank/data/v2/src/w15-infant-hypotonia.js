@@ -26,4 +26,25 @@
     options: ["Imprinting", "Mitochondrial inheritance", "Mendelian inheritance", "Heteroplasmy"],
     a: 0, why: "Imprinting. The same locus produces two different diseases depending on which parent contributed it: Angelman syndrome — paternal uniparental disomy 15 (2 copies from father, none from mother) Prader-Willi syndrome — maternal uniparental disomy 15 (2 copies from mother, none from father) Uniparental disomy arises from one or more nondisjunction events in the gametes." });
 
+  Q2.match({ id: "n15-infant-hypotonia-06", lec: L, ref: "#exam",
+    q: "Floppy infants. For each infant, choose central or the most likely peripheral cause.",
+    options: ["Central hypotonia (brain)", "Spinal muscular atrophy", "Infant botulism", "Congenital myotonic dystrophy", "Acute sepsis or meningitis"],
+    items: [
+      { q: "A 6-week-old with sleepy, poor interaction, global delay, upslanting eyes, normal strength against gravity and brisk reflexes.", a: 0 },
+      { q: "A 4-month-old who is alert and smiling and follows faces, but can't lift his arms or legs against gravity, has absent reflexes and tongue fasciculations.", a: 1 },
+      { q: "A 3-month-old fed honey last week, now constipated, with ptosis, a weak cry and descending weakness.", a: 2 },
+      { q: "A newborn with breathing and feeding failure at birth; her mother can't release her grip after a handshake.", a: 3 },
+      { q: "A 5-week-old who was well yesterday and today is suddenly floppy, feeding poorly and febrile.", a: 4 }
+    ],
+    why: "Central hypotonia: sleepy, globally delayed, strength preserved, reflexes normal or brisk, often dysmorphic. Peripheral: alert with normal cognition, weak against gravity, reflexes reduced or absent, often facial, feeding and breathing problems — spinal muscular atrophy (tongue fasciculations), infant botulism (honey, constipation, descending weakness), congenital myotonic dystrophy (inherited from the mother — examine her). Acute floppiness in a previously well infant is an emergency, most often infection." });
+
+  Q2.sba({ id: "n15-infant-hypotonia-07", lec: L, ref: "#acute",
+    q: "An 8-week-old is brought in suddenly limp and hard to rouse. What comes first?",
+    options: ["ABCDE, including a bedside glucose (D for dextrose)", "An EMG", "Genetic testing for spinal muscular atrophy, the commonest cause of acute floppiness", "A creatine kinase", "An outpatient pediatric neurology referral within the month"],
+    a: 0, why: "Acute floppiness is an emergency. Start with ABCDE — including Dextrose, checking and correcting glucose — then hunt for sepsis or meningitis (the commonest cause), stroke or seizure, electrolyte, thyroid or adrenal problems, volvulus or necrotizing enterocolitis, toxins, metabolic crises (ammonia) and non-accidental trauma." });
+
+  Q2.sba({ id: "n15-infant-hypotonia-08", lec: L, ref: "#workup",
+    q: "A 7-month-old is alert, weak against gravity, with absent reflexes. Which blood test is most useful in sorting out a muscle disease?",
+    options: ["Creatine kinase", "Ammonia", "TSH", "Serum lactate level", "Karyotype"],
+    a: 0, why: "In a peripheral (weak, alert) floppy infant, creatine kinase is elevated in most muscle diseases, such as the muscular dystrophies, and normal in spinal muscular atrophy or neuropathy. Ammonia and metabolic tests are for encephalopathic or acutely ill infants; karyotype and brain imaging for central hypotonia." });
 })();

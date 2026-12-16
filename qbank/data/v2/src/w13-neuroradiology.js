@@ -33,4 +33,24 @@
     options: ["CT scans are better than MRI's for looking at brain parenchyma", "CT scans are rarely used to look for cranial bleeds", "CT scans are better than MRI's at imaging the posterior fossa", "Acute bleeds have high attenuation (are bright) on CT", "Grey matter is darker than white matter on CT"],
     a: 3, why: "The denser the material, the brighter it is on CT. Blood is much denser than water because it contains dense globin molecules — so acute bleeds are bright. And the corollary worth knowing: as blood ages and the globin degrades, it loses its bright white appearance, becoming isodense and eventually hypodense relative to the brain. That is the basis for dating a bleed. “CT scans are better than MRI's at imaging the poster…” is false for an anatomical reason: the posterior fossa is difficult to see clearly on CT because the petrous bone is very thick." });
 
+  Q2.match({ id: "n13-neuroradiology-07", lec: L, ref: "#mri",
+    q: "MRI sequences. For each finding, choose the sequence that shows it best.",
+    options: ["T1 with gadolinium", "T2", "FLAIR", "Diffusion-weighted imaging with ADC", "Susceptibility-weighted imaging (SWI)"],
+    items: [
+      { q: "Tiny old microbleeds scattered through the brain of a patient with long-standing hypertension.", a: 4 },
+      { q: "An acute ischemic stroke 90 minutes old, bright on one sequence and dark on its matching map.", a: 3 },
+      { q: "Multiple sclerosis plaques next to the ventricles, made easy to see by suppressing the bright CSF.", a: 2 },
+      { q: "A ring-enhancing metastasis after contrast is given.", a: 0 }
+    ],
+    why: "T1 shows anatomy and gadolinium enhancement; T2 shows pathology (water white — edema and CSF bright); FLAIR is T2 with CSF suppressed, ideal for lesions next to the ventricles; DWI bright with ADC dark is true restricted diffusion, as in acute stroke; SWI shows blood products, including microbleeds." });
+
+  Q2.sba({ id: "n13-neuroradiology-08", lec: L, ref: "#choosing",
+    q: "A 3-week-old has a rapidly growing head and a bulging fontanelle. Which first imaging test best balances what you need to see against risk?",
+    options: ["Cranial ultrasound through the open fontanelle", "CT head", "MRI of the brain under general anesthesia, for the best detail", "Skull x-ray", "Cerebral angiography"],
+    a: 0, why: "Choose the modality that resolves what you need with the least harm. An open fontanelle is an acoustic window: ultrasound shows the ventricles with no radiation and no sedation, and is ideal for following hydrocephalus over time. CT adds radiation; MRI gives the best contrast but is slow and needs the infant still." });
+
+  Q2.sba({ id: "n13-neuroradiology-09", lec: L, ref: "#case",
+    q: "Mohan, 66, had sudden vertigo and then collapsed. His non-contrast CT shows a bright, dense basilar artery. What is the next imaging step?",
+    options: ["CT angiogram to confirm the occlusion and plan thrombectomy", "MRI in the morning", "Repeat non-contrast CT in 24 hours to see if an infarct appears", "Carotid Doppler ultrasound to look for the source of the embolus", "Lumbar puncture"],
+    a: 0, why: "A hyperdense basilar artery is clot in the vessel. CT angiogram — contrast boosting contrast resolution — confirms the basilar occlusion and maps it for thrombectomy, which in the lecture's case sent the patient home on day 1. Waiting for MRI loses brain; Dopplers don't image the basilar." });
 })();

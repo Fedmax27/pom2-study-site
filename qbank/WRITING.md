@@ -9,6 +9,17 @@ This is the house spec for every question in `qbank/data/v2/`.
 - **Own material now and then:** roughly one Claude-written multi-part case or matching set per lecture where it earns its place, in the style of sections 1–4; original sba's mainly where classmate questions are few or missing.
 - Everything else (data format, ids, `src`, answer-cue limits, no doses, full names, case integrity) still applies.
 
+## 0b. READABILITY (Max, 2026-12-15) — overrides copy-first where they clash
+Max found some questions "so hard to answer, especially if they have a huge block of text and like 20 choices". Copying a classmate question does not excuse these:
+- **Choices:** sba 4–5 options; sata and pick at most 7 (2–4 right, never all); match at most 10 options for 3–5 short patients. Trim a long classmate list to the options that teach, and join sibling answers into one option ("Blood cultures and a TB skin test") rather than losing the point.
+- **Stems:** aim for 120 words or fewer. Cut social history and negatives that don't change the answer; keep every clue the key depends on. Labs get reference ranges.
+- **Paragraphs:** write stems in `<p>…</p>`. A bare `\n` renders as nothing, so the vignette and the question run together into one block.
+- **One vignette, one case:** never repeat a vignette across separate questions ("…Later: this is X. What next?"). Join them as one `Q2.case`. A continuation ("The results showed…", "Several months later…") is always a later case part, never a stand-alone question, because the bank shuffles.
+- **No missing pictures:** a stem never says "shown", "below" or "what does the X-ray show" unless `img` is attached. Otherwise write the findings in words (a clinical photo of a patient stays off the site: always words).
+- **No pointers to other questions** ("the same patient from question 36", "see Q75", "the man above"): the bank shuffles, so every question carries its own facts.
+- **No editing notes** in what students see ("(stem copied from the lecture…)").
+- **No leftover answer letters** in explanations ("Nd “X”.", "N, O, and P.", "A Osteomyelitis…"), and no doses in options or explanations.
+
 ## 1. Level and style
 
 **Year 2, exam-hard, inside the lectures.**
@@ -59,10 +70,10 @@ This is the house spec for every question in `qbank/data/v2/`.
   - small lecture (short page, few classmate items): 10–16
   - typical lecture: 18–30
   - big clinical lecture (stroke, headache, fractures): 30–45
-- **Mix, by units, per lecture** (a case part = 1 unit, a matching item = 1 unit):
+- **Mix, by units, per lecture** (a case part = 1 unit; a whole matching set = 1 unit, marked right only when every item is right):
   - about 45% single best answer (`sba`)
   - about 20% case parts (`case`): at least one 2–4 part case in every lecture of 12+ units
-  - about 15% matching items (`match`): a set in every lecture of 16+ units, otherwise where a lecture has a natural option list
+  - matching sets (`match`): one set in every lecture of 16+ units, otherwise where a lecture has a natural option list
   - about 15% `sata` + `pick` together
   - about 5% `order`, only where the lecture teaches a real fixed sequence
 - Most questions are not multi-part. Use a case when the story genuinely unfolds: diagnosis → result → management → complication.

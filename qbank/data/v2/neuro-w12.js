@@ -51,40 +51,35 @@
     options: ["Right anterior cerebral artery (ACA)", "Right middle cerebral artery (MCA)", "Left middle cerebral artery (MCA)", "Left posterior cerebral artery (PCA)"],
     a: 2, why: "Complete MCA strokes will primarily cause a visual field loss or homonymous hemianopia to the opposite side because they affect the optic radiations projecting to the occipital cortex. MCA strokes on the left side can cause an aphasia, right sided hemiparesis, and right sided hemisensory loss." });
 
-  Q2.sba({ id: "n12-intro-neurology-03", lec: L, ref: "#glossary", src: ["module-neuro-Q234"],
-    q: "Case 1. A 44 yo physician developed the sudden onset of seeing flashes of light on the right hand side while studying. She does her own exam and finds that she has distorted vision in both right sides of her vision, when she closes either eye. It lasts about 20 minutes and then resolves. She develops a throbbing left sided headache after her vision resolves.\nWhere does this localize to?",
-    options: ["Right retina", "Right optic nerve", "Right occipital lobe", "Left occipital lobe"],
-    a: 3, why: "From the module: Case 1 Localization: Impaired vision in the right hemifield of both the right eye and the left eye, localizes to behind the optic chiasm (to the optic tract or visual cortex in the occipital pole). If the lesion was anterior to the optic chiasm (such as the eye or the optic nerve), only monocular (single eye) vision would be impaired. Since there was only vision affected and no other symptoms, the best localization for this would be the left visual cortex in the occipital lobe. Although left optic tract is possible, it is less likely because no other symptoms were present and the optic tract is so close to other brain structures." });
+  Q2.case({ id: "n12-intro-neurology-03", lec: L, ref: "#glossary", src: ["module-neuro-Q234", "module-neuro-Q235"],
+    stem: "<p>A 44 yo physician developed the sudden onset of seeing flashes of light on the right hand side while studying. She does her own exam and finds that she has distorted vision in both right sides of her vision, when she closes either eye. It lasts about 20 minutes and then resolves. She develops a throbbing left sided headache after her vision resolves.</p>",
+    parts: [
+      { type: "sba", ref: "#glossary", q: "Where does this localize to?", options: ["Right retina", "Right optic nerve", "Right occipital lobe", "Left occipital lobe"], a: 3, why: "From the module: Case 1 Localization: Impaired vision in the right hemifield of both the right eye and the left eye, localizes to behind the optic chiasm (to the optic tract or visual cortex in the occipital pole). If the lesion was anterior to the optic chiasm (such as the eye or the optic nerve), only monocular (single eye) vision would be impaired. Since there was only vision affected and no other symptoms, the best localization for this would be the left visual cortex in the occipital lobe. Although left optic tract is possible, it is less likely because no other symptoms were present and the optic tract is so close to other brain structures." },
+      { type: "sba", ref: "#glossary", q: "What are possible diagnoses?", options: ["Cerebral hemorrhage", "Cerebral ischemic stroke", "Brain tumour", "Migraine", "Optic neuritis"], a: 3, why: "From the module: Case 1 DDx: Her onset of symptoms was over minutes, which suggests a hyperacute onset. However, the symptoms were brief and only lasted 20 minutes before resolving. The symptoms were followed by a unilateral headache. If the visual symptoms had persisted, we would have been concerned about occipital lobe stroke (either ischemic or hemorrhagic). Because the symptoms and were followed by a headache, the most likely explanation for the visual symptoms is a migraine aura." },
+    ],
+    wrap: "Flashing lights that spread over 20 minutes and are followed by a headache are a migraine aura from the occipital lobe opposite the affected field." });
 
-  Q2.sba({ id: "n12-intro-neurology-04", lec: L, ref: "#glossary", src: ["module-neuro-Q235"],
-    q: "Case 1. A 44 yo physician developed the sudden onset of seeing flashes of light on the right hand side while studying. She does her own exam and finds that she has distorted vision in both right sides of her vision, when she closes either eye. It lasts about 20 minutes and then resolves. She develops a throbbing left sided headache after her vision resolves.\nWhat are possible diagnoses?",
-    options: ["Cerebral hemorrhage", "Cerebral ischemic stroke", "Brain tumour", "Migraine", "Optic neuritis"],
-    a: 3, why: "From the module: Case 1 DDx: Her onset of symptoms was over minutes, which suggests a hyperacute onset. However, the symptoms were brief and only lasted 20 minutes before resolving. The symptoms were followed by a unilateral headache. If the visual symptoms had persisted, we would have been concerned about occipital lobe stroke (either ischemic or hemorrhagic). Because the symptoms and were followed by a headache, the most likely explanation for the visual symptoms is a migraine aura." });
+  Q2.case({ id: "n12-intro-neurology-05", lec: L, ref: "#glossary", src: ["module-neuro-Q236", "module-neuro-Q237"],
+    stem: "<p>A 75 year old man starts having difficulty with speaking. Initially, his family noted 2 months ago that he had difficulty recalling the names of familiar objects. Then one month ago, he started using the wrong word for things. Over the last week, his sentences have not been making any sense to his family members. His exam shows a slight right facial droop, reduced inability to name objects, difficulty with repetition, but he could follow commands. Reflexes normal.</p>",
+    parts: [
+      { type: "sba", ref: "#glossary", q: "Likely localization?", options: ["Right cerebral cortex", "Left cerebral cortex", "Right basal ganglia", "Left basal ganglia", "Brainstem"], a: 1, why: "From the module: Language localization Found in the \"dominant\" hemisphere For right handers, dominant hemisphere is almost always left hemisphere For left handers, dominant hemisphere is still mostly left hemisphere (27% right hemisphere) Motor/expressive language found in inferior frontal lobe in dominant hemisphere Receptive language found in posterior temporal lobe in dominant hemisphere" },
+      { type: "sata", ref: "#glossary", q: "Differential diagnosis (more than one may be correct)", options: ["Ischemic stroke", "Migraine", "Brain tumour", "Subdural hematoma", "Alzheimer's dementia"], a: [2, 3], why: "From the module: This patient had progressive symptoms over 2 months. This is considered \"subacute\" progression. Pathology that fits best for subacute progression include infection, tumour, inflammation and slowly progressive hemorrhage. Strokes would happen acutely and would improve over time (not progress). Dementia such as Alzheimer's disease is chronically progressive and slowly progresses over years typically. This patient had a subdural hematoma over his left cortex (in CT images, the right side of the image is the left side of the brain. Consider the scan as if you are looking at the patient from the foot of the bed). The dark lens shaped collection under his skull is a chronic subdural hematoma. Acute blood is white on CT scans, but chronic blood turns dark. The hematoma is pushing the brain over to the right, causing \"midline shift\". Subdural hematomas are slowly progressive blood collections on the outside of the brain (but underneath the dura which is one of the meningeal layers). Subdural hematomas can happen secondary to trauma (even minor trauma) and elderly individuals are particularly susceptible to these hemorrhages." },
+    ],
+    wrap: "Word-finding trouble that worsens over months localizes to the left cerebral cortex, and a slowly growing lesion such as a tumour or subdural hematoma fits." });
 
-  Q2.sba({ id: "n12-intro-neurology-05", lec: L, ref: "#glossary", src: ["module-neuro-Q236"],
-    q: "Case 2. A 75 year old man starts having difficulty with speaking. Initially, his family noted 2 months ago that he had difficulty recalling the names of familiar objects. Then one month ago, he started using the wrong word for things. Over the last week, his sentences have not been making any sense to his family members. His exam shows a slight right facial droop, reduced inability to name objects, difficulty with repetition, but he could follow commands. Reflexes normal. Localization? DDx?\nLikely localization?",
-    options: ["Right cerebral cortex", "Left cerebral cortex", "Right basal ganglia", "Left basal ganglia", "Brainstem"],
-    a: 1, why: "From the module: Language localization Found in the \"dominant\" hemisphere For right handers, dominant hemisphere is almost always left hemisphere For left handers, dominant hemisphere is still mostly left hemisphere (27% right hemisphere) Motor/expressive language found in inferior frontal lobe in dominant hemisphere Receptive language found in posterior temporal lobe in dominant hemisphere" });
-
-  Q2.sata({ id: "n12-intro-neurology-06", lec: L, ref: "#glossary", src: ["module-neuro-Q237"],
-    q: "Case 2. A 75 year old man starts having difficulty with speaking. Initially, his family noted 2 months ago that he had difficulty recalling the names of familiar objects. Then one month ago, he started using the wrong word for things. Over the last week, his sentences have not been making any sense to his family members. His exam shows a slight right facial droop, reduced inability to name objects, difficulty with repetition, but he could follow commands. Reflexes normal. Localization? DDx?\nDifferential diagnosis (more than one may be correct)",
-    options: ["Ischemic stroke", "Migraine", "Brain tumour", "Subdural hematoma", "Alzheimer's dementia"],
-    a: [2, 3], why: "From the module: This patient had progressive symptoms over 2 months. This is considered \"subacute\" progression. Pathology that fits best for subacute progression include infection, tumour, inflammation and slowly progressive hemorrhage. Strokes would happen acutely and would improve over time (not progress). Dementia such as Alzheimer's disease is chronically progressive and slowly progresses over years typically. This patient had a subdural hematoma over his left cortex (in CT images, the right side of the image is the left side of the brain. Consider the scan as if you are looking at the patient from the foot of the bed). The dark lens shaped collection under his skull is a chronic subdural hematoma. Acute blood is white on CT scans, but chronic blood turns dark. The hematoma is pushing the brain over to the right, causing \"midline shift\". Subdural hematomas are slowly progressive blood collections on the outside of the brain (but underneath the dura which is one of the meningeal layers). Subdural hematomas can happen secondary to trauma (even minor trauma) and elderly individuals are particularly susceptible to these hemorrhages." });
-
-  Q2.sba({ id: "n12-intro-neurology-07", lec: L, ref: "#glossary", src: ["module-neuro-Q238"],
-    q: "Case 3. A 68 yo woman complains of progressive difficulty walking over the past 3 weeks. She has fallen a couple of times. She has also notices that her hands are not as coordinated as she had been previously. She is urinating more frequently and with greater urgency. Exam shows: subtle weakness of her hip flexion bilaterally but otherwise full strength. She has very brisk reflexes in her arms and her legs, and both toes are upgoing. Vibration sensation is impaired significantly at both great toes. Her gait is wide based and unsteady. Localization? DDx?\nLocalization.... First, is this UMN vs LMN?",
-    options: ["UMN", "LMN"],
-    a: 0, why: "This is UMN because of the brisk reflexes and the upgoing toes." });
-
-  Q2.sba({ id: "n12-intro-neurology-08", lec: L, ref: "#glossary", src: ["module-neuro-Q239"],
-    q: "Case 3. A 68 yo woman complains of progressive difficulty walking over the past 3 weeks. She has fallen a couple of times. She has also notices that her hands are not as coordinated as she had been previously. She is urinating more frequently and with greater urgency. Exam shows: subtle weakness of her hip flexion bilaterally but otherwise full strength. She has very brisk reflexes in her arms and her legs, and both toes are upgoing. Vibration sensation is impaired significantly at both great toes. Her gait is wide based and unsteady. Localization? DDx?\nHaving established this is UMN, what is the localization?",
-    options: ["Brain cortex", "Subcortical brain (white matter problem)", "Brainstem", "Spinal Cord"],
-    a: 3, why: "From the module: This case localizes to the spinal cord. With brain process, we typically expect unilateral findings (the brain is too large to have a single lesion causing bilateral symmetrical symptoms). Similarly, with white matter brain lesions, we expect unilateral findings and a single lesion would have to be too large to cause bilateral symmetrical symptoms. This presentation fits best with a spinal cord lesion and more specifically a cervical spinal cord lesion. The bladder symptoms (urinary frequency) are also suggestive of a spinal cord lesion. If this was just a thoracic spinal cord lesion, we would not expect hand symptoms. cervical spinal cord lesion could cause both hand and leg symptoms. This patient has cervical spondolytic myelopathy. This means that her spinal cord is being compressed by degenerative changes of her vertebral bodies and the discs between the vertebral bodies. The spinal cord is compressed at C4/C5 and the compression has caused injury to the spinal cord (the white signal within the spinal cord is the injury)." });
+  Q2.case({ id: "n12-intro-neurology-07", lec: L, ref: "#glossary", src: ["module-neuro-Q238", "module-neuro-Q239"],
+    stem: "<p>A 68 yo woman complains of progressive difficulty walking over the past 3 weeks. She has fallen a couple of times. She has also notices that her hands are not as coordinated as she had been previously. She is urinating more frequently and with greater urgency. Exam shows: subtle weakness of her hip flexion bilaterally but otherwise full strength. She has very brisk reflexes in her arms and her legs, and both toes are upgoing. Vibration sensation is impaired significantly at both great toes. Her gait is wide based and unsteady.</p>",
+    parts: [
+      { type: "sba", ref: "#glossary", q: "First, is this UMN or LMN?", options: ["UMN", "LMN"], a: 0, why: "This is UMN because of the brisk reflexes and the upgoing toes." },
+      { type: "sba", ref: "#glossary", q: "Having established this is UMN, what is the localization?", options: ["Brain cortex", "Subcortical brain (white matter problem)", "Brainstem", "Spinal Cord"], a: 3, why: "From the module: This case localizes to the spinal cord. With brain process, we typically expect unilateral findings (the brain is too large to have a single lesion causing bilateral symmetrical symptoms). Similarly, with white matter brain lesions, we expect unilateral findings and a single lesion would have to be too large to cause bilateral symmetrical symptoms. This presentation fits best with a spinal cord lesion and more specifically a cervical spinal cord lesion. The bladder symptoms (urinary frequency) are also suggestive of a spinal cord lesion. If this was just a thoracic spinal cord lesion, we would not expect hand symptoms. cervical spinal cord lesion could cause both hand and leg symptoms. This patient has cervical spondolytic myelopathy. This means that her spinal cord is being compressed by degenerative changes of her vertebral bodies and the discs between the vertebral bodies. The spinal cord is compressed at C4/C5 and the compression has caused injury to the spinal cord (the white signal within the spinal cord is the injury)." },
+    ],
+    wrap: "Upper motor neuron signs in the legs with impaired vibration and an unsteady gait localize to the spinal cord." });
 
   Q2.sba({ id: "n12-intro-neurology-09", lec: L, ref: "#glossary", src: ["module-neuro-Q240"],
-    q: "Case 4. A 59 year old woman has noticed that she doesn’t have the same energy to do activities over the last 6 months. She complains that she is generally feeling stiff and slowed down. She denies sensory symptoms, has no bladder changes, and has had no weight loss. Her exam shows reduced blinking rate, soft speech, normal power, normal reflexes, mild rigidity in both arms, slow finger tapping movements bilaterally, and reduced arm swing with walking. Localization? DDx?\nBest localization is....",
+    q: "<p>A 59 year old woman has noticed that she doesn’t have the same energy to do activities over the last 6 months. She complains that she is generally feeling stiff and slowed down. She denies sensory symptoms, has no bladder changes, and has had no weight loss. Her exam shows reduced blinking rate, soft speech, normal power, normal reflexes, mild rigidity in both arms, slow finger tapping movements bilaterally, and reduced arm swing with walking. Localization? DDx?</p><p>Best localization is....</p>",
     options: ["Subcortical white matter", "Basal ganglia", "Spinal cord", "Peripheral nerve", "Muscle"],
-    a: 1, why: "From the module: Slowed movement, with normal reflexes and strength is classic for a basal ganglia problem. The most common slowly progressive basal ganglia problem is Parkinson's disease. This patient has a classic description of Parkinson's disease with reduced blinking rate, slowness of movement, rigidity, and reduced arm swing." });
+    a: 1,
+    why: "From the module: Slowed movement, with normal reflexes and strength is classic for a basal ganglia problem. The most common slowly progressive basal ganglia problem is Parkinson's disease. This patient has a classic description of Parkinson's disease with reduced blinking rate, slowness of movement, rigidity, and reduced arm swing." });
 
 })();
 
@@ -93,12 +88,12 @@
   const L = "w12-intro-neurophysiology";
   Q2.sba({ id: "n12-intro-neurophysiology-01", lec: L, ref: "#brain-facts",
     q: "Claire, 31, has multiple sclerosis. During a relapse, signals in her optic nerve slow down or fail entirely. Why does stripping myelin have this effect?",
-    options: ["Conduction can no longer jump from node to node, so it slows or fails", "Myelin generates the action potential, so none can form without it", "The axon dies as soon as its myelin is lost", "Unmyelinated axons fire more often, jamming the pathway", "The resting potential rises above threshold without insulation"],
+    options: ["Conduction can no longer jump from node to node, so it slows or fails", "Myelin generates the action potential itself, so no impulse can form once it is stripped away", "The axon dies as soon as its myelin is lost", "Unmyelinated axons fire more often, jamming the pathway", "The resting potential drifts above threshold once the insulation is gone"],
     a: 0, why: "Myelin is an insulator that makes the action potential jump from node of Ranvier to node of Ranvier — saltatory conduction, the fast mode. Strip the insulation and the current leaks: conduction slows, and when the depolarization can no longer reach the next node it fails altogether. The axon itself is still alive, which is why function can return." });
 
   Q2.sba({ id: "n12-intro-neurophysiology-02", lec: L, ref: "#brain-facts",
     q: "After a knock on the back of the head, Dev briefly 'sees stars'. Which principle of neural coding explains this?",
-    options: ["The labelled line: any activity in the visual pathway is perceived as light", "Frequency coding: harder stimuli produce bigger action potentials", "Metabotropic receptors amplify weak stimuli into conscious ones", "The all-or-none law: every action potential reaches consciousness", "Convergence: many modalities share one thalamic relay"],
+    options: ["The labelled line: any activity in the visual pathway is perceived as light", "Frequency coding: harder pressure on the eye produces bigger action potentials", "Metabotropic receptors amplify weak stimuli into conscious ones", "The all-or-none law: every action potential reaches consciousness", "Convergence: many modalities share one thalamic relay"],
     a: 0, why: "What a signal means is set by which axon carries it — the labelled line. Mechanical energy from the knock fires neurons of the visual pathway, and anything travelling that line is read as light, hence stars. The same principle is why pressing on the closed eye produces phosphenes." });
 
   Q2.sba({ id: "n12-intro-neurophysiology-03", lec: L, ref: "#brain-facts",
@@ -108,7 +103,7 @@
 
   Q2.sba({ id: "n12-intro-neurophysiology-04", lec: L, ref: "#brain-facts",
     q: "Ruth, 74, takes lorazepam for sleep. At a retirement party she has three glasses of wine and becomes dangerously oversedated. What is the mechanism?",
-    options: ["Alcohol and benzodiazepines both enhance the GABA-A channel, so their effects multiply", "Alcohol blocks the liver enzyme that clears lorazepam", "Both drugs block NMDA receptors, silencing the cortex", "Alcohol displaces lorazepam from plasma proteins", "The two drugs depolarize inhibitory neurons until they fail"],
+    options: ["Alcohol and benzodiazepines both enhance the GABA-A channel, so their effects multiply", "Alcohol blocks the liver enzyme that clears lorazepam", "Both drugs block NMDA receptors, together silencing excitatory transmission in the cortex", "Alcohol displaces lorazepam from plasma proteins, so more free drug reaches the brain at once", "The two drugs depolarize inhibitory neurons until they fail"],
     a: 0, why: "The GABA-A receptor is a chloride channel with separate sites for benzodiazepines, barbiturates, ethanol and neurosteroids. Alcohol and a benzodiazepine each enhance the same inhibitory channel at different sites, so together their sedation is more than additive — the classic dangerous combination in older patients." });
 
   Q2.sba({ id: "n12-intro-neurophysiology-05", lec: L, ref: "#brain-facts",
@@ -166,12 +161,12 @@
   Q2.sba({ id: "n12-cranial-nerves-08", lec: L, ref: "#overview", src: ["workbook-neuro-Q125"],
     q: "A patient presents with left facial weakness with the left forehead being spared. These symptoms could be attributed to a:",
     options: ["Left lower motor neuron lesion", "Right lower motor neuron lesion", "Left upper motor neuron lesion", "Right upper motor neuron lesion"],
-    a: 3, why: "The forehead is supplied by both motor cortices, so a right-sided stroke gives left facial weakness with the left forehead spared — the left forehead still has input from the left motor cortex. The rule in one line: an UMN lesion is forehead-sparing; a LMN lesion affects the entire face, because the facial nerve itself is damaged and no signal gets through at all. Same principle as Q78, and the reason Bell's palsy involves the whole hemiface. See facial nerve palsy ." });
+    a: 3, why: "The forehead is supplied by both motor cortices, so a right-sided stroke gives left facial weakness with the left forehead spared — the left forehead still has input from the left motor cortex. The rule in one line: an UMN lesion is forehead-sparing; a LMN lesion affects the entire face, because the facial nerve itself is damaged and no signal gets through at all. See facial nerve palsy ." });
 
   Q2.sba({ id: "n12-cranial-nerves-09", lec: L, ref: "#overview", src: ["workbook-neuro-Q26"],
     q: "A patient presents with unilateral facial paralysis and loss of taste sensation on the anterior two-thirds of the tongue. Imaging reveals a mass in the posterior fossa of the brainstem. Which cranial nerve is most likely affected by the mass?",
     options: ["Cranial nerve III", "Cranial nerve V", "Cranial nerve VII", "Cranial nerve IX", "Cranial nerve XII"],
-    a: 2, why: "The facial nerve (CN VII) . The loss of taste on the anterior two-thirds of the tongue is due to the chorda tympani, a branch of the facial nerve — pair that with the facial paralysis and CN VII accounts for both findings at once. Contrast Q77, where taste to the posterior third is the discriminator." });
+    a: 2, why: "The facial nerve (CN VII) . The loss of taste on the anterior two-thirds of the tongue is due to the chorda tympani, a branch of the facial nerve — pair that with the facial paralysis and CN VII accounts for both findings at once." });
 
   // note: LETTER REF
   Q2.sba({ id: "n12-cranial-nerves-10", lec: L, ref: "#overview", src: ["workbook-neuro-Q28"],
@@ -188,7 +183,7 @@
   Q2.sba({ id: "n12-cranial-nerves-12", lec: L, ref: "#overview", src: ["workbook-neuro-Q62"],
     q: "A 36-year-old woman is taken to the emergency department for stitches of a laceration just above the right eyebrow. Branches of which of the following nerves must be anesthetized?",
     options: ["Cranial Nerve V1", "Cranial Nerve V2", "Cranial Nerve V3", "Cranial Nerve VII"],
-    a: 0, why: "The ophthalmic division of the trigeminal nerve (V1) supplies the forehead, upper eyelid and most of the nose — that is what needs anesthetizing. Same territory as Q19. See 05 - cranial nerve V ." });
+    a: 0, why: "The ophthalmic division of the trigeminal nerve (V1) supplies the forehead, upper eyelid and most of the nose — that is what needs anesthetizing. See 05 - cranial nerve V ." });
 
   Q2.sba({ id: "n12-cranial-nerves-13", lec: L, ref: "#overview", src: ["workbook-neuro-Q77"],
     q: "Which of the following is not a function of the facial nerve and its branches?",
@@ -199,7 +194,7 @@
   Q2.sba({ id: "n12-cranial-nerves-14", lec: L, ref: "#overview", src: ["workbook-neuro-Q78"],
     q: "A 55-year-old male presents to your clinic with acute facial paralysis. He is able to raise his forehead normally and has left facial weakness. He has a history of hypertension, diabetes, hypercholesterolemia and smoking. What is the most likely cause of his facial weakness?",
     options: ["Right-sided stroke affecting right motor cortex", "Bell's palsy", "Left-sided stroke affecting left motor cortex", "Herpes zoster oticus", "Facial neuroma"],
-    a: 0, why: "The forehead receives innervation from both the left and right motor cortices, so a right-sided stroke gives left facial weakness with normal forehead raising — forehead sparing is the hallmark of an upper motor neuron lesion. Bell's palsy (“Bell's palsy”: is the trap, because it is the common cause of acute facial paralysis — but Bell's palsy is a lower motor neuron lesion and would not spare the forehead (see Q125). Also note the stroke risk factors stacked in the stem: hypertension, diabetes, hypercholesterolemia, smoking." });
+    a: 0, why: "The forehead receives innervation from both the left and right motor cortices, so a right-sided stroke gives left facial weakness with normal forehead raising — forehead sparing is the hallmark of an upper motor neuron lesion. Bell's palsy is the trap, because it is the common cause of acute facial paralysis — but Bell's palsy is a lower motor neuron lesion and would not spare the forehead. Also note the stroke risk factors stacked in the stem: hypertension, diabetes, hypercholesterolemia, smoking." });
 
   // note: LETTER REF
   Q2.sba({ id: "n12-cranial-nerves-15", lec: L, ref: "#overview", src: ["workbook-neuro-Q79"],
@@ -320,7 +315,7 @@
   Q2.sata({ id: "n12-cranial-cavity-02", lec: L, ref: "#skull", src: ["hippo-neuro-Q43"],
     q: "Which of the following structures will be affected by a cavernous sinus thrombus (multiple correct answers)?",
     options: ["Optic chiasm", "CN IV", "CN VIII", "CN V3", "CN V2", "Internal carotid artery"],
-    a: [1, 4, 5], why: "Nd “Internal carotid artery”. From 08 - Anatomy of the Cranial Cavity, and the cavernous sinus note. The contents of the cavernous sinus are the internal carotid artery (with its sympathetic plexus) and CN III, IV, V1, V2 and VI. That is why compression, whether by thrombus, pituitary mass or carotid aneurysm, causes ophthalmoplegia, orbital and facial pain, chemosis and trigeminal sensory loss. “CN IV” (CN IV), “CN V2” (CN V2), “Internal carotid artery” (ICA): all run through the sinus, so all are affected. “Optic chiasm”, optic chiasm: not a content of the sinus. “CN VIII”, CN VIII: runs in the internal acoustic meatus of the posterior fossa. “CN V3”, CN V3: leaves through the foramen ovale and does not pass through the sinus." });
+    a: [1, 4, 5], why: "From 08 - Anatomy of the Cranial Cavity, and the cavernous sinus note. The contents of the cavernous sinus are the internal carotid artery (with its sympathetic plexus) and CN III, IV, V1, V2 and VI. That is why compression, whether by thrombus, pituitary mass or carotid aneurysm, causes ophthalmoplegia, orbital and facial pain, chemosis and trigeminal sensory loss. “CN IV” (CN IV), “CN V2” (CN V2), “Internal carotid artery” (ICA): all run through the sinus, so all are affected. “Optic chiasm”, optic chiasm: not a content of the sinus. “CN VIII”, CN VIII: runs in the internal acoustic meatus of the posterior fossa. “CN V3”, CN V3: leaves through the foramen ovale and does not pass through the sinus." });
 
   Q2.sba({ id: "n12-cranial-cavity-03", lec: L, ref: "#skull", src: ["reviews-neuro-Q11"],
     q: "Which meningeal space is implicated in post-meningitis hydrocephalus?",
@@ -341,7 +336,7 @@
   Q2.sba({ id: "n12-cranial-cavity-06", lec: L, ref: "#skull", src: ["workbook-neuro-Q61"],
     q: "Which of the following separates the two cerebral hemispheres?",
     options: ["Central sulcus", "Longitudinal fissure", "Corpus callosum", "Calcarine sulcus", "Lateral sulcus"],
-    a: 1, why: "The longitudinal fissure. “Corpus callosum” is the trap: the corpus callosum connects the hemispheres, it does not separate them (compare Q4 and Q141)." });
+    a: 1, why: "The longitudinal fissure. “Corpus callosum” is the trap: the corpus callosum connects the hemispheres, it does not separate them." });
 
 })();
 
@@ -360,9 +355,9 @@
 
   // note: LETTER REF
   Q2.sba({ id: "n12-orbit-03", lec: L, ref: "#bony-orbit", src: ["workbook-neuro-Q103"],
-    q: "A 15-year-old patient is unable to read a book unless it is held at arm's length. His eyeballs are too __________ so you prescribe him __________ lenses as he has __________.",
+    q: "<p>A 15-year-old boy can read a book only when he holds it out as far as his arm reaches. When he brings it close to his face, the print blurs. Distant objects look clear.</p><p>His eyeballs are too __________, so you prescribe __________ lenses, as he has __________.</p>",
     options: ["Long, diverging, myopia", "Short, converging, hyperopia", "Long, diverging, hyperopia", "Short, converging, myopia", "Short, magnifying, presbyopia"],
-    a: 1, why: "He can only see things far away, so he is far-sighted (hyperopia), which means the eyeball is too short and the rays converge beyond the retina. A converging lens makes the rays converge sooner, landing them on the retina. “Short, magnifying, presbyopia” is excluded by age: presbyopia is the age-related stiff-lens problem (Q6), not a 15-year-old's. Same physics as Q7." });
+    a: 1, why: "Near print blurs and distance is clear, so his near vision is the problem: he is far-sighted (hyperopia). The eyeball is too short, so light from a near object would come into focus behind the retina. A converging (plus) lens adds focusing power and brings the image forward onto the retina. A myopic eye is the opposite: too long, clear up close, blurred at a distance, and corrected with a diverging (minus) lens. A myope would bring the book closer, not push it away. So a long eye with diverging lenses can't go with hyperopia, and a short eye with converging lenses can't go with myopia. “Short, magnifying, presbyopia” is excluded by age: presbyopia is the lens stiffening with age, usually after 40, not a 15-year-old's problem." });
 
   // note: LETTER REF
   Q2.sba({ id: "n12-orbit-04", lec: L, ref: "#bony-orbit", src: ["workbook-neuro-Q12"],
@@ -374,7 +369,7 @@
   Q2.sba({ id: "n12-orbit-05", lec: L, ref: "#bony-orbit", src: ["workbook-neuro-Q14"],
     q: "Damage to the inferior temporal lobe is more likely to cause which of the following visual deficits?",
     options: ["Difficulty in perception of objects", "Difficulty in recognizing spatial locations", "Difficulty in recognition of objects", "Both “Difficulty in perception of objects” and “Difficulty in recognition of objects”", "All of the above"],
-    a: 3, why: "This requires the dorsal and ventral streams of vision: Stream Route Function Dorsal — the \"where\" pathway occipital → posterior parietal cortex spatial location, and selecting an appropriate action Ventral — the \"what\" pathway occipital → inferior temporal lobe perception and recognition of objects Because the lesion is in the inferior temporal lobe, the ventral system is damaged, so both perception (“Difficulty in perception of objects”: and recognition (“Difficulty in recognition of objects”: of objects are affected — but spatial location (“Difficulty in recognizing spatial locations”: is spared. Hence both “Difficulty in perception of objects” and “Difficulty in recognition of objects”, not “All of the above”." });
+    a: 3, why: "This requires the dorsal and ventral streams of vision: Stream Route Function Dorsal — the \"where\" pathway occipital → posterior parietal cortex spatial location, and selecting an appropriate action Ventral — the \"what\" pathway occipital → inferior temporal lobe perception and recognition of objects Because the lesion is in the inferior temporal lobe, the ventral system is damaged, so both perception (“Difficulty in perception of objects”) and recognition (“Difficulty in recognition of objects”) of objects are affected — but spatial location (“Difficulty in recognizing spatial locations”) is spared. Hence both “Difficulty in perception of objects” and “Difficulty in recognition of objects”, not “All of the above”." });
 
   Q2.sba({ id: "n12-orbit-06", lec: L, ref: "#bony-orbit", src: ["workbook-neuro-Q21"],
     q: "Narrowing of which of the following could result in reduced vision in the left eye (from compression of the optic nerve)?",
@@ -413,4 +408,29 @@
     options: ["cataract", "Horner syndrome", "Macular degeneration", "Glaucoma", "Myopia"],
     a: 3, why: "From 11 - Neurophysiology of Vision. The lecture defines glaucoma as raised intraocular pressure compressing the axons of retinal ganglion cells, the axons that form the optic nerve. It takes peripheral vision first, giving \"tunnel vision\". ( 06 - Monocular Vision Impairment refines this: glaucoma is the optic neuropathy itself, and it can occur at normal pressure.) “cataract” fails: cataract is clouding of the lens from misfolded proteins. “Horner syndrome” fails: Horner syndrome is a sympathetic-chain lesion (ptosis, miosis, anhidrosis), not a pressure problem. “Macular degeneration” fails: macular degeneration is deposits or new vessels under the fovea, distorting central vision. “Myopia” fails: myopia is a refractive error." });
 
+  Q2.match({ id: "n12-vision-04", lec: L, ref: "#pathways",
+    q: "Visual field defects. For each lesion, choose the resulting field defect.",
+    options: ["Blindness of the right eye", "Bitemporal hemianopia", "Left homonymous hemianopia", "Right homonymous hemianopia", "Normal visual fields"],
+    items: [
+      { q: "Optic neuritis of the right optic nerve.", a: 0 },
+      { q: "A pituitary adenoma pressing up on the optic chiasm.", a: 1 },
+      { q: "A stroke in the right occipital cortex around the calcarine sulcus.", a: 2 },
+      { q: "A tumour compressing the left optic tract.", a: 3 }
+    ],
+    why: "Nasal retinal fibres — which see the temporal fields — cross at the chiasm, so each hemisphere sees the opposite visual field. An optic nerve lesion blinds that eye; a chiasmal lesion takes both temporal fields; any lesion behind the chiasm (optic tract, radiation, V1) gives a contralateral homonymous hemianopia." });
+
+  Q2.sba({ id: "n12-vision-05", lec: L, ref: "#retina",
+    q: "Agnes, 74, has macular degeneration damaging her fovea. Which ability will she lose most?",
+    options: ["Sharp central detail and colour, such as reading and recognizing faces", "Night vision", "Detection of movement at the edges of vision", "Her pupillary light reflex", "Peripheral vision in dim light, such as walking at dusk without stumbling"],
+    a: 0, why: "The fovea holds only cones with small receptive fields: colour and the sharpest vision, but poor in dim light. Losing it ruins reading and face recognition while peripheral, rod-rich vision — sensitive to light, colourless and blurry — continues." });
+
+  Q2.sba({ id: "n12-vision-06", lec: L, ref: "#streams",
+    q: "After a stroke in the inferior temporal lobes, Victor can describe the shape and colour of objects and walk around obstacles, but can't recognize his wife's face until she speaks. Which stream is damaged?",
+    options: ["Ventral 'what' stream", "Dorsal 'where/action' stream", "The optic tract", "The lateral geniculate nucleus", "The superior colliculus"],
+    a: 0, why: "The ventral 'what' stream runs from V1 to inferior temporal cortex and identifies objects and faces; its lesions cause visual agnosia and prosopagnosia. The dorsal stream to parietal cortex handles motion and visually guided reaching; its lesions cause motion blindness and optic ataxia." });
+
+  Q2.sba({ id: "n12-vision-07", lec: L, ref: "#eye",
+    q: "Ben, 12, struggles to read the board at school but reads books easily. Which lens corrects him?",
+    options: ["A concave (diverging) lens for myopia", "A convex (converging) lens for hyperopia", "A cylindrical lens, because this pattern is early presbyopia", "No lens: this is normal", "A convex lens for myopia"],
+    a: 0, why: "Unable to see far but fine near is myopia: the eye focuses distant light in front of the retina, so a concave (diverging) lens moves the focus back. Hyperopia — trouble seeing near — is corrected with a convex lens." });
 })();

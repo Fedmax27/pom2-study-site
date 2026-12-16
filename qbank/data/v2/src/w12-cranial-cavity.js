@@ -11,7 +11,7 @@
   Q2.sata({ id: "n12-cranial-cavity-02", lec: L, ref: "#skull", src: ["hippo-neuro-Q43"],
     q: "Which of the following structures will be affected by a cavernous sinus thrombus (multiple correct answers)?",
     options: ["Optic chiasm", "CN IV", "CN VIII", "CN V3", "CN V2", "Internal carotid artery"],
-    a: [1, 4, 5], why: "Nd “Internal carotid artery”. From 08 - Anatomy of the Cranial Cavity, and the cavernous sinus note. The contents of the cavernous sinus are the internal carotid artery (with its sympathetic plexus) and CN III, IV, V1, V2 and VI. That is why compression, whether by thrombus, pituitary mass or carotid aneurysm, causes ophthalmoplegia, orbital and facial pain, chemosis and trigeminal sensory loss. “CN IV” (CN IV), “CN V2” (CN V2), “Internal carotid artery” (ICA): all run through the sinus, so all are affected. “Optic chiasm”, optic chiasm: not a content of the sinus. “CN VIII”, CN VIII: runs in the internal acoustic meatus of the posterior fossa. “CN V3”, CN V3: leaves through the foramen ovale and does not pass through the sinus." });
+    a: [1, 4, 5], why: "From 08 - Anatomy of the Cranial Cavity, and the cavernous sinus note. The contents of the cavernous sinus are the internal carotid artery (with its sympathetic plexus) and CN III, IV, V1, V2 and VI. That is why compression, whether by thrombus, pituitary mass or carotid aneurysm, causes ophthalmoplegia, orbital and facial pain, chemosis and trigeminal sensory loss. “CN IV” (CN IV), “CN V2” (CN V2), “Internal carotid artery” (ICA): all run through the sinus, so all are affected. “Optic chiasm”, optic chiasm: not a content of the sinus. “CN VIII”, CN VIII: runs in the internal acoustic meatus of the posterior fossa. “CN V3”, CN V3: leaves through the foramen ovale and does not pass through the sinus." });
 
   Q2.sba({ id: "n12-cranial-cavity-03", lec: L, ref: "#skull", src: ["reviews-neuro-Q11"],
     q: "Which meningeal space is implicated in post-meningitis hydrocephalus?",
@@ -32,6 +32,6 @@
   Q2.sba({ id: "n12-cranial-cavity-06", lec: L, ref: "#skull", src: ["workbook-neuro-Q61"],
     q: "Which of the following separates the two cerebral hemispheres?",
     options: ["Central sulcus", "Longitudinal fissure", "Corpus callosum", "Calcarine sulcus", "Lateral sulcus"],
-    a: 1, why: "The longitudinal fissure. “Corpus callosum” is the trap: the corpus callosum connects the hemispheres, it does not separate them (compare Q4 and Q141)." });
+    a: 1, why: "The longitudinal fissure. “Corpus callosum” is the trap: the corpus callosum connects the hemispheres, it does not separate them." });
 
 })();

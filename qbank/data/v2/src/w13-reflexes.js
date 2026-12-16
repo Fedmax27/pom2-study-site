@@ -35,6 +35,15 @@
   Q2.sba({ id: "n13-reflexes-07", lec: L, ref: "#motor-unit", src: ["workbook-neuro-Q65"],
     q: "A patient presents complaining of new onset motor weakness in the legs. On exam you find normal light touch and vibration sensation in the legs but a loss of pain and temperature sensation. What is this condition called?",
     options: ["Brown-Sequard Syndrome", "Posterior Cord Syndrome", "Anterior Cord Syndrome", "Neurosyphilis", "Complete Cord Syndrome"],
-    a: 2, why: "Anterior cord syndrome usually arises from a clot in the anterior spinal artery — the only blood supply to the anterior cord. The posterior cord is still supplied by the 2 posterior spinal arteries, so the DCML running up the posterior cord is spared — which is why touch and vibration are normal. The anatomy predicts the deficits exactly: the anterior cord contains the ventral horns (motor) and, more laterally, the lateral spinothalamic tract (pain and temperature). Compare Q44, the same syndrome asked from the etiology side." });
+    a: 2, why: "Anterior cord syndrome usually arises from a clot in the anterior spinal artery — the only blood supply to the anterior cord. The posterior cord is still supplied by the 2 posterior spinal arteries, so the DCML running up the posterior cord is spared — which is why touch and vibration are normal. The anatomy predicts the deficits exactly: the anterior cord contains the ventral horns (motor) and, more laterally, the lateral spinothalamic tract (pain and temperature)." });
 
+  Q2.match({ id: "n13-reflexes-08", lec: L, ref: "#motor-unit", src: ["workbook-neuro-Q85"],
+    q: "Muscle tone. Match each term to its definition.",
+    options: ["Low resistance to passive stretch around a joint", "Response to a rapid stretch, as in a tendon reflex", "Sustained response to low-intensity forces such as gravity", "Increased resistance to passive stretch", "Rhythmic beating after a sustained stretch"],
+    items: [
+      { q: "Hypotonia", a: 0 },
+      { q: "Phasic tone", a: 1 },
+      { q: "Postural tone", a: 2 }
+    ],
+    why: "Tone is the resistance of a relaxed muscle to stretch. Phasic tone is the brisk response to a rapid stretch, mediated by the tendon (stretch) reflex; postural tone is the sustained response to gravity's low-intensity pull that keeps us upright. Hypotonia is reduced resistance, as in lower motor neuron and cerebellar lesions; hypertonia and clonus are upper motor neuron signs." });
 })();

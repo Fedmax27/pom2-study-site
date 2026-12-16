@@ -21,4 +21,23 @@
     options: ["Common components of cognitive behavioural therapy include training in effective communication and use of distraction", "It is best to prescribe pharmacologic agents in a step-wise approach", "Patients may benefit from meditation, which includes breathing and visualization techniques", "Cognitive behavioural therapy can be helpful individually as well as in groups", "Physical management modalities, like transcutaneous nerve stimulation (TENS), tend to provide significant improvement to pain"],
     a: 4, why: "Although they may be helpful for some patients to some degree, physical management modalities tend to only provide modest improvements to chronic pain." });
 
+  Q2.sba({ id: "m10-chronic-pain-05", lec: L, ref: "#modulation",
+    q: "Six months after a fully healed ankle fracture, Leah still has burning pain that spreads up her leg, and light touch now hurts. Which mechanism best explains her persistent pain?",
+    options: ["Central sensitization: wind-up and weakened descending inhibition", "Ongoing tissue damage and inflammation hidden inside the healed fracture site", "Malingering", "Nociceptive pain from a low-grade infection that the x-rays have missed", "Muscle atrophy from disuse"],
+    a: 0, why: "Most chronic pain is neuropathic or centralized: the injury has healed, but repeated input has wound up dorsal horn neurons (NMDA-mediated), sensitized central pathways and weakened descending inhibition, so pain persists and spreads and normal touch hurts. Hurt does not equal harm." });
+
+  Q2.sba({ id: "m10-chronic-pain-06", lec: L, ref: "#non-drug",
+    q: "Leah asks which treatment will help her most. Which approach has the best evidence?",
+    options: ["An individualized, supervised exercise program", "TENS", "Therapeutic ultrasound", "Low-level laser therapy to the old fracture site", "Complete rest of the leg until the pain has fully settled"],
+    a: 0, why: "Active therapy — individualized supervised exercise, yoga, tai chi — breaks the fear-avoidance cycle and has the best evidence. Passive modalities such as TENS, ultrasound and laser barely beat placebo. Rest feeds deconditioning, depression and isolation." });
+
+  Q2.sba({ id: "m10-chronic-pain-07", lec: L, ref: "#drugs",
+    q: "For Leah's neuropathic leg pain, which drug class targets the pain itself rather than mood alone?",
+    options: ["A tricyclic antidepressant or an SNRI", "A selective serotonin reuptake inhibitor (SSRI)", "A benzodiazepine", "A muscle relaxant", "Long-term oral steroids"],
+    a: 0, why: "TCAs (amitriptyline, nortriptyline) and SNRIs (duloxetine) strengthen the descending noradrenergic and serotonergic inhibition of pain, so they treat pain even without depression. SSRIs help mood only. Gabapentinoids are the other neuropathic option; start low and go slow because of sedation." });
+
+  Q2.sba({ id: "m10-chronic-pain-08", lec: L, ref: "#opioids",
+    q: "Before starting an opioid for Leah's chronic pain, which step belongs to the 'Should I start?' phase?",
+    options: ["Screen with the Opioid Risk Tool and a urine drug screen; stop benzodiazepines", "Prescribe whatever dose it takes to abolish her pain completely, and taper it down later", "Promise she can drive the same day", "Skip the consent discussion, since severe pain makes the benefit obvious to everyone", "Start without any agreement, to build trust"],
+    a: 0, why: "START: Should I start — history, Opioid Risk Tool, urine screen, stopping benzodiazepines, a treatment agreement and informed consent; Trial at a low dose, no driving at first; monitor the A's (analgesia, activities of daily living, adverse effects, aberrant behaviour); Restrict in special groups; Terminate for addiction, misuse or no benefit. Success is better function with at least a 30% drop in pain, not zero pain." });
 })();

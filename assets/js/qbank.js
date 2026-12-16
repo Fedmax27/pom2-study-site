@@ -10,13 +10,14 @@
  *     sata   { q, options, a: [i, ...], why }             select all that apply, all-or-nothing
  *     pick   { q, options, a: [i, ...], why }             "choose the N best", exactly a.length picks
  *     order  { q, options: [in the right order], why }    shown shuffled, all-or-nothing
- *     match  { q, options, items: [{ q, a: i, why? }], why }   extended matching, one unit per item
+ *     match  { q, options, items: [{ q, a: i, why? }], why }   extended matching, one unit, all-or-nothing
  *     case   { stem, parts: [{ type, q, options, a, why, add? }], wrap? }   one unit per part
  *   Any entry may carry img/alt, ref ("#section" on the lecture page) and
  *   src ({ t, u? } or { t, list: [{ label, u }] }).
  *
  * Units: a unit is what gets marked and scheduled. A plain entry is one unit
- * whose id is the entry id; match items and case parts are "<id>.<k>" (k from 1).
+ * whose id is the entry id (a matching set is one unit too); case parts are
+ * "<id>.<k>" (k from 1).
  * Blocks are built from whole entries, so a case is never split and its parts
  * always run in order. A case part locks once you move on to the next part,
  * because the next part may give its answer away. Options shuffle each time a
@@ -56,7 +57,6 @@
   BANK.forEach((e) => {
     e._t = typeOf(e);
     e._u = e._t === "case" ? e.parts.map((_, k) => e.id + "." + (k + 1))
-      : e._t === "match" ? e.items.map((_, k) => e.id + "." + (k + 1))
       : [e.id];
     e._n = e._u.length;
   });
@@ -108,7 +108,48 @@
     b.cur = Math.min(b.cur || 0, b.items.length - 1);
     return b;
   }
+  // When questions move (separate questions joined into a case, a matching set
+  // made one question), window.QB_MOVED maps old unit ids (u) and old entry ids
+  // (e) to the new ones, "" meaning dropped. Saved answers and flags are carried
+  // over once per map version (st.mv). Answers that land on the same new unit
+  // merge cautiously: right only if all were right, earliest due date.
+  function migrate(st) {
+    const M = window.QB_MOVED;
+    if (!M || (st.mv || 0) >= M.v) return false;
+    const U = M.u || {}, E = M.e || {}, q = {};
+    const put = (k, s) => {
+      const t = q[k];
+      if (!t || !t.n) { q[k] = Object.assign({}, s, t && t.flag ? { flag: true } : {}); return; }
+      t.n = Math.max(t.n, s.n);
+      t.r = Math.min(t.r || 0, s.r || 0);
+      t.ok = !!(t.ok && s.ok);
+      t.guess = !!(t.guess || s.guess);
+      t.box = Math.min(t.box || 0, s.box || 0);
+      t.last = Math.max(t.last || 0, s.last || 0);
+      t.due = Math.min(t.due || s.due || 0, s.due || t.due || 0);
+    };
+    Object.keys(st.q || {}).forEach((k) => {
+      const s = st.q[k];
+      if (!s) return;
+      if (s.n) {
+        const nk = k in U ? U[k] : k;
+        if (nk) { const u = Object.assign({}, s); delete u.flag; put(nk, u); }
+      }
+      if (s.flag) {
+        const ne = k in E ? E[k] : k;
+        if (ne) { q[ne] = q[ne] || { n: 0, r: 0, box: 0 }; q[ne].flag = true; }
+      }
+    });
+    // A block left open across the move may point at parts that shifted: drop it
+    // (its answers were already recorded in tutor mode).
+    if (st.block && Array.isArray(st.block.items) && st.block.items.some((x) => x && ((x.e in E) || (x.e + (x.p === null || x.p === undefined ? "" : "." + (x.p + 1))) in U))) st.block = null;
+    st.q = q;
+    st.mv = M.v;
+    return true;
+  }
+  const migrated = migrate(S);
   S.block = upgradeBlock(S.block);
+  if (migrated) save();
 
   /* ------------------------------------------------------------ helpers */
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -260,7 +301,7 @@
   // One boolean per unit on the screen.
   function marks(it) {
     const v = view(it);
-    if (v.t === "match") return v.items.map((x, k) => (it.sel || [])[k] === x.a);
+    if (v.t === "match") return [v.items.every((x, k) => (it.sel || [])[k] === x.a)];
     if (v.t === "order") return [it.order.every((x, i) => x === i)];
     if (v.t === "sata" || v.t === "pick") return [sameSet(it.pick, v.a)];
     return [it.pick.length === 1 && it.pick[0] === v.a];
@@ -417,7 +458,7 @@
         </div>
         <p class="qb-muted qb-small">${P.mode === "tutor" ? "Marked as you go, with the full explanation." : `Nothing marked until you submit. ${EXAM_SECONDS} s a question, like the progress test.`}</p></div>
       <button class="qb-btn qb-btn-big" data-act="start" ${n ? "" : "disabled"}>Start ${n || ""} question${n === 1 ? "" : "s"}</button>
-      <p class="qb-muted qb-small">Cases and matching sets count each part as a question and are never split.</p>
+      <p class="qb-muted qb-small">Each case part counts as a question; a matching set counts as one. Neither is ever split.</p>
       ${selIds.length ? `<button class="qb-btn qb-btn-ghost qb-small" data-act="clear">Clear selection</button>` : ""}
       <div class="qb-search">
         <label class="qb-field-label" for="qb-q">Search the bank</label>
@@ -565,7 +606,8 @@
       try {
         const j = JSON.parse(r.result);
         if (!j || j.app !== "pom2-qbank" || !j.data || !j.data.q) throw new Error("not a qbank file");
-        S.q = j.data.q; S.history = j.data.history || []; S.block = upgradeBlock(j.data.block || null);
+        migrate(j.data);
+        S.q = j.data.q; S.history = j.data.history || []; S.mv = j.data.mv; S.block = upgradeBlock(j.data.block || null);
         save(); renderHome();
       } catch (e) {
         alert("That file isn't a POM2 qbank export.");
@@ -687,7 +729,7 @@
   function renderMatch(b, it, v) {
     const show = revealed(b, it);
     const lock = frozen(b, it);
-    let h = `<p class="qb-multi">Pick the best option for each patient. Each option may be used once, more than once, or not at all.</p>
+    let h = `<p class="qb-multi">Pick the best option for each one. Each option may be used once, more than once, or not at all.</p>
       <ol class="qb-match-opts">${v.options.map((o, i) => `<li><span class="qb-opt-key">${LETTERS[i]}</span><span>${o}</span></li>`).join("")}</ol>
       <ol class="qb-match-items">`;
     v.items.forEach((x, k) => {
@@ -695,7 +737,7 @@
       const cls = show ? (s === x.a ? " is-right" : " is-wrong") : "";
       h += `<li class="qb-match-item${cls}">
         <div class="qb-match-q">${x.q}</div>
-        <select class="qb-match-sel" data-sel="${k}" ${lock ? "disabled" : ""} aria-label="Answer for patient ${k + 1}">
+        <select class="qb-match-sel" data-sel="${k}" ${lock ? "disabled" : ""} aria-label="Answer for item ${k + 1}">
           <option value="">Choose…</option>
           ${v.options.map((o, i) => `<option value="${i}" ${s === i ? "selected" : ""}>${LETTERS[i]}. ${esc(strip(o))}</option>`).join("")}
         </select>
@@ -748,7 +790,7 @@
         ${adds.map((a) => `<div class="qb-case-add">${a}</div>`).join("")}
       </section>`;
     }
-    if (e._t === "match") h += `<div class="qb-kind">Matching · ${e.items.length} patients</div>`;
+    if (e._t === "match") h += `<div class="qb-kind">Matching · ${e.items.length} to match</div>`;
     h += `<div class="qb-stem">${v.q}</div>${fig(v.img, v.alt)}`;
     if (b.msg) { h += `<p class="qb-warn" role="alert">${esc(b.msg)}</p>`; b.msg = null; }
     if (v.t === "order") h += renderOrder(b, it, v);
@@ -767,14 +809,14 @@
           ? `<button class="qb-btn" data-b="check" ${canCheck(it) && !it.done ? "" : "disabled"}>Check <kbd>↵</kbd></button>`
           : `<button class="qb-btn" data-b="next">${next ? nextLabel + " →" : "Review &amp; submit"}</button>`}
       </div>
-      <p class="qb-hint">${v.t === "match" ? "Choose an option for every patient, then check." : v.t === "order" ? "Use the arrows to move a step up or down." : `Keys: <kbd>A</kbd>–<kbd>E</kbd> pick · right-click an option to cross it out`} · <kbd>F</kbd> flag · <kbd>←</kbd><kbd>→</kbd> move${isCase ? " · a case part locks once you go on to the next part" : ""}</p>`;
+      <p class="qb-hint">${v.t === "match" ? "Choose an option for every item, then check." : v.t === "order" ? "Use the arrows to move a step up or down." : `Keys: <kbd>A</kbd>–<kbd>E</kbd> pick · right-click an option to cross it out`} · <kbd>F</kbd> flag · <kbd>←</kbd><kbd>→</kbd> move${isCase ? " · a case part locks once you go on to the next part" : ""}</p>`;
     } else {
       const m = marks(it);
       const r = m.filter(Boolean).length;
       const ok = r === m.length;
       const lastPart = isCase && it.p === e.parts.length - 1;
       let verdict;
-      if (e._t === "match") verdict = `${r} of ${m.length} right.`;
+      if (e._t === "match") { const n = v.items.filter((x, k) => it.sel[k] === x.a).length; verdict = ok ? "Right: all " + n + " matched." : `Not quite: ${n} of ${v.items.length} matched.`; }
       else if (ok) verdict = it.guess ? "Right, but you guessed: it'll come back tomorrow." : "Right.";
       else if (!answered(it)) verdict = "Not answered.";
       else if (v.t === "pick") verdict = `Not quite: ${it.pick.filter((k) => v.a.includes(k)).length} of ${v.a.length} picks right.`;

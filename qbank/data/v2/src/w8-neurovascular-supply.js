@@ -18,7 +18,7 @@
     a: 2, why: "The Axillary nerve is most commonly damaged nerve in an anterior shoulder dislocation." });
 
   Q2.sba({ id: "m8-neurovascular-supply-04", lec: L, ref: "#arteries", src: ["new-msk-Q98"],
-    q: "The 22-year-old's shoulder is relocated in the ER under conscious sedation, and the post-reduction X-rays look good. On re-examination he has numbness over the deltoid, otherwise intact sensation, and shoulder abduction is 3/5; every other movement is 5/5.\nWhich nerve has been injured?",
+    q: "<p>The 22-year-old's shoulder is relocated in the ER under conscious sedation, and the post-reduction X-rays look good. On re-examination he has numbness over the deltoid, otherwise intact sensation, and shoulder abduction is 3/5; every other movement is 5/5.</p><p>Which nerve has been injured?</p>",
     options: ["Axillary nerve", "Suprascapular nerve", "Musculocutaneous nerve", "Radial nerve"],
     a: 0, why: "The session: the axillary nerve is the most common nerve injury after a shoulder dislocation, giving the \"sergeant's patch\" of numbness and weak abduction. The axillary nerve (posterior cord, C5, C6) supplies the deltoid and teres minor and the skin over the deltoid, and a dislocation, usually anterior and inferior, puts it at risk. This is why the reduction is followed by re-examining neurovascular status before he goes home. The suprascapular nerve supplies supraspinatus, which only starts abduction, and gives no patch of skin over the deltoid. The musculocutaneous nerve supplies the front of the arm (elbow flexion, supination) and the lateral forearm skin. The radial nerve would weaken elbow, wrist and finger extension, which are normal." });
 

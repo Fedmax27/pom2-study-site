@@ -4,9 +4,9 @@
   // note: LETTER REF; FLAG: The source keyed B, A, D, D; the bank now scores B, D.
   // 01 - Multidisciplinary Care in ALS: there are only two approved drugs, riluzole (glutamate antagonist) and edaravone (antioxidant), both modestly effective. The source key also listed corticosteroids, which its own explanation rules out. Reader reports #419, #368.
   Q2.sata({ id: "n15-als-01", lec: L, ref: "#als", src: ["hippo-neuro-Q77"],
-    q: "Tom Paris presents with complaints of foot drop and difficulty swallowing. On history it is discovered that the weakness has been progressively getting worse over a number of months, and on physical examination you discover signs of atrophy, fasciculations, hyperreflexia, and spasticity. There is no evidence of sensory, bladder, or coordination issues. These findings are consistent in both the cervical and the lumbosacral regions. You order an MRI and are able to rule out any structural causes for these symptoms.\nPart 2 of 2: What pharmacological treatments are available for the condition Tom Paris is suffering from? Select all that apply.",
+    q: "<p>Tom Paris presents with complaints of foot drop and difficulty swallowing. On history it is discovered that the weakness has been progressively getting worse over a number of months, and on physical examination you discover signs of atrophy, fasciculations, hyperreflexia, and spasticity. There is no evidence of sensory, bladder, or coordination issues. These findings are consistent in both the cervical and the lumbosacral regions. You order an MRI and are able to rule out any structural causes for these symptoms.</p><p>Part 2 of 2: What pharmacological treatments are available for the condition Tom Paris is suffering from? Select all that apply.</p>",
     options: ["Corticosteroids", "Riluzole", "Plasmapheresis", "Edaravone", "There are no pharmacological treatments available."],
-    a: [1, 3], why: "Corticosteroids (“Corticosteroids”: and plasmapheresis (“Plasmapheresis”: are not treatments for ALS. While there is no cure, there are treatments that slow the progression of ALS. Riluzole is a glutamate antagonist, which reduces excitotoxicity and is modestly effective in slowing the progress of ALS. Edaravone is an antioxidant, and also modestly effective in slowing ALS progression." });
+    a: [1, 3], why: "Corticosteroids and plasmapheresis are not treatments for ALS. While there is no cure, there are treatments that slow the progression of ALS. Riluzole is a glutamate antagonist, which reduces excitotoxicity and is modestly effective in slowing the progress of ALS. Edaravone is an antioxidant, and also modestly effective in slowing ALS progression." });
 
   Q2.sba({ id: "n15-als-02", lec: L, ref: "#als", src: ["hippo-neuro-Q82"],
     q: "What is the most common type of cerebral palsy?",
@@ -27,7 +27,7 @@
   Q2.sba({ id: "n15-als-05", lec: L, ref: "#als", src: ["workbook-neuro-Q136"],
     q: "Which of the following allied health care professionals is NOT part of the multidisciplinary team involved in the care of a patient with ALS?",
     options: ["Occupational therapist", "Speech-Language pathologist", "Physical therapist", "Nutritionist", "All of the above are part of the multidisciplinary team involved in the care of a patient with ALS."],
-    a: 4, why: "ALS affects multiple systems — motor, respiratory and swallowing — so it requires a comprehensive, multidisciplinary approach. The team typically includes an occupational therapist, speech-language pathologist, physical therapist, nutritionist, social worker and others as needed, each with a role in maintaining function, managing symptoms, and providing emotional support to the patient and family. Compare Q58 for physiotherapy's specific contribution." });
+    a: 4, why: "ALS affects multiple systems — motor, respiratory and swallowing — so it requires a comprehensive, multidisciplinary approach. The team typically includes an occupational therapist, speech-language pathologist, physical therapist, nutritionist, social worker and others as needed, each with a role in maintaining function, managing symptoms, and providing emotional support to the patient and family." });
 
   // note: LETTER REF
   Q2.sba({ id: "n15-als-06", lec: L, ref: "#als", src: ["workbook-neuro-Q57"],
@@ -38,6 +38,6 @@
   Q2.sba({ id: "n15-als-07", lec: L, ref: "#als", src: ["workbook-neuro-Q58"],
     q: "Which of the following is not a role of physiotherapy in managing a patient with ALS?",
     options: ["Deep breathing and coughing instruction", "Protection of shoulders to prevent strain injury", "Modify exercise routines as weakness progresses", "Management of dependent edema", "All of the above are roles of physiotherapy"],
-    a: 4, why: "Physiotherapy is involved in all of the above for ALS — respiratory hygiene, joint protection, exercise modification and edema management. Compare Q136 for the rest of the multidisciplinary team." });
+    a: 4, why: "Physiotherapy is involved in all of the above for ALS — respiratory hygiene, joint protection, exercise modification and edema management." });
 
 })();

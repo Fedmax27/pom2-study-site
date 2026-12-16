@@ -9,12 +9,12 @@
 
   Q2.sba({ id: "m10-psych-chronic-pain-02", lec: L, ref: "#fred",
     q: "Fred, 48, hurt his back lifting 8 months ago. He is convinced his spine is 'crumbling', avoids all bending, has stopped work and now barely leaves the couch. His scans are unremarkable. Which model best explains his disability?",
-    options: ["Fear-avoidance: catastrophizing led to fear, avoidance, disuse and depression", "Ongoing tissue damage proportional to his pain", "Factitious disorder", "Malingering for insurance money", "An undiagnosed inflammatory arthritis"],
+    options: ["Fear-avoidance: catastrophizing led to fear, avoidance, disuse and depression", "Ongoing tissue damage in his back, proportional to the severity of the pain he reports", "Factitious disorder", "Malingering for insurance money", "An undiagnosed inflammatory arthritis"],
     a: 0, why: "This is the fear-avoidance cycle: pain interpreted catastrophically ('crumbling spine') breeds fear of movement, avoidance, then deconditioning, low mood and disability — all without ongoing tissue damage. The exit is education that removes the fear so he can confront activity again, with pacing and graded exercise." });
 
   Q2.sba({ id: "m10-psych-chronic-pain-03", lec: L, ref: "#fred",
     q: "Hannah, 39, has had distressing widespread pain for a year. She thinks about it most of the day, checks her body constantly, and has seen six specialists. No cause has been found and nothing suggests the symptoms are feigned. What is the diagnosis?",
-    options: ["Somatic symptom disorder", "Conversion disorder", "Factitious disorder", "Malingering", "Generalized anxiety disorder"],
+    options: ["Somatic symptom disorder", "Conversion (functional neurological) disorder", "Factitious disorder", "Malingering", "Generalized anxiety disorder"],
     a: 0, why: "Distressing somatic symptoms plus excessive thoughts, feelings and behaviours devoted to them for more than 6 months is somatic symptom disorder — an unconscious process, not feigning. Conversion disorder needs motor or sensory symptoms incompatible with neurological disease; factitious and malingering involve conscious symptom production." });
 
   Q2.sba({ id: "m10-psych-chronic-pain-04", lec: L, ref: "#fred",
@@ -24,6 +24,6 @@
 
   Q2.sba({ id: "m10-psych-chronic-pain-05", lec: L, ref: "#fred",
     q: "Fred asks what will actually help him get his life back. Along with treating his low mood, which plan does the lecture recommend?",
-    options: ["Collaborative SMART goals aimed at management, CBT, pacing, graded exercise, and return to work before 12 weeks", "Rest until the pain has fully resolved, then return to work", "Escalating opioids until function returns", "A letter supporting permanent disability to remove financial stress", "Repeat imaging every few months for reassurance"],
+    options: ["Shared SMART goals for management, CBT, pacing, graded exercise, and return to work before 12 weeks", "Rest until the pain has fully resolved, then return to work", "Escalating opioid doses until he can function again, then a slow taper once he is back at work", "A letter supporting permanent disability, so that financial stress stops worsening his pain and mood", "Repeat imaging every few months for reassurance"],
     a: 0, why: "Chronic pain management is multimodal and starts with the patient: collaborative SMART goals framed as management, not cure; CBT for the catastrophizing; pacing and graded exercise to rebuild tolerance; and early return to work — before 12 weeks — as secondary prevention, because the odds of ever returning fall steeply after that." });
 })();
