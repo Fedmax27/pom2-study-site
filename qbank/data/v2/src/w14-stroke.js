@@ -279,4 +279,10 @@
     options: ["Arterial spasm causing an ischemic stroke", "Re-bleeding from the aneurysm", "A new hypertensive deep hemorrhage", "Todd's paresis after an unseen seizure", "A cardioembolic stroke from the heart"],
     a: 0,
     why: "Days after a subarachnoid hemorrhage, the blood around the arteries can trigger <b>vasospasm</b>, narrowing them enough to cause an <b>ischemic stroke</b>. Her aneurysm sat on the anterior communicating artery, beside the anterior cerebral arteries, and new right leg weakness with confusion fits <b>left ACA</b> ischemia. <b>Re-bleeding</b> is the danger before the aneurysm is treated, and the CT shows no new blood, which also rules out a new hemorrhage. Nothing suggests a seizure or a cardiac source. SAH risks: re-bleeding before treatment, vasospasm after, and many medical complications." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-stroke-35", lec: L, ref: "#mimics", src: ["reviews-neuro-Q66"],
+    q: "<p>A 45-year-old man is found on the floor at home 90 minutes after he was last seen well. He has new left arm weakness, a bitten tongue and urinary incontinence, and is mildly drowsy. The weakness is improving. Glucose is 5.4 mmol/L and the CT head is normal.</p><p>What is the best interpretation?</p>",
+    options: ["Seizure with Todd paresis; find the seizure cause, no tPA", "Acute ischemic stroke within 4.5 hours; give tPA without delay", "Functional (psychogenic) weakness, since the CT head is normal", "Hemiplegic migraine; give a triptan and watch for recovery"],
+    a: 0, why: "A bitten tongue, incontinence, drowsiness and weakness that is already improving point to an <b>unwitnessed seizure with Todd paresis</b>, which recovers gradually over hours. Thrombolysis is not indicated; the work-up is for the cause of the seizure (imaging, electrolytes, glucose). Calling it a stroke ignores the features that favour a seizure. A normal CT does not make weakness psychogenic. There is no migraine history, and triptans are avoided in hemiplegic migraine." });
 })();

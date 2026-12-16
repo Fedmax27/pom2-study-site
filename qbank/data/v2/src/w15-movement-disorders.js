@@ -102,4 +102,10 @@
     options: ["A deep brain stimulator was turned on", "Her dopaminergic medications wore off", "A COMT inhibitor was added", "Her levodopa was reduced", "A subcutaneous levodopa infusion was started"],
     a: 1,
     why: "Early in the visit she has peak-dose dyskinesias — chorea from dopaminergic medication, which becomes more frequent with higher doses of levodopa and longer treatment. At the end, as the medication wears off, her parkinsonism returns: bradykinesia, shuffling and freezing. Turning on a stimulator, adding a COMT inhibitor or starting an infusion would all improve her gait, not worsen it." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-movement-disorders-21", lec: L, ref: "#treatment", src: ["reviews-neuro-Q64"],
+    q: "<p>A 66-year-old man has a right-hand rest tremor, slowness getting out of a chair and reduced arm swing. On the pull test he needs three steps to regain his balance. Levodopa/carbidopa is started and helps.</p><p>Which statement is correct?</p>",
+    options: ["Carbidopa blocks peripheral levodopa breakdown; don't stop it abruptly", "Dopamine itself is given, because it crosses the blood-brain barrier", "His rigidity is velocity dependent, the same as spasticity after a stroke", "His rest tremor should be symmetric and worse when he reaches for things"],
+    a: 0, why: "<b>Levodopa</b> is the dopamine precursor that crosses the blood-brain barrier, and <b>carbidopa</b> blocks its breakdown outside the brain. It must not be stopped suddenly, and dyskinesias such as athetosis or dystonia can appear as side effects. Dopamine itself does not cross the blood-brain barrier. Parkinsonian rigidity is velocity independent; spasticity is the velocity-dependent kind. The tremor of Parkinson disease is asymmetric and at rest." });
 })();

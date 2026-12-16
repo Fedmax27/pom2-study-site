@@ -40,4 +40,9 @@
     options: ["Deep breathing and coughing instruction", "Protection of shoulders to prevent strain injury", "Modify exercise routines as weakness progresses", "Management of dependent edema", "All of the above are roles of physiotherapy"],
     a: 4, why: "Physiotherapy is involved in all of the above for ALS — respiratory hygiene, joint protection, exercise modification and edema management." });
 
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-als-08", lec: L, ref: "#diagnosis", src: ["reviews-neuro-Q65"],
+    q: "<p>A 58-year-old man has 6 months of progressive right hand weakness with wasting and fasciculations, mild slurring of speech and brisk reflexes in the legs. Sensation is normal.</p><p>Which additional finding would most argue against ALS and prompt a search for another cause?</p>",
+    options: ["A sensory level at T6 with new urinary urgency", "Fasciculations of the tongue", "Brisk reflexes in a wasted limb", "Steady worsening over several months without any recovery"],
+    a: 0, why: "ALS combines upper and lower motor neuron signs with <b>preserved sensation</b>. A <b>sensory level</b> with bladder symptoms points to the spinal cord, so a cord or cervical process that can mimic ALS must be looked for. Tongue fasciculations support ALS (bulbar lower motor neuron involvement). Brisk reflexes in a wasted limb are its mixed upper and lower motor neuron picture. Steady progression without recovery is the expected course." });
 })();

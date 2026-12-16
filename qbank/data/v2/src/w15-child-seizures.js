@@ -51,4 +51,10 @@
     q: "You are called to assess a 2-day-old term neonate in the NICU who is noted to have several episodes of lip smacking, eye deviation, and intermittent apnea without cyanosis. These episodes last about 30 seconds and resolve spontaneously. The infant is otherwise hemodynamically stable. The seizures continue after 2 IV doses of lorazepam. Airway, breathing and circulation are maintained and glucose is normal. Which of the following is the next best step?",
     options: ["Load with phenobarbital", "Provide reassurance as this is not likely seizure activity", "Provide dextrose IV", "Load with valproic acid"],
     a: 0, why: "Neonatal seizures are often subtle and may include lip smacking, eye deviation, and apnea. Many are only confirmed by EEG (electrographic seizures). In this case IV benzodiazepines are the first line therapy but have failed to suppress the seizure activity. ABC’s are maintained and there is no hypoglycemia . Moving to second line agents would be appropriate. In this case Phenobarbital is the preferred agent for neonates." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-child-seizures-12", lec: L, ref: "#febrile", src: ["reviews-neuro-Q63"],
+    q: "<p>A 4-month-old has a temperature of 38.9 °C and a 3-minute generalized tonic-clonic seizure, and is now back to baseline.</p><p>Which statement is most accurate?</p>",
+    options: ["Too young for a simple febrile seizure; exclude CNS infection", "A simple febrile seizure: reassure the parents and send her home", "Epilepsy: start a long-term anticonvulsant before she goes home", "Status epilepticus: give a second-line IV anticonvulsant now"],
+    a: 0, why: "A <b>simple febrile seizure</b> needs an age of <b>6 months to 5 years</b>. Under 6 months, a seizure with fever means a <b>CNS infection must be actively excluded</b>. A single fever-provoked seizure is not epilepsy. The seizure lasted 3 minutes and she has recovered, and status is a seizure lasting more than 5 minutes." });
 })();

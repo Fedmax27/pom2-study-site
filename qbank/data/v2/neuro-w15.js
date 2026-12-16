@@ -104,6 +104,12 @@
     options: ["A deep brain stimulator was turned on", "Her dopaminergic medications wore off", "A COMT inhibitor was added", "Her levodopa was reduced", "A subcutaneous levodopa infusion was started"],
     a: 1,
     why: "Early in the visit she has peak-dose dyskinesias — chorea from dopaminergic medication, which becomes more frequent with higher doses of levodopa and longer treatment. At the end, as the medication wears off, her parkinsonism returns: bradykinesia, shuffling and freezing. Turning on a stimulator, adding a COMT inhibitor or starting an infusion would all improve her gait, not worsen it." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-movement-disorders-21", lec: L, ref: "#treatment", src: ["reviews-neuro-Q64"],
+    q: "<p>A 66-year-old man has a right-hand rest tremor, slowness getting out of a chair and reduced arm swing. On the pull test he needs three steps to regain his balance. Levodopa/carbidopa is started and helps.</p><p>Which statement is correct?</p>",
+    options: ["Carbidopa blocks peripheral levodopa breakdown; don't stop it abruptly", "Dopamine itself is given, because it crosses the blood-brain barrier", "His rigidity is velocity dependent, the same as spasticity after a stroke", "His rest tremor should be symmetric and worse when he reaches for things"],
+    a: 0, why: "<b>Levodopa</b> is the dopamine precursor that crosses the blood-brain barrier, and <b>carbidopa</b> blocks its breakdown outside the brain. It must not be stopped suddenly, and dyskinesias such as athetosis or dystonia can appear as side effects. Dopamine itself does not cross the blood-brain barrier. Parkinsonian rigidity is velocity independent; spasticity is the velocity-dependent kind. The tremor of Parkinson disease is asymmetric and at rest." });
 })();
 
 /* 15.2 Brain Tumours and Raised Intracranial Pressure · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */
@@ -219,6 +225,12 @@
     q: "<p>Consider another case of glioma · 32-year-old PGY 3 Internal Medicine · Previously well; No Headache · Tonic-Clonic Seizure while on call</p><p>What to do?</p>",
     options: ["Start temozolomide and refer to oncology", "Lumbar puncture before any imaging", "Anti-epileptic drugs and a contrast MRI", "Reassure: one seizure needs no workup"],
     a: 2, why: "the lecture: \"No more seizures after anti-epileptic meds · MRI with contrast: non-enhancing glioma: Low Grade.\" A seizure is one of the ways a brain tumour presents, and a contrast-enhanced MRI is the imaging of choice. A chemotherapy before any imaging or tissue diagnosis skips the diagnosis. B lumbar puncture needs caution with a space-occupying lesion, and imaging comes first. D the lecture works him up and finds a glioma." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-brain-tumours-22", lec: L, ref: "#symptoms", src: ["reviews-neuro-Q54"],
+    q: "<p>A 46-year-old woman has 3 weeks of headache that is there on waking and worse with coughing and bending forward. She vomits, and when she stands her vision goes black for a few seconds. Visual acuity is 20/20 in both eyes and the pupils react normally.</p><p>Both optic discs are raised with blurred margins, spontaneous venous pulsations are absent, and there are flame haemorrhages beside the discs. MRI shows a 3 cm enhancing mass in the right cerebellar hemisphere compressing the fourth ventricle.</p><p>Which statement is most accurate?</p>",
+    options: ["Papilledema from raised CSF pressure; no LP, urgent neurosurgical review", "Papilledema from raised CSF pressure; an LP first to measure the pressure", "Papilledema from raised CSF pressure; repeat fundoscopy in 4 weeks", "Bilateral optic neuritis from demyelination; start IV steroids", "Tumour invading both optic nerves; her acuity should already be poor"],
+    a: 0, why: "Raised CSF pressure is transmitted along the optic nerve sheaths, so <b>papilledema</b> is bilateral, the spontaneous venous pulsations are lost, and central acuity is spared until late. Headache on waking, worse with coughing, with vomiting and brief visual obscurations on standing, is the raised-pressure picture. With a <b>posterior fossa mass</b> compressing the fourth ventricle, a lumbar puncture risks herniation, so the next step is urgent neurosurgical input, not an LP and not watching. Optic neuritis is painful, usually one-sided and drops acuity early. Direct invasion of both nerves would not leave her acuity at 20/20." });
 })();
 
 /* 15.3 Multidisciplinary Care in ALS · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */
@@ -263,6 +275,11 @@
     options: ["Deep breathing and coughing instruction", "Protection of shoulders to prevent strain injury", "Modify exercise routines as weakness progresses", "Management of dependent edema", "All of the above are roles of physiotherapy"],
     a: 4, why: "Physiotherapy is involved in all of the above for ALS — respiratory hygiene, joint protection, exercise modification and edema management." });
 
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-als-08", lec: L, ref: "#diagnosis", src: ["reviews-neuro-Q65"],
+    q: "<p>A 58-year-old man has 6 months of progressive right hand weakness with wasting and fasciculations, mild slurring of speech and brisk reflexes in the legs. Sensation is normal.</p><p>Which additional finding would most argue against ALS and prompt a search for another cause?</p>",
+    options: ["A sensory level at T6 with new urinary urgency", "Fasciculations of the tongue", "Brisk reflexes in a wasted limb", "Steady worsening over several months without any recovery"],
+    a: 0, why: "ALS combines upper and lower motor neuron signs with <b>preserved sensation</b>. A <b>sensory level</b> with bladder symptoms points to the spinal cord, so a cord or cervical process that can mimic ALS must be looked for. Tongue fasciculations support ALS (bulbar lower motor neuron involvement). Brisk reflexes in a wasted limb are its mixed upper and lower motor neuron picture. Steady progression without recovery is the expected course." });
 })();
 
 /* 15.4 Approach to Seizures: Epilepsy Cases · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */
@@ -381,6 +398,12 @@
     q: "You are called to assess a 2-day-old term neonate in the NICU who is noted to have several episodes of lip smacking, eye deviation, and intermittent apnea without cyanosis. These episodes last about 30 seconds and resolve spontaneously. The infant is otherwise hemodynamically stable. The seizures continue after 2 IV doses of lorazepam. Airway, breathing and circulation are maintained and glucose is normal. Which of the following is the next best step?",
     options: ["Load with phenobarbital", "Provide reassurance as this is not likely seizure activity", "Provide dextrose IV", "Load with valproic acid"],
     a: 0, why: "Neonatal seizures are often subtle and may include lip smacking, eye deviation, and apnea. Many are only confirmed by EEG (electrographic seizures). In this case IV benzodiazepines are the first line therapy but have failed to suppress the seizure activity. ABC’s are maintained and there is no hypoglycemia . Moving to second line agents would be appropriate. In this case Phenobarbital is the preferred agent for neonates." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n15-child-seizures-12", lec: L, ref: "#febrile", src: ["reviews-neuro-Q63"],
+    q: "<p>A 4-month-old has a temperature of 38.9 °C and a 3-minute generalized tonic-clonic seizure, and is now back to baseline.</p><p>Which statement is most accurate?</p>",
+    options: ["Too young for a simple febrile seizure; exclude CNS infection", "A simple febrile seizure: reassure the parents and send her home", "Epilepsy: start a long-term anticonvulsant before she goes home", "Status epilepticus: give a second-line IV anticonvulsant now"],
+    a: 0, why: "A <b>simple febrile seizure</b> needs an age of <b>6 months to 5 years</b>. Under 6 months, a seizure with fever means a <b>CNS infection must be actively excluded</b>. A single fever-provoked seizure is not epilepsy. The seizure lasted 3 minutes and she has recovered, and status is a seizure lasting more than 5 minutes." });
 })();
 
 /* 15.7 Approach to the Infant with Hypotonia · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */

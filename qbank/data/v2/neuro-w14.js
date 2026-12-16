@@ -281,6 +281,12 @@
     options: ["Arterial spasm causing an ischemic stroke", "Re-bleeding from the aneurysm", "A new hypertensive deep hemorrhage", "Todd's paresis after an unseen seizure", "A cardioembolic stroke from the heart"],
     a: 0,
     why: "Days after a subarachnoid hemorrhage, the blood around the arteries can trigger <b>vasospasm</b>, narrowing them enough to cause an <b>ischemic stroke</b>. Her aneurysm sat on the anterior communicating artery, beside the anterior cerebral arteries, and new right leg weakness with confusion fits <b>left ACA</b> ischemia. <b>Re-bleeding</b> is the danger before the aneurysm is treated, and the CT shows no new blood, which also rules out a new hemorrhage. Nothing suggests a seizure or a cardiac source. SAH risks: re-bleeding before treatment, vasospasm after, and many medical complications." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-stroke-35", lec: L, ref: "#mimics", src: ["reviews-neuro-Q66"],
+    q: "<p>A 45-year-old man is found on the floor at home 90 minutes after he was last seen well. He has new left arm weakness, a bitten tongue and urinary incontinence, and is mildly drowsy. The weakness is improving. Glucose is 5.4 mmol/L and the CT head is normal.</p><p>What is the best interpretation?</p>",
+    options: ["Seizure with Todd paresis; find the seizure cause, no tPA", "Acute ischemic stroke within 4.5 hours; give tPA without delay", "Functional (psychogenic) weakness, since the CT head is normal", "Hemiplegic migraine; give a triptan and watch for recovery"],
+    a: 0, why: "A bitten tongue, incontinence, drowsiness and weakness that is already improving point to an <b>unwitnessed seizure with Todd paresis</b>, which recovers gradually over hours. Thrombolysis is not indicated; the work-up is for the cause of the seizure (imaging, electrolytes, glucose). Calling it a stroke ignores the features that favour a seizure. A normal CT does not make weakness psychogenic. There is no migraine history, and triptans are avoided in hemiplegic migraine." });
 })();
 
 /* 14.2 Multiple Sclerosis · Neuro · engine v2 (2026-12-12). Spec: qbank/WRITING.md */
@@ -403,6 +409,12 @@
     options: ["Expanded Disability Status Scale", "National Institutes of Health Stroke Scale", "Alberta Stroke Program Early CT Score", "Modified Rankin Scale", "Montreal Cognitive Assessment"],
     a: 0,
     why: "The <b>Expanded Disability Status Scale (EDSS)</b> is the standard measure of disability in MS. It runs from 0 (a normal neurological exam) through steps defined mostly by walking: limited walking distance, then needing a cane, then a wheelchair, up to being confined to bed. A score that keeps rising without relapses, as Heather's is, suggests she has moved into secondary progressive MS. The modified Rankin Scale and the NIH Stroke Scale are stroke tools (global outcome and acute deficit), the Alberta score grades early ischemic change on CT, and the Montreal Cognitive Assessment screens cognition only." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-multiple-sclerosis-15", lec: L, ref: "#types", src: ["reviews-neuro-Q60"],
+    q: "<p>A 48-year-old man was diagnosed with MS 6 years ago, after separate episodes of optic neuritis and limb numbness that each recovered almost completely. For the last 2 years his gait has steadily worsened and his legs are stiff, with no discrete relapses. MRI shows no new enhancing lesions.</p><p>Which course of MS does he have?</p>",
+    options: ["Secondary progressive", "Relapsing-remitting, now in remission", "Primary progressive", "Progressive-relapsing", "Clinically isolated syndrome"],
+    a: 0, why: "A relapsing-remitting start that turns into steady progression without relapses is <b>secondary progressive MS</b>. Remission does not explain 2 years of steady decline. Primary progressive MS progresses from onset, with no early relapses. Progressive-relapsing MS progresses from onset with relapses on top. A clinically isolated syndrome is a single first episode, and he has had several." });
 })();
 
 /* 14.3 Approach to Head Injuries · Neuro · engine v2 (2026-12-12). Spec: qbank/WRITING.md */
@@ -662,6 +674,12 @@
     options: ["Give up contact hockey for good", "Give up all sport for at least a year", "Return through the usual stepwise protocol once cleared", "Return with a newer helmet with thicker padding", "Return once an MRI of his brain is normal"],
     a: 0,
     why: "After <b>repeated concussions</b>, especially with slow recovery, the advice is <b>permanent removal from contact play</b>. This is <b>tertiary prevention</b>, aimed at long-term problems such as persistent symptoms and chronic traumatic encephalopathy. Each concussion takes less force to cause and longer to recover from, so the stepwise protocol that suits a first concussion isn't enough. A helmet doesn't prevent concussion, and a normal MRI is expected and says nothing about his vulnerability. Stopping all sport goes too far: concussion care is not anti-sport, and teenagers who play sport are far more likely to stay active as adults, so steer him to a non-contact sport." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-head-injuries-29", lec: L, ref: "#subdural", src: ["reviews-neuro-Q53"],
+    q: "<p>A 5-month-old has 2 days of irritability and vomiting. The anterior fontanelle is bulging and there are retinal haemorrhages, but no external bruising. CT shows a crescent-shaped collection over the convexity and a thin layer of blood in the sulci.</p><p>Which mechanism explains the bleed, and what else should you expect?</p>",
+    options: ["Torn bridging veins from shaking; diffuse axonal injury that CT can miss", "A torn middle meningeal artery from a blow; a lens-shaped clot over a fracture", "A ruptured berry aneurysm; blood pooled in the basal cisterns, not the convexity", "Hydrocephalus after an infection; large ventricles and no blood"],
+    a: 0, why: "A crescent-shaped collection in an infant with a bulging fontanelle and retinal haemorrhages is a <b>subdural haematoma</b> from torn <b>bridging veins</b>, the acceleration-deceleration injury of shaking. The same shearing causes <b>diffuse axonal injury</b>: small haemorrhagic foci at the grey-white junction and corpus callosum that CT often misses and MRI shows better. A torn middle meningeal artery gives the lens-shaped epidural clot, usually with a skull fracture. Aneurysmal subarachnoid blood fills the basal cisterns rather than forming a crescent over the convexity. Hydrocephalus does not explain the blood already on the scan." });
 })();
 
 /* 14.4 Approach to Headache · Neuro · engine v2 (2026-12-12). Spec: qbank/WRITING.md */
@@ -981,6 +999,17 @@
     options: ["Ceftriaxone, vancomycin and acyclovir", "Acyclovir alone", "Ceftriaxone and vancomycin alone", "Ampicillin and gentamicin", "Antibiotics only once the Gram stain is back"],
     a: 0,
     why: "A <b>very low CSF glucose</b> (well under the blood level), hundreds of white cells that are mostly <b>neutrophils</b> and a high protein are <b>bacterial meningitis</b>, so ceftriaxone and vancomycin are needed. But <b>behaviour change, aphasia and a seizure</b> are signs that the <b>brain itself</b> is involved, not just the meninges. Brain-parenchyma signs mean <b>adding acyclovir until herpes simplex encephalitis is excluded</b>, alongside the antibiotics. Acyclovir alone would leave the bacterial infection untreated. Ampicillin covers Listeria in the elderly or immunocompromised, and antibiotics are never held for the Gram stain." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-headache-36", lec: L, ref: "#secondary-cases", src: ["reviews-neuro-Q55"],
+    q: "<p>A 69-year-old woman has 2 weeks of new right temporal headache, jaw pain when chewing and episodes of blurred vision in the right eye. ESR is 24 mm/h (normal under 30) and CRP is 4 mg/L (normal under 5).</p><p>What is the most appropriate next step?</p>",
+    options: ["Temporal artery biopsy and eye review now; treat without waiting", "Reassure her: a normal ESR and CRP rule out giant cell arteritis", "Treat as tension-type headache, since arteritis needs an ESR over 100", "Order an MRI brain and decide about steroids once it is back"],
+    a: 0, why: "New temporal headache with jaw claudication and visual symptoms after 50 is <b>giant cell arteritis</b> until shown otherwise. Normal inflammatory markers make it less likely but do not exclude it, and the transient visual symptoms mean permanent vision loss is the risk. So urgent evaluation (temporal artery biopsy, ophthalmology) goes ahead, and treatment is not held back while waiting. There is no ESR cut-off of 100. An MRI delays a time-critical decision and does not answer it." });
+
+  Q2.sba({ id: "n14-headache-37", lec: L, ref: "#acute", src: ["reviews-neuro-Q56"],
+    q: "<p>A 52-year-old man has migraines in which he starts vomiting within 20 minutes, so tablets do not stay down. He has had a peptic ulcer bleed and has chronic kidney disease (eGFR 28; normal over 90). He has no known vascular disease.</p><p>Which acute plan fits him best?</p>",
+    options: ["Subcutaneous sumatriptan with an antiemetic, and no NSAIDs", "Oral ibuprofen early in the attack, as NSAIDs are first line", "Oral naproxen together with an oral triptan for a stronger effect", "A codeine combination tablet as his routine rescue medicine"],
+    a: 0, why: "Vomiting early in the attack makes anything oral unreliable, so a <b>non-oral triptan</b> such as subcutaneous sumatriptan, with an antiemetic such as metoclopramide, is the fit. His past ulcer bleed and an eGFR of 28 rule out NSAIDs, and with no vascular disease a triptan is safe. Ibuprofen and naproxen are oral NSAIDs, wrong on both counts. Codeine combinations are fourth line and not for routine use." });
 })();
 
 /* 14.5 Neuropathic Pain · Neuro · engine v2 (2026-12-12). Spec: qbank/WRITING.md */
@@ -1409,6 +1438,17 @@
     options: ["Continue the full empiric order until the culture is back", "Stop the antibiotics, since the gram stain is negative", "Stop everything except the acyclovir", "Stop the antibiotics and dexamethasone, keeping IV fluids running", "Repeat the lumbar puncture now to see whether the count is rising"],
     a: 0,
     why: "These results aren't clear-cut. A modest, mixed count could be viral, but the <b>protein is well above 1 g/L</b>, she had antibiotics before the tap, and early or partly treated bacterial meningitis can look like this; a negative gram stain doesn't exclude it. The rule: results that aren't clear-cut are <b>treated until infection is ruled out</b>, so the full empiric order continues until the culture (and the herpes simplex PCR) are back. Stopping antibiotics on a negative gram stain is the classic error. Keeping only acyclovir assumes herpes, which her normal exam doesn't suggest, and a repeat tap tonight wouldn't change what you do." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-neuroinfections-23", lec: L, ref: "#organisms", src: ["reviews-neuro-Q57"],
+    q: "<p>A 16-day-old term infant has a temperature of 38.6 °C, poor feeding and a bulging fontanelle. The CSF fits bacterial meningitis.</p><p>Which organisms and empiric regimen are correct?</p>",
+    options: ["E. coli and group B strep (and Listeria); ampicillin plus gentamicin", "Pneumococcus and meningococcus; ceftriaxone, vancomycin and dexamethasone", "Haemophilus influenzae type b; ceftriaxone on its own", "Staphylococcus aureus; vancomycin on its own"],
+    a: 0, why: "In a neonate the organisms are <b>E. coli</b> and <b>group B Streptococcus</b>, with <b>Listeria</b> also in mind, and the empiric regimen is <b>ampicillin plus gentamicin</b>. Pneumococcus and meningococcus with ceftriaxone, vancomycin and dexamethasone is the regimen for older children and adults. Haemophilus is not the neonatal concern, and one drug alone is not enough. S. aureus is the organism after head trauma or neurosurgery, and vancomycin alone misses the neonatal organisms." });
+
+  Q2.sba({ id: "n14-neuroinfections-24", lec: L, ref: "#aseptic", src: ["reviews-neuro-Q58"],
+    q: "<p>A 22-year-old student has 2 days of fever, headache, photophobia and mild neck stiffness. He is alert (GCS 15), walking and joking, with no rash, seizure or focal deficit.</p><p>CSF: opening pressure 24 cm H₂O (normal under 25), clear; WBC 220 × 10⁶/L (normal 0-5), 85% lymphocytes; protein 700 mg/L (normal 250-450); glucose 3.4 mmol/L with serum glucose 5.6 (ratio 0.61; normal over 0.6); Gram stain negative.</p><p>What is the best interpretation and plan?</p>",
+    options: ["Viral meningitis; supportive care, watching for confusion or seizures", "Bacterial meningitis; IV ceftriaxone, vancomycin, ampicillin and dexamethasone", "HSV encephalitis; IV acyclovir now and an urgent brain MRI", "Tuberculous meningitis; four-drug therapy plus dexamethasone for months"],
+    a: 0, why: "A well-looking patient with a <b>lymphocytic</b> pleocytosis, a mildly raised protein, a <b>normal glucose ratio</b> and a negative Gram stain has <b>aseptic (viral) meningitis</b>. He is treated supportively, with NSAIDs and reassurance, but viral meningitis can evolve into encephalitis, so new confusion, seizures or focal signs mean reassessment. Bacterial CSF shows neutrophils, a low glucose ratio and often a positive Gram stain. Encephalitis needs brain features such as confusion, seizures or a focal deficit. Tuberculous meningitis lowers the CSF glucose and comes on over weeks." });
 })();
 
 /* 14.8 Approach to Seizures and Epilepsy · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */
@@ -1497,6 +1537,16 @@
     options: ["Simple febrile seizure", "Complex febrile seizure", "Status epilepticus", "Febrile focal seizure"],
     a: 1, why: "The workbook prints “Status epilepticus”, but by its own account the answer is “Complex febrile seizure”. From Summary Notes - Neuro. The stem's triad - ≥ 15 minutes, more than one seizure in 24 hours, or focal onset - is the notes' definition of a complex febrile seizure , set against the simple febrile seizure (generalized, < 15 minutes, one in 24 hours, drowsiness under 30 minutes, no workup). Complex ones matter because they warrant MRI or CT and carry a higher epilepsy risk. “Simple febrile seizure” fails: simple is the opposite on every criterion. “Status epilepticus” fails: status epilepticus is defined by duration alone (the notes give benzodiazepines from 5 minutes), is not specific to fever, and has no \"focal\" or \"twice in 24 hours\" criterion. “Febrile focal seizure” fails: \"febrile focal seizure\" is not a category - focality is one of the three criteria that make a seizure complex ." });
 
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-seizures-17", lec: L, ref: "#drugs", src: ["reviews-neuro-Q61"],
+    q: "<p>A 28-year-old woman has a 90-second episode of staring, lip-smacking and picking at her clothes, then is confused for about 10 minutes and has no memory of it. Another time her family sees the same start, followed by stiffening and jerking of all four limbs. She hopes to become pregnant in the next few years.</p><p>If epilepsy is confirmed, which classification and first-line long-term drug are correct?</p>",
+    options: ["Focal impaired awareness to bilateral tonic-clonic; lamotrigine", "Focal impaired awareness to bilateral tonic-clonic; valproate", "Focal impaired awareness to bilateral tonic-clonic; ethosuximide", "Generalized onset tonic-clonic; valproate", "Focal aware seizures; no treatment needed"],
+    a: 0, why: "Staring, lip-smacking and picking at clothes with impaired awareness, and later bilateral convulsions from the same start, is a <b>focal impaired-awareness seizure</b> with automatisms <b>evolving to bilateral tonic-clonic</b>. For focal epilepsy in a woman who may become pregnant, <b>lamotrigine</b> is first line. Valproate is first line for generalized epilepsy, but it is the most teratogenic choice and is avoided in women who may become pregnant. Ethosuximide treats only absence seizures. The onset is focal, not generalized. Her awareness was impaired, and seizures that evolve to bilateral tonic-clonic need treatment." });
+
+  Q2.sba({ id: "n14-seizures-18", lec: L, ref: "#treat", src: ["reviews-neuro-Q62"],
+    q: "<p>A 30-year-old has been seizing continuously for 35 minutes, and two doses of IV benzodiazepine have not stopped it. Temperature is 39.2 °C, CK is 18,000 U/L (normal 30-200) and the urine is dark.</p><p>Which statement is correct?</p>",
+    options: ["Status epilepticus; give IV fosphenytoin, valproate or levetiracetam", "Febrile seizure from the high temperature; antipyretics and cooling alone", "Provoked seizure from rhabdomyolysis; IV fluids and observation alone, no drugs", "Start oral lamotrigine now, and wait 30 minutes before escalating"],
+    a: 0, why: "Continuous seizing beyond 5 minutes is <b>status epilepticus</b>. After benzodiazepines fail, the next step is a second-line IV drug: <b>fosphenytoin, valproic acid or levetiracetam</b>. The fever, very high CK and dark urine are complications of the seizing (hyperthermia, rhabdomyolysis), not its cause. A febrile seizure is a childhood diagnosis. Long-term oral therapy is not acute rescue, and waiting wastes time while the brain is injured." });
 })();
 
 /* 14.9 Approach to Altered Level of Consciousness · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */
@@ -1646,6 +1696,12 @@
     q: "<p>14 yo male highschool student General malaise x 48hrs Febrile prior night Not rousable from bus trip to school No medical history Exam: Dysconjugate gaze; Pupils equal and reactive at 4mm; Localizes bilaterally; Moves legs</p><p>Which of the following is the most likely diagnosis?</p>",
     options: ["Hydrocephalus from bacterial meningitis", "Epidural hematoma from an unreported fall", "Subarachnoid hemorrhage from an aneurysm", "A tumour with vasogenic edema around it"],
     a: 0, why: "“Hydrocephalus from bacterial meningitis”. Two days of malaise and a fever, then he cannot be roused: an infection that has blocked CSF flow. An external ventricular drain in the emergency department brought him to GCS 14 within 4 hours; the CSF was cloudy (bacterial meningitis); antibiotics followed and the hydrocephalus resolved. Untreated hydrocephalus can kill, through brain herniation. “Epidural hematoma from an unreported fall”: no injury, and a fever. “Subarachnoid hemorrhage from an aneurysm”: no sudden explosive headache. “A tumour with vasogenic edema around it”: no weeks of progressive deficit, and a fever." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-neurosurgical-emergencies-15", lec: L, ref: "#hydrocephalus", src: ["reviews-neuro-Q59"],
+    q: "<p>A 5-year-old with a ventriculoperitoneal shunt has 2 days of headache and vomiting and is now sleepy. He is afebrile. His heart rate is 50/min (normal for age about 70-110), his BP is 140/88 mmHg (normal about 90-110/55-70), and his breathing is irregular.</p><p>What is the most likely problem, and what should happen next?</p>",
+    options: ["Shunt blockage with a Cushing response; urgent CT and neurosurgery, no LP", "Shunt infection; a lumbar puncture first so CSF goes for culture before antibiotics", "Raised pressure from the shunt; a lumbar puncture to drain off CSF", "Viral gastroenteritis with dehydration; oral fluids and review in 24 hours"],
+    a: 0, why: "Headache, vomiting and drowsiness in a child with a shunt suggest <b>shunt malfunction</b> with hydrocephalus. A slow pulse, high blood pressure and irregular breathing are the <b>Cushing response</b> of dangerously high intracranial pressure, so he needs urgent imaging and neurosurgery for CSF diversion. A lumbar puncture with raised pressure risks herniation, whether it is meant to measure, drain or culture. Infection is less likely without a fever. Gastroenteritis ignores the vital signs." });
 })();
 
 /* 14.11 Potential for Recovery in the Nervous System · copied classmate questions (lite mode). Spec: qbank/WRITING.md §0 */

@@ -118,4 +118,10 @@
     options: ["Expanded Disability Status Scale", "National Institutes of Health Stroke Scale", "Alberta Stroke Program Early CT Score", "Modified Rankin Scale", "Montreal Cognitive Assessment"],
     a: 0,
     why: "The <b>Expanded Disability Status Scale (EDSS)</b> is the standard measure of disability in MS. It runs from 0 (a normal neurological exam) through steps defined mostly by walking: limited walking distance, then needing a cane, then a wheelchair, up to being confined to bed. A score that keeps rising without relapses, as Heather's is, suggests she has moved into secondary progressive MS. The modified Rankin Scale and the NIH Stroke Scale are stroke tools (global outcome and acute deficit), the Alberta score grades early ischemic change on CT, and the Montreal Cognitive Assessment screens cognition only." });
+
+  /* Review practice questions added by the classmates after 2026-12-13 (reviews-neuro-Q53 to Q66). */
+  Q2.sba({ id: "n14-multiple-sclerosis-15", lec: L, ref: "#types", src: ["reviews-neuro-Q60"],
+    q: "<p>A 48-year-old man was diagnosed with MS 6 years ago, after separate episodes of optic neuritis and limb numbness that each recovered almost completely. For the last 2 years his gait has steadily worsened and his legs are stiff, with no discrete relapses. MRI shows no new enhancing lesions.</p><p>Which course of MS does he have?</p>",
+    options: ["Secondary progressive", "Relapsing-remitting, now in remission", "Primary progressive", "Progressive-relapsing", "Clinically isolated syndrome"],
+    a: 0, why: "A relapsing-remitting start that turns into steady progression without relapses is <b>secondary progressive MS</b>. Remission does not explain 2 years of steady decline. Primary progressive MS progresses from onset, with no early relapses. Progressive-relapsing MS progresses from onset with relapses on top. A clinically isolated syndrome is a single first episode, and he has had several." });
 })();
