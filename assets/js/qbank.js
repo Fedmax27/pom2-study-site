@@ -381,6 +381,9 @@
     const weeks = [...new Set(unitLecs.map((l) => l.week))];
     const sel = new Set(P.sel.filter((id) => lecById.has(id)));
     const mock = mockUnits();
+    const clin = clinicalSet();
+    const clinUnit = (UNITS.find((u) => u.id === P.unit) || {}).label || "";
+    const clinLeft = clin.reduce((n, e) => n + e._n - entryStat(e, now).used, 0);
 
     let h = "";
     if (S.block && !S.block.submitted) {
@@ -400,6 +403,7 @@
     h += `<div class="qb-quick">
       <button class="qb-quick-btn" data-act="due" ${due ? "" : "disabled"}><strong>Review what's due</strong><span>${due} question${due === 1 ? "" : "s"} you missed, guessed or haven't seen in a while</span></button>
       <button class="qb-quick-btn" data-act="weak" ${used ? "" : "disabled"}><strong>Hit my weak spots</strong><span>40 from your lowest-scoring lectures, unseen first</span></button>
+      <button class="qb-quick-btn" data-act="clinical" ${clin.length ? "" : "disabled"}><strong>Clinical diseases: ${esc(clinUnit)}</strong><span>${unitCount(clin)} questions on diagnosis and treatment, ${clinLeft} not tried yet</span></button>
       <button class="qb-quick-btn" data-act="mock"><strong>Mock progress test</strong><span>100 questions across ${esc(mock.label)}, timed at ${EXAM_SECONDS} s each</span></button>
     </div>`;
 
@@ -519,6 +523,11 @@
     });
   }
 
+  // Entries tagged set: "clinical" (qbank/data/clinical/) for the unit tab you're on.
+  function clinicalSet() {
+    return BANK.filter((e) => e.set === "clinical" && (lecById.get(e.lec) || {}).unit === P.unit);
+  }
+
   // The mock follows the unit tab you're on: Endo + Repro, or MSK + Neuro.
   function mockUnits() {
     const later = ["musculoskeletal", "neurology"];
@@ -570,6 +579,14 @@
       if (unitCount(list) < 40) list = list.concat(shuffle(pool(lecIds, "wrong")).filter((e) => !list.includes(e)));
       if (unitCount(list) < 40) list = list.concat(shuffle(pool(lecIds, "all")).filter((e) => !list.includes(e)));
       makeBlock(ids(takeUnits(list, 40)), "tutor", "Weak spots: " + ranked.map((x) => x.l.num).join(", "));
+      return;
+    }
+    if (act === "clinical") {
+      // Unseen first, then missed, then the rest.
+      const now = Date.now();
+      const rank = (e) => { const s = entryStat(e, now); return s.used < e._n ? 0 : s.wrong ? 1 : 2; };
+      const list = shuffle(clinicalSet()).sort((a, b) => rank(a) - rank(b));
+      makeBlock(ids(takeUnits(list, 20)), "tutor", "Clinical diseases · " + (UNITS.find((u) => u.id === P.unit) || {}).label);
       return;
     }
     if (act === "mock") {
