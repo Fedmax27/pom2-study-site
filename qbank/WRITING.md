@@ -180,3 +180,17 @@ Q2.case({ id: "...", lec: L, ref: "#gbs", src: ["new-neuro-Q60", "new-neuro-Q61"
    - Is everything needed in the stem?
    - Could it be answered without the stem (too easy)?
    - Does any option give itself away?
+
+## 8. The clinical disease set (Max, 2026-12-22)
+`qbank/data/clinical/{endo,repro,msk,neuro}.js`: questions on diseases and syndromes, with less physiology. Tag each entry `set: "clinical"` and the "Clinical diseases" button on the question bank picks it up for the unit tab. Entries still belong to a lecture, so they also appear in that lecture's practice. Standard medicine beyond the lecture page is allowed here. Ids are `clin-<unit>-NN`; never reuse one.
+
+Extra rules, from the NBME item-writing guide (https://nbme.org/item-writing-guide) and the Medical Council of Canada guidelines (https://mcc.ca/media/Multiple-choice-question-guidelines.pdf):
+- **Cover the options.** A prepared student should be able to answer from the stem and the question alone.
+- **Ask for a decision** (diagnosis, next step, best treatment, where is the lesion). Avoid "which is NOT" and "which should be avoided": ask for the safest choice instead.
+- **One category.** All options are diagnoses, or all are tests, or all are treatments.
+- **Every wrong option is a mistake a real student makes.** No joke options.
+- **No bold in stems** (matching-set titles are fine): it points at the clue.
+- **The right option isn't the longest**, but don't make it always short either.
+- **No stereotypes.** Mention a job, ethnicity or lifestyle only when it changes the answer.
+
+Check with `node qbank/tools/check_clinical.js` (`-v` lists keys that are the longest option).
