@@ -69,14 +69,14 @@
   sba("09", ST, "#sah",
     "<p>Lorraine, 52, had a ruptured aneurysm clipped after a subarachnoid hemorrhage. She is recovering well on day 2.</p><p>Which drug should she take to lower the risk of a delayed ischemic deficit?</p>",
     ["Nimodipine", "Mannitol", "Alteplase", "Prednisone", "Warfarin"],
-    "Between about days 4 and 14, irritated arteries can narrow and cause <b>delayed cerebral ischemia</b>. Oral <b>nimodipine</b> improves outcomes. New confusion or weakness in that window needs urgent imaging for vasospasm, hydrocephalus or rebleeding. Thrombolysis and anticoagulation risk bleeding, and steroids don't help. Mannitol lowers raised pressure for a short time but doesn't prevent spasm.");
+    "Between about days 3 and 14, irritated arteries can narrow and cause <b>delayed cerebral ischemia</b>. Oral <b>nimodipine</b> improves outcomes. New confusion or weakness in that window needs urgent imaging for vasospasm, hydrocephalus or rebleeding. Thrombolysis and anticoagulation risk bleeding, and steroids don't help. Mannitol lowers raised pressure for a short time but doesn't prevent spasm.");
 
   /* ---------------- weakness */
   Q2.case({ id: id("10"), lec: WK, ref: "#patterns", set: "clinical",
     stem: "<p>Camille, 32, has 3 months of drooping eyelids and double vision that are worse in the evening. Her voice fades during long calls. Reflexes, sensation and pupils are normal. Her lid droops further as she keeps looking up.</p>",
     parts: [
       { type: "sba", q: "Which test is most likely to confirm the diagnosis?", options: ["Acetylcholine receptor antibodies", "Creatine kinase", "CSF oligoclonal bands", "Anti-GQ1b antibodies", "MRI of the brain and cervical spine"], a: 0, why: "<b>Fatigable</b> eye, bulbar and limb weakness with normal reflexes, sensation and pupils is myasthenia gravis. If the antibody is negative, test for anti-MuSK and use repetitive nerve stimulation or single-fibre EMG." },
-      { type: "sba", add: "<p>The antibody is positive.</p>", q: "Which imaging does she need?", options: ["CT of the chest", "MRI of the pituitary", "CT of the abdomen", "Pelvic ultrasound", "Thyroid uptake scan"], a: 0, why: "Look for a <b>thymoma</b>, found in about 1 in 10–15. Removing the thymus also helps many younger antibody-positive patients without one. <b>Pyridostigmine</b> treats symptoms, and steroids or steroid-sparing drugs treat the disease." },
+      { type: "sba", add: "<p>The antibody is positive.</p>", q: "Which imaging does she need?", options: ["CT of the chest", "MRI of the pituitary", "CT of the abdomen", "Pelvic ultrasound", "Thyroid uptake scan"], a: 0, why: "Look for a <b>thymoma</b>, found in about 10–15% of patients. Removing the thymus also helps many younger antibody-positive patients without one. <b>Pyridostigmine</b> treats symptoms, and steroids or steroid-sparing drugs treat the disease." },
       { type: "sba", add: "<p>A year later she takes ciprofloxacin for a urinary infection. She now can't swallow, speaks in short breaths and can't lift her head. Oxygen saturation is 97%.</p>", q: "What is the priority?", options: ["ICU care with serial vital capacity", "Reassurance, as her saturation is normal", "A doubled pyridostigmine dose at home", "An outpatient swallowing study", "A change of antibiotic and discharge"], a: 0, why: "This is <b>myasthenic crisis</b>. Saturation falls <b>late</b>, so follow vital capacity and intubate early if it drops. Treat with IVIG or plasma exchange. Triggers include infection, surgery, and drugs such as fluoroquinolones, macrolides, aminoglycosides, magnesium and beta-blockers." }
     ], wrap: "Myasthenia: fatigable weakness with normal reflexes. Scan the chest, know the unsafe drugs, and trust vital capacity over saturation." });
 
@@ -103,7 +103,7 @@
   sba("14", SS, "#length-dependent",
     "<p>Kyle, 19, has always been clumsy. He has high arches, hammer toes, thin lower legs, foot drop on both sides and reduced vibration sense. His father wears ankle braces.</p><p>What is the most likely diagnosis?</p>",
     ["Charcot-Marie-Tooth disease", "Duchenne muscular dystrophy", "Diabetic neuropathy", "Guillain-Barré syndrome", "Friedreich ataxia"],
-    "A lifelong, slowly progressive neuropathy with <b>high arches and an affected parent</b> is Charcot-Marie-Tooth disease, often from PMP22 duplication (autosomal dominant). Care is bracing, physiotherapy and genetic counselling, and vincristine should be avoided. Friedreich ataxia is recessive, with ataxia and heart disease. Duchenne affects proximal muscles with normal sensation. Diabetic neuropathy at 19 wouldn't cause lifelong clumsiness or high arches, and Guillain-Barré develops over days.");
+    "A lifelong, slowly progressive neuropathy with <b>high arches and an affected parent</b> is Charcot-Marie-Tooth disease, often from PMP22 duplication (autosomal dominant). Care is bracing, physiotherapy and genetic counselling, and the chemotherapy drug vincristine can make the neuropathy much worse. Friedreich ataxia is recessive, with ataxia and heart disease. Duchenne affects proximal muscles with normal sensation. Diabetic neuropathy at 19 wouldn't cause lifelong clumsiness or high arches, and Guillain-Barré develops over days.");
 
   sba("15", HY, "#workup",
     "<p>Ollie, 4, was late to walk. He climbs up his own legs to stand, has large calves and falls often. His maternal uncle died at 22.</p><p>Which test should be done first?</p>",
@@ -150,7 +150,7 @@
   sba("22", EC, "#review",
     "<p>Kelsey, 25, has had weekly attacks for a year despite three drugs. Her eyes are shut tight, her head moves side to side, her limbs thrash out of phase and it waxes and wanes for 15 minutes. She recalls some of it.</p><p>What will best confirm the diagnosis?</p>",
     ["Video-EEG during an attack", "A routine EEG between attacks", "A CT of the head", "A prolactin level the next day", "An MRI of the brain"],
-    "<b>Closed eyes, side-to-side movements, a long waxing and waning course and some awareness</b> suggest functional (psychogenic non-epileptic) seizures. A normal EEG <b>during</b> a recorded attack proves it; one between attacks can be normal in epilepsy too. The attacks are real and not faked. Explain kindly, stop unneeded drugs, and offer cognitive behavioural therapy. A prolactin level is useful only within about 20 minutes and can mislead.");
+    "<b>Closed eyes, side-to-side movements, a long waxing and waning course and some awareness</b> suggest functional (psychogenic non-epileptic) seizures. A normal EEG <b>during</b> a typical attack on video confirms it; between attacks, the EEG can be normal in epilepsy too. The attacks are real and not faked. Explain kindly, stop unneeded drugs, and offer cognitive behavioural therapy. A prolactin level is useful only within about 20 minutes and can mislead.");
 
   Q2.match({ id: id("23"), lec: CS, ref: "#causes", set: "clinical",
     q: "<p><b>Skin and brain.</b> For each patient, choose the neurocutaneous syndrome.</p>",
@@ -186,7 +186,7 @@
   sba("28", MV, "#treatment",
     "<p>Lena, 20, was given metoclopramide for a migraine in the ED. Two hours later her neck is twisted to one side, her eyes are forced upward and her jaw is clenched. She is alert and afebrile.</p><p>What is the treatment?</p>",
     ["Benztropine", "Lorazepam and an urgent EEG", "Dantrolene", "Haloperidol", "Tetanus immune globulin"],
-    "This is an <b>acute dystonic reaction</b>: dopamine blockade leaves acetylcholine unopposed, most often in young people. An anticholinergic such as <b>benztropine</b>, or diphenhydramine, works within minutes. She is alert, so it isn't a seizure. Haloperidol blocks dopamine and would make it worse. Dantrolene is for neuroleptic malignant syndrome, with fever, rigidity and confusion. Record the reaction in her chart.");
+    "This is an <b>acute dystonic reaction</b>: dopamine blockade leaves acetylcholine unopposed, most often in young people. An anticholinergic such as <b>benztropine</b>, or diphenhydramine, by injection usually works within 30 minutes. She is alert, so it isn't a seizure. Haloperidol blocks dopamine and would make it worse. Dantrolene is for neuroleptic malignant syndrome, with fever, rigidity and confusion. Record the reaction in her chart.");
 
   sba("29", MV, "#classes",
     "<p>Dolores, 44, has an unpleasant crawling feeling in her legs each evening that eases when she walks. It keeps her awake. She has heavy periods.</p><p>What should be checked first?</p>",

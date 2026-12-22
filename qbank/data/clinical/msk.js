@@ -7,9 +7,9 @@
 
   /* ---------------- children */
   sba("01", PO, "#salter-harris",
-    "<p>Leah, 10, rolled her ankle at soccer. She is tender directly over the distal fibular growth plate, not the ligaments. X-rays are normal. Her parents ask whether the leg will stop growing.</p><p>What is the best answer?</p>",
-    ["Growth problems are unlikely, but follow her up", "It is a ligament sprain, so growth can't be affected", "The leg will probably end up short", "She needs surgery now to protect growth", "Growth stops until the fracture has healed"],
-    "Tenderness <b>over the physis</b> with a normal X-ray is a <b>Salter-Harris type I</b> fracture. The break crosses only the growth plate's cartilage and usually leaves the growing cells and their blood supply intact, so the prognosis is excellent. Immobilize it and follow her, because any physeal injury can occasionally cause growth arrest. In children, the physis is weaker than the ligaments.");
+    "<p>Leah, 10, fell on her outstretched hand at soccer. Her wrist is swollen and tender over the end of the radius. X-ray shows that the growth plate there is slightly widened, with no break in the bone itself. Her parents ask whether the arm will stop growing.</p><p>What is the best answer?</p>",
+    ["Growth problems are unlikely, but follow her up", "It is only a sprain, so growth can't be affected", "The arm will probably end up short", "She needs surgery now to protect growth", "Growth stops until the fracture has healed"],
+    "A <b>widened growth plate</b> with no break in the bone is a <b>Salter-Harris type I</b> fracture. The break crosses only the growth plate's cartilage and usually leaves the growing cells and their blood supply intact, so the outlook is excellent. Immobilize it and follow her, because any growth plate injury can occasionally stop growth. Take care at the ankle: when a child's X-ray is normal there, MRI shows that most have a sprain.");
 
   sba("02", PO, "#salter-harris",
     "<p>Marcus, 11, landed hard on his heels from a roof 14 months ago. His ankle X-ray was read as normal. Now that ankle is tilting, and the leg is 2 cm shorter.</p><p>Which injury did he most likely have?</p>",
@@ -19,7 +19,7 @@
   sba("03", PO, "#limp",
     "<p>Trevor, 9, has 3 weeks of knee pain and a limp. His knee exam is normal, but his hip turns outward as it is flexed. X-ray shows a slipped capital femoral epiphysis. He is short for his family and is always cold.</p><p>Besides urgent surgery, what does he need?</p>",
     ["Thyroid function tests", "HLA-B27 testing", "Rheumatoid factor and ANA", "Testing for osteogenesis imperfecta", "Blood cultures and CRP"],
-    "SCFE usually affects heavier adolescents. A child <b>under 10</b>, or one who is short or light for age, may have an endocrine cause: <b>hypothyroidism</b>, growth hormone deficiency or kidney disease. Stop weight-bearing at once and pin the hip in place; don't force a reduction, which risks avascular necrosis. Watch the other hip. Always examine the hip when a child has knee pain.");
+    "SCFE usually affects heavier adolescents. In a child who is much younger or older than that, <b>short</b>, or light for age, look for a cause: <b>hypothyroidism</b>, growth hormone deficiency or kidney disease. Stop weight-bearing at once and pin the hip in place; don't force a reduction, which risks avascular necrosis. Watch the other hip. Always examine the hip when a child has knee pain.");
 
   sba("04", PO, "#elbow",
     "<p>Sofia, 6, fell off the monkey bars onto her outstretched hand. X-ray shows a displaced supracondylar humerus fracture. Her hand is pale and cool with no radial pulse.</p><p>What is the priority?</p>",
@@ -129,7 +129,7 @@
   sba("22", RT, "#dmard-table",
     "<p>Heather, 31, has well-controlled rheumatoid arthritis on methotrexate and hydroxychloroquine. She would like to become pregnant within the year.</p><p>What is the best plan?</p>",
     ["Stop methotrexate now; keep hydroxychloroquine", "Continue both until a pregnancy test is positive", "Stop both now and use no treatment", "Switch methotrexate to leflunomide now", "Stop hydroxychloroquine now; keep methotrexate"],
-    "Methotrexate causes miscarriage and birth defects, so stop it <b>1–3 months before</b> trying, with folic acid and reliable contraception until then. <b>Hydroxychloroquine and sulfasalazine</b> are safe, as are some TNF inhibitors. Leflunomide is also teratogenic and lingers for months. Good disease control before conception improves outcomes. Stopping everything risks a flare, which itself is linked to early birth and small babies.");
+    "Methotrexate causes miscarriage and birth defects, so stop it <b>1–3 months before</b> trying, with folic acid and reliable contraception until then. <b>Hydroxychloroquine and sulfasalazine</b> are safe, as are some TNF inhibitors. Leflunomide is also teratogenic and stays in the body so long that it needs a cholestyramine washout. Good disease control before conception improves outcomes. Stopping everything risks a flare, which itself is linked to early birth and small babies.");
 
   sba("23", PA, "#extra-articular",
     "<p>Astrid, 30, has a week of fever, painful swollen ankles and tender red lumps on her shins. Chest X-ray shows enlarged hilar nodes on both sides.</p><p>What is the most likely diagnosis?</p>",
@@ -181,5 +181,5 @@
   sba("31", FX, "#vte",
     "<p>Jamal, 23, broke his femur 36 hours ago and is waiting for surgery. He is now confused and breathless, with oxygen saturation 86% and pinpoint red spots over his chest and armpits.</p><p>What is the most likely diagnosis?</p>",
     ["Fat embolism syndrome", "Pulmonary embolism from a DVT", "Opioid overdose", "Meningococcal sepsis", "Alcohol withdrawal"],
-    "<b>Hypoxia, confusion and petechiae</b> 1–3 days after a long-bone fracture is fat embolism syndrome. Treatment is supportive, with oxygen and ventilation if needed; <b>early fixation</b> prevents it. A clot from a DVT usually comes later and doesn't cause petechiae. Opioids slow breathing and shrink pupils. Meningococcal sepsis also causes petechiae and confusion, but brings fever and shock rather than hypoxia after a femur fracture.");
+    "<b>Hypoxia, confusion and petechiae</b> 1–3 days after a long-bone fracture is fat embolism syndrome. Treatment is supportive, with oxygen and ventilation if needed; <b>early fixation</b> lowers the risk. A clot from a DVT usually comes later and doesn't cause petechiae. Opioids slow breathing and shrink pupils. Meningococcal sepsis also causes petechiae and confusion, but brings fever and shock rather than hypoxia after a femur fracture.");
 })();

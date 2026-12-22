@@ -112,7 +112,7 @@
     ], wrap: "Molar pregnancy: evacuate, then follow hCG to zero with reliable contraception." });
 
   sba("16", FT, "#first-12-weeks",
-    "<p>Hope, 25, at 10 weeks has vomited for 3 weeks and lost 7% of her weight. She has ketones in her urine and potassium 3.0 mmol/L. Today she is confused, unsteady and has jerky eye movements.</p><p>What must be given before any dextrose?</p>",
+    "<p>Hope, 25, at 13 weeks has vomited for 6 weeks and lost 9% of her weight. She has ketones in her urine and potassium 3.0 mmol/L. Today she is confused, unsteady and has jerky eye movements.</p><p>What must be given before any dextrose?</p>",
     ["IV thiamine", "IV ondansetron", "IV hydrocortisone", "IV magnesium sulfate", "Oral pyridoxine"],
     "Confusion, ataxia and eye signs are <b>Wernicke encephalopathy</b> from hyperemesis gravidarum. Dextrose uses up the last of her thiamine and can make it worse, so <b>thiamine comes first</b>. Then replace fluids and potassium and treat the vomiting. Check for twins and molar pregnancy, which raise hCG. Ondansetron helps the vomiting and pyridoxine helps mild nausea, but neither treats the brain. Wernicke is reversible early and permanent late.");
 
@@ -144,7 +144,7 @@
     items: [
       { q: "Cleo, 29, at 34 weeks has BP 148/94 on two visits, no symptoms, normal bloods and no protein in her urine.", a: 1, why: "New hypertension after 20 weeks with <b>no protein or organ involvement</b>. Watch closely, as some progress to preeclampsia." },
       { q: "Dee, 33, at 35 weeks has upper right abdominal pain, platelets 62 (150–400), high AST and LDH, and fragmented red cells.", a: 3, why: "<b>Hemolysis, elevated liver enzymes, low platelets</b>. Stabilize and deliver." },
-      { q: "Uma, 31, at 36 weeks has intense itching of her palms and soles without a rash. Bile acids are high.", a: 5, why: "The risk is <b>stillbirth</b>, so watch closely and deliver early. Ursodeoxycholic acid may ease the itch." },
+      { q: "Uma, 31, at 36 weeks has intense itching of her palms and soles without a rash. Bile acids are high.", a: 5, why: "The risk is <b>stillbirth</b>. It rises with the bile acid level, so that level decides how early to deliver. Ursodeoxycholic acid may ease the itch." },
       { q: "Mina, 28, at 37 weeks has vomiting and confusion, with glucose 2.6 mmol/L, INR 2.4 and high ammonia.", a: 4, why: "<b>Low glucose, a high INR and encephalopathy</b> show the liver failing, which HELLP rarely does. Deliver urgently." }
     ], why: "BP, platelets, glucose, INR and bile acids separate these overlapping disorders." });
 

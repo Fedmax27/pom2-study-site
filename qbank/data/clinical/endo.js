@@ -84,7 +84,7 @@
   sba("12", TH, "#hyper-treatment",
     "<p>Marek, 44, smokes. He has Graves disease with active, moderate eye disease: proptosis, lid swelling and double vision.</p><p>Which treatment for his thyroid is most likely to make his eyes worse?</p>",
     ["Radioiodine", "Methimazole", "Total thyroidectomy", "Propranolol", "Propylthiouracil"],
-    "<b>Radioiodine</b> releases thyroid antigen and can flare orbitopathy, most of all in smokers. In active moderate disease, choose a thionamide or surgery. Stopping smoking is the strongest thing he can do himself, and post-treatment hypothyroidism should also be avoided. Beta-blockers only control symptoms. Methimazole and propylthiouracil don't affect the eyes directly, and thyroidectomy is safe for them. If radioiodine is unavoidable, cover it with a course of prednisone.");
+    "<b>Radioiodine</b> releases thyroid antigen and can flare orbitopathy, most of all in smokers. In active moderate disease, choose a thionamide or surgery. Stopping smoking is the strongest thing he can do himself, and post-treatment hypothyroidism should also be avoided. Beta-blockers only control symptoms. Methimazole and propylthiouracil don't affect the eyes directly, and thyroidectomy is safe for them. Covering radioiodine with prednisone is an option only when the eye disease is mild.");
 
   Q2.match({ id: id("13"), lec: ND, ref: "#aggressive", set: "clinical",
     q: "<p><b>Thyroid cancers.</b> For each patient, choose the most likely diagnosis.</p>",
@@ -128,9 +128,9 @@
     ], why: "Four numbers (calcium, phosphate, ALP, PTH) separate the common bone diseases." });
 
   sba("18", OP, "#pharmacotherapy",
-    "<p>Irene, 68, is starting prednisone for giant cell arteritis and will need it for at least a year. Her T-score is −1.9, kidney function is normal and she has no reflux.</p><p>As well as calcium and vitamin D, what should she be offered now?</p>",
+    "<p>Irene, 68, is starting prednisone 15 mg a day for polymyalgia rheumatica. It will be tapered over at least a year. Her T-score is −1.9, kidney function is normal and she has no reflux.</p><p>As well as calcium and vitamin D, what should she be offered now?</p>",
     ["An oral bisphosphonate", "A repeat bone density in 3 years", "Raloxifene after her first fracture", "Calcitonin nasal spray", "Nothing until the T-score reaches −2.5"],
-    "Steroids cut bone formation quickly, and fracture risk rises within <b>months</b> and at better bone densities than usual. An older adult on long-term prednisone should start prevention <b>at the outset</b>, usually with a bisphosphonate. Waiting for −2.5 or a fracture misses the period of fastest loss. Raloxifene doesn't protect against hip fracture, and calcitonin is weak. Use the lowest steroid dose that controls the arteritis.");
+    "Steroids cut bone formation quickly, and fracture risk rises within <b>months</b> and at better bone densities than usual. An older adult on long-term prednisone should start prevention <b>at the outset</b>, usually with a bisphosphonate. Waiting for −2.5 or a fracture misses the period of fastest loss. Raloxifene doesn't protect against hip fracture, and calcitonin is weak. At very high risk (a past fragility fracture, or 30 mg a day or more for over a month), a bone-building drug such as teriparatide is preferred.");
 
   /* ---------------- adrenal */
   Q2.match({ id: id("19"), lec: AD, ref: "#cushing-cause", set: "clinical",

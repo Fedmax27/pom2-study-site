@@ -192,5 +192,6 @@ Extra rules, from the NBME item-writing guide (https://nbme.org/item-writing-gui
 - **No bold in stems** (matching-set titles are fine): it points at the clue.
 - **The right option isn't the longest**, but don't make it always short either.
 - **No stereotypes.** Mention a job, ethnicity or lifestyle only when it changes the answer.
+- **Record a source.** Check every answer and explanation against the lecture page or a current guideline, and add a row to [CLINICAL-SOURCES.md](CLINICAL-SOURCES.md).
 
 Check with `node qbank/tools/check_clinical.js` (`-v` lists keys that are the longest option).
